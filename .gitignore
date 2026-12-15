@@ -6,3 +6,10 @@ reports/data/raw/*
 !reports/data/raw/.gitkeep
 *.tif
 *.tiff
+
+# Bí mật và môi trường ảo
+.env
+*.json.key
+gee-key*.json
+.venv/
+__pycache__/
