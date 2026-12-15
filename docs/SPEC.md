@@ -28,8 +28,8 @@ Trạng thái: **BẢN NHÁP**. Các mục đánh dấu `[CẦN CHỐT]` phải 
 | `NDVI` | Thực vật | (NIR − Red) / (NIR + Red) | Landsat SR | Trung bình theo ô |
 | `NDBI` | Xây dựng | (SWIR1 − NIR) / (SWIR1 + NIR) | Landsat SR | Tương quan cao với ISA, kiểm tra VIF |
 | `MNDWI` | Nước | (Green − SWIR1) / (Green + SWIR1) | Landsat SR | |
-| `ISA` | Bề mặt không thấm | Tỷ lệ diện tích không thấm trong ô | Sản phẩm mở hoặc ước tính | `[CẦN CHỐT]` nguồn |
-| `BLD_DEN` | Mật độ xây dựng | Diện tích footprint công trình / diện tích ô | OSM hoặc footprint mở | Cần kiểm tra độ phủ ở Hà Nội trước |
+| `ISA` | Bề mặt không thấm | Tỷ lệ diện tích không thấm trong ô | Ứng viên đã tải: Dynamic World (built), ESA WorldCover 2021 (lớp 50), GHS-BUILT-S 2020. Xem mục 4 | `[CẦN CHỐT]` nguồn |
+| `BLD_DEN` | Mật độ xây dựng | Diện tích footprint công trình / diện tích ô | GBA LoD1 2025 trong kho USS (`reports/data/raw/footprints/gba_vanh_dai3.parquet`) | Có thêm độ cao (`height_m`) để tính thể tích. Xem mục 4 |
 | `WATER_PCT` | Mặt nước | Tỷ lệ diện tích nước trong ô | Từ MNDWI hoặc lớp phủ | |
 | `LSI_*` | Cấu trúc | Phân mảnh, mật độ biên, kích thước mảng xây dựng/thực vật | Tính từ bản đồ phân loại | Cần bản đồ phân loại lớp phủ ở bước 2 |
 
@@ -56,6 +56,22 @@ Hệ quả: mùa nóng chỉ có 10 ngày cho cả 6 năm và 2025 không có ng
 - **Tiêu chí chọn cảnh:** mây trên khu vực nghiên cứu dưới 10% (ngưỡng đề xuất, `[CẦN CHỐT]`), áp mặt nạ mây bằng band QA_PIXEL, loại cảnh sau mưa lớn nếu biết.
 - **Nhật ký cảnh:** ghi từng cảnh vào `reports/data/processed/scene_log.csv` với cột `scene_id, date, cloud_pct, used (Y/N), reason`.
 - **Footprint công trình:** đo độ phủ so với ảnh nền trên 3–5 khu mẫu trước khi dùng.
+
+**Dữ liệu đã tải (2026-12-16), script `src/gee_download_other.py` và `src/prep_footprints.py`:**
+
+| Lớp | Nguồn | Độ phân giải | Vị trí (không lên git) |
+|-----|-------|--------------|------------------------|
+| LST trung vị, N_obs | Landsat 8/9 | 30 m | `reports/data/raw/lst/` |
+| NDVI, NDBI, MNDWI trung vị, N_obs | Landsat 8/9, cùng các ngày với LST | 30 m | `reports/data/raw/indices/` |
+| Xác suất và tần suất 'built' 2020–2025 | Dynamic World | 10 m | `reports/data/raw/isa_candidates/` |
+| Diện tích xây dựng 2020 | GHS-BUILT-S (JRC GHSL P2023A) | 100 m | `reports/data/raw/isa_candidates/` |
+| Lớp phủ 2021 | ESA WorldCover v200 | 10 m | `reports/data/raw/landcover/` |
+| Footprint + độ cao | GBA LoD1 2025 (TUM, CC BY-NC 4.0), 530.208 tòa | vector | `reports/data/raw/footprints/` |
+| Footprint đã làm sạch (đối chiếu) | `toa_chuan_dung` của dự án USS, 641.367 tòa | vector | `reports/data/raw/footprints/` |
+
+Lưu ý quan trọng: bộ `toa_chuan_dung` không phủ 47,9 km² (16,9%) khu vực nên GBA thô được chọn làm nguồn chính.
+
+Ba chỉ báo diện tích xây dựng/không thấm cho kết quả rất khác nhau trên cùng khu vực (trung bình toàn khu vực): footprint GBA 17,3%; GHS-BUILT-S 21,6%; WorldCover lớp 'built' 43,5%; Dynamic World tần suất 'built' 57%. Footprint và GHS chỉ đo công trình, còn WorldCover/Dynamic World gồm cả đường và sân bãi, nhưng Dynamic World có thể phóng đại. Cần hiệu chỉnh hoặc kiểm tra mẫu trước khi chọn ISA.
 
 ## 5. Đặc tả phương pháp (theo thứ tự ưu tiên)
 
