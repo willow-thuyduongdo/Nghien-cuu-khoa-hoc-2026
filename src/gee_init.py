@@ -31,6 +31,7 @@ def init_ee():
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
     mode = init_ee()
     n = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2").limit(1).size().getInfo()
     print(f"Kết nối GEE thành công ({mode}), truy vấn thử trả về {n} ảnh.")
