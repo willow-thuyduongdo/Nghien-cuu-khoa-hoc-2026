@@ -1,2 +1,7 @@
 earthengine-api
 python-dotenv
+geopandas
+pyogrio
+shapely
+pyproj
+pandas

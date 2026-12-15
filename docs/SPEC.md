@@ -37,6 +37,21 @@ Quy tắc: mỗi biến có một mã duy nhất dùng xuyên suốt mã nguồn
 
 ## 4. Đặc tả dữ liệu đầu vào
 
+**Kết quả đếm ngày chụp (`src/scene_count.py`, 2020–2025, Landsat 8/9, ranh giới trong Vành đai 3):**
+188 ngày có ảnh phủ khu vực, nhưng chỉ **23 ngày** có ≥ 90% diện tích khu vực không mây (28 ngày nếu ngưỡng 80%).
+
+| Năm | Th1–4 | Nóng Th5–9 | Khô mát Th10–12 |
+|-----|-------|-----------|-----------------|
+| 2020 | 0 | 1 | 0 |
+| 2021 | 0 | 4 | 1 |
+| 2022 | 0 | 2 | 3 |
+| 2023 | 1 | 2 | 2 |
+| 2024 | 1 | 1 | 2 |
+| 2025 | 3 | 0 | 0 |
+
+Hệ quả: mùa nóng chỉ có 10 ngày cho cả 6 năm và 2025 không có ngày nào. Cần cân nhắc nới ngưỡng mây, mở rộng sang mùa khô mát, hoặc chấp nhận số ngày ít. Mỗi ngày vẫn có hàng nghìn ô lưới, nên mô hình không thiếu mẫu, nhưng phần RQ3 (ổn định giữa các ngày) sẽ chỉ dựa trên vài ngày.
+
+
 - **Ảnh:** Landsat 8/9 Collection 2 Level 2 qua Google Earth Engine. Hà Nội nằm khoảng path/row 127/045 (kiểm tra lại trên GEE).
 - **Tiêu chí chọn cảnh:** mây trên khu vực nghiên cứu dưới 10% (ngưỡng đề xuất, `[CẦN CHỐT]`), áp mặt nạ mây bằng band QA_PIXEL, loại cảnh sau mưa lớn nếu biết.
 - **Nhật ký cảnh:** ghi từng cảnh vào `reports/data/processed/scene_log.csv` với cột `scene_id, date, cloud_pct, used (Y/N), reason`.
