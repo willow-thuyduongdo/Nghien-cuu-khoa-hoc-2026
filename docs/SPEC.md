@@ -13,10 +13,11 @@ Trạng thái: **BẢN NHÁP**. Các mục đánh dấu `[CẦN CHỐT]` phải 
 ## 2. Phạm vi
 | Mục | Quyết định | Trạng thái |
 |-----|-----------|-----------|
-| Không gian | Nội đô Hà Nội. Ranh giới: 12 quận cũ hoặc trong Vành đai 3 | `[CẦN CHỐT]` |
-| Thời gian | Mùa nóng 2020–2025 (khuyến nghị tháng 5–9) | `[CẦN CHỐT]` số cảnh/năm |
+| Không gian | Nội đô Hà Nội = khu vực trong Vành đai 3 (cần file ranh giới GeoJSON) | **Đã chốt** 2026-12-16 |
+| Thời gian | 2020–2025. Mùa nóng (tháng 5–9) là chính. Mùa khô mát (tháng 10–12) là phần so sánh/bổ sung, xem DECISIONS.md | Đề xuất, chờ giảng viên; số cảnh chờ đếm trên GEE |
+| Cảm biến | Chỉ Landsat 8 và 9. Không dùng Landsat 7 | **Đã chốt** (lý do trong DECISIONS.md) |
 | Đơn vị phân tích | Ô lưới vuông, khởi đầu 90 m, thử thêm 120 m và 150 m (độ nhạy) | Đề xuất |
-| Hệ tọa độ | VN-2000 / UTM 48N (EPSG:3405) hoặc WGS 84 / UTM 48N (EPSG:32648) cho tính toán | `[CẦN CHỐT]` |
+| Hệ tọa độ | VN-2000 / UTM 48N (EPSG:3405) cho lưu trữ và tính toán | **Đã chốt** 2026-12-16 |
 | LST | Chỉ ban ngày (Landsat chụp khoảng 10:30 sáng giờ địa phương). Không kết luận về đảo nhiệt ban đêm | Cố định |
 
 ## 3. Đặc tả biến
