@@ -1,2 +1,8 @@
 ~$*
 *.tmp
+
+# Dữ liệu thô dung lượng lớn: giữ ngoài git
+reports/data/raw/*
+!reports/data/raw/.gitkeep
+*.tif
+*.tiff
