@@ -11,9 +11,8 @@ from rasterio.warp import Resampling, reproject
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW, OUT = ROOT / "reports/data/raw", ROOT / "reports/data/processed"
-# hậu tố cột -> hậu tố file raw.
-# Mùa nóng: ngưỡng 80% và 90% chọn cùng 10 ngày nên chỉ cần một bộ
-SEASON_FILES = {"nong": "nong_clear80", "lanh80": "lanh_clear80", "lanh90": "lanh_clear90"}
+# Các mốc năm-mùa của bộ ảnh Landsat trong raw/seasonal/ (s = mùa nóng, w = mùa lạnh)
+PERIODS = [(y, s) for y in (2000, 2005, 2010, 2015, 2020, 2025) for s in ("s", "w")]
 
 
 class Grid:
@@ -62,3 +61,12 @@ class Grid:
         g.insert(0, "cell_id", [f"c{c}_{int(x)}_{int(y)}" for x, y in zip(X.ravel(), Y.ravel())])
         keep = (g.inside_frac >= 0.5).values
         return g[keep].reset_index(drop=True), keep, clip[keep]
+
+    def seasonal_means(self, var, min_obs=3):
+        """Trung bình theo ô của <var> cho từng năm-mùa, chỉ dùng pixel có N_obs >= min_obs."""
+        cols = {}
+        for year, s in PERIODS:
+            p = RAW / "seasonal" / var / f"{var.lower()}-median-{year}-{s}.tif"
+            good = self.read(p, 2) >= min_obs
+            cols[f"{var}_{year}_{s}"] = self.cell_mean(np.where(good, self.read(p, 1), np.nan))
+        return cols

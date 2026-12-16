@@ -1,9 +1,7 @@
-"""Tải NDBI trung vị theo mùa từ Landsat 8/9 (cùng các ngày sạch với LST).
+"""Tải NDBI trung vị theo mùa cho các mốc 2000, 2005, ..., 2025 (cách làm: xem gee_yearly.py).
 
-NDBI = (SWIR1 - NIR) / (SWIR1 + NIR) = (B6 - B5) / (B6 + B5)
-Đầu ra (EPSG:32648, 30 m): reports/data/raw/indices/ndbi_<mùa>_clear<ngưỡng>.tif
-  với 2 band: NDBI, N_obs
+Đầu ra: reports/data/raw/seasonal/NDBI/ndbi-median-<năm>-<s|w>.tif, 2 band: NDBI, N_obs
 """
-from gee_common import download_index
+from gee_yearly import download_yearly
 
-download_index("NDBI", "SR_B6", "SR_B5")
+download_yearly("NDBI")

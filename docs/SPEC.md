@@ -14,8 +14,8 @@ Trạng thái: **BẢN NHÁP**. Các mục đánh dấu `[CẦN CHỐT]` phải 
 | Mục | Quyết định | Trạng thái |
 |-----|-----------|-----------|
 | Không gian | Nội đô Hà Nội = khu vực trong Vành đai 3 (cần file ranh giới GeoJSON) | **Đã chốt** 2026-12-16 |
-| Thời gian | 2020–2025. Hai mùa: nóng (tháng 5–9) và lạnh (tháng 11–2). LST trung vị theo mùa, xem DECISIONS.md | Đề xuất, chờ giảng viên; số cảnh chờ đếm trên GEE |
-| Cảm biến | Chỉ Landsat 8 và 9. Không dùng Landsat 7 | **Đã chốt** (lý do trong DECISIONS.md) |
+| Thời gian | Các mốc 2000, 2005, 2010, 2015, 2020, 2025. Hai mùa: nóng (tháng 5–9) và lạnh (tháng 11 năm trước đến tháng 2). Trung vị theo mùa, xem DECISIONS.md | Đã đổi 2026-12-16 |
+| Cảm biến | Landsat 5 + 7 cho 2000–2010, Landsat 8/9 cho 2015–2025 | **Đã chốt** (lý do trong DECISIONS.md) |
 | Đơn vị phân tích | Ô lưới vuông 90 m; thử thêm 120 m và 150 m (độ nhạy) | **Đã chốt** 2026-12-16 |
 | Hệ tọa độ | VN-2000 / UTM 48N (EPSG:3405) cho lưu trữ và tính toán | **Đã chốt** 2026-12-16 |
 | LST | Chỉ ban ngày (Landsat chụp khoảng 10:30 sáng giờ địa phương). Không kết luận về đảo nhiệt ban đêm | Cố định |
@@ -24,7 +24,7 @@ Trạng thái: **BẢN NHÁP**. Các mục đánh dấu `[CẦN CHỐT]` phải 
 
 | Mã biến | Nhóm | Định nghĩa | Nguồn | Ghi chú |
 |---------|------|-----------|-------|---------|
-| `LST` | Phụ thuộc | Nhiệt độ bề mặt (°C), trung bình theo ô | Landsat 8/9 Collection 2 Level 2, band ST_B10 | Kênh nhiệt gốc 100 m, được tái lấy mẫu về 30 m. Đổi sang °C theo hệ số trong metadata |
+| `LST` | Phụ thuộc | Nhiệt độ bề mặt (°C), trung bình theo ô | Landsat Collection 2 Level 2, band ST_B6 (L5/L7) hoặc ST_B10 (L8/L9) | Kênh nhiệt gốc 100 m, được tái lấy mẫu về 30 m. Đổi sang °C theo hệ số trong metadata |
 | `NDVI` | Thực vật | (NIR − Red) / (NIR + Red) | Landsat SR | Trung bình theo ô |
 | `NDBI` | Xây dựng | (SWIR1 − NIR) / (SWIR1 + NIR) | Landsat SR | Tương quan cao với ISA, kiểm tra VIF |
 | `MNDWI` | Nước | (Green − SWIR1) / (Green + SWIR1) | Landsat SR | |
@@ -37,7 +37,7 @@ Quy tắc: mỗi biến có một mã duy nhất dùng xuyên suốt mã nguồn
 
 ## 4. Đặc tả dữ liệu đầu vào
 
-**Kết quả đếm ngày chụp (`src/scene_download.py`, 2020–2025, Landsat 8/9, ranh giới trong Vành đai 3):**
+**Kết quả đếm ngày chụp (khảo sát ban đầu, trước khi chuyển sang bộ theo mùa; script đã gỡ, số liệu ở `scene_log.csv`; 2020–2025, Landsat 8/9, ranh giới trong Vành đai 3):**
 188 ngày có ảnh phủ khu vực, nhưng chỉ **23 ngày** có ≥ 90% diện tích khu vực không mây (28 ngày nếu ngưỡng 80%).
 
 | Năm | Th1–4 | Nóng Th5–9 | Khô mát Th10–12 |
@@ -52,8 +52,8 @@ Quy tắc: mỗi biến có một mã duy nhất dùng xuyên suốt mã nguồn
 Hệ quả: mùa nóng chỉ có 10 ngày cho cả 6 năm và 2025 không có ngày nào. Cần cân nhắc nới ngưỡng mây, mở rộng sang mùa khô mát, hoặc chấp nhận số ngày ít. Mỗi ngày vẫn có hàng nghìn ô lưới, nên mô hình không thiếu mẫu, nhưng phần RQ3 (ổn định giữa các ngày) sẽ chỉ dựa trên vài ngày.
 
 
-- **Ảnh:** Landsat 8/9 Collection 2 Level 2 qua Google Earth Engine. Hà Nội nằm khoảng path/row 127/045 (kiểm tra lại trên GEE).
-- **Tiêu chí chọn cảnh:** mây trên khu vực nghiên cứu dưới 10% (ngưỡng đề xuất, `[CẦN CHỐT]`), áp mặt nạ mây bằng band QA_PIXEL, loại cảnh sau mưa lớn nếu biết.
+- **Ảnh:** Landsat 5/7/8/9 Collection 2 Level 2 qua Google Earth Engine. Hà Nội nằm khoảng path/row 127/045 (kiểm tra lại trên GEE).
+- **Tiêu chí chọn ảnh:** mọi ngày chụp trong mùa, áp mặt nạ mây theo pixel bằng band QA_PIXEL; khi gộp vào lưới chỉ dùng pixel có N_obs ≥ 3.
 - **Nhật ký cảnh:** ghi từng cảnh vào `reports/data/processed/scene_log.csv` với cột `scene_id, date, cloud_pct, used (Y/N), reason`.
 - **Footprint công trình:** đo độ phủ so với ảnh nền trên 3–5 khu mẫu trước khi dùng.
 
@@ -61,8 +61,8 @@ Hệ quả: mùa nóng chỉ có 10 ngày cho cả 6 năm và 2025 không có ng
 
 | Lớp | Nguồn | Độ phân giải | Vị trí (không lên git) |
 |-----|-------|--------------|------------------------|
-| LST trung vị, N_obs | Landsat 8/9 | 30 m | `reports/data/raw/lst/` |
-| NDVI, NDBI, MNDWI trung vị, N_obs | Landsat 8/9, cùng các ngày với LST | 30 m | `reports/data/raw/indices/` |
+| LST trung vị theo năm-mùa, N_obs | Landsat 5/7/8/9 | 30 m | `reports/data/raw/seasonal/LST/` |
+| NDVI, NDBI, MNDWI trung vị theo năm-mùa, N_obs | Landsat 5/7/8/9, cùng các ngày với LST | 30 m | `reports/data/raw/seasonal/<BIẾN>/` |
 | Xác suất và tần suất 'built' 2020–2025 | Dynamic World | 10 m | `reports/data/raw/isa_candidates/` |
 | Diện tích xây dựng 2020 | GHS-BUILT-S (JRC GHSL P2023A) | 100 m | `reports/data/raw/isa_candidates/` |
 | Lớp phủ 2021 | ESA WorldCover v200 | 10 m | `reports/data/raw/landcover/` |

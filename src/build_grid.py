@@ -5,6 +5,7 @@ Chạy:  python src/build_grid.py           (ô 90 m)
 File này chỉ điều phối; cách xử lý từng loại dữ liệu nằm trong các file *_process.py.
 Quy tắc chung:
 - Giữ ô có >= 50% diện tích nằm trong Vành đai 3. Mọi tỷ lệ tính trên phần ô nằm trong ranh giới.
+- Biến Landsat: một cột cho mỗi năm-mùa (vd LST_2025_w), chỉ dùng pixel có N_obs >= 3.
 - Ô có < 50% pixel hợp lệ -> NaN.
 - ISA_*: ba ứng viên, CHƯA chọn nguồn.
 Đầu ra: reports/data/processed/grid_<cỡ>m.parquet (GeoParquet, EPSG:3405)
@@ -21,17 +22,15 @@ import mndwi_process
 import ndbi_process
 import ndvi_process
 import worldcover_process
-from grid_common import OUT, ROOT, SEASON_FILES, Grid
+from grid_common import OUT, ROOT, Grid
 
 sys.stdout.reconfigure(encoding="utf-8")
 CELL = int(sys.argv[1]) if len(sys.argv) > 1 else 90
 grid = Grid(CELL)
 
-landsat = {}
+cols = {}
 for m in (lst_process, ndvi_process, ndbi_process, mndwi_process):
-    landsat |= m.process(grid)
-order = [f"{v}_{tag}" for tag in SEASON_FILES for v in ("LST", "LST_mean", "NDVI", "NDBI", "MNDWI")]
-cols = {k: landsat[k] for k in order}
+    cols |= m.process(grid)
 for m in (worldcover_process, dynamic_world_process, ghs_built_process):
     cols |= m.process(grid)
 

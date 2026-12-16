@@ -1,9 +1,7 @@
-"""Tải MNDWI trung vị theo mùa từ Landsat 8/9 (cùng các ngày sạch với LST).
+"""Tải MNDWI trung vị theo mùa cho các mốc 2000, 2005, ..., 2025 (cách làm: xem gee_yearly.py).
 
-MNDWI = (Green - SWIR1) / (Green + SWIR1) = (B3 - B6) / (B3 + B6)
-Đầu ra (EPSG:32648, 30 m): reports/data/raw/indices/mndwi_<mùa>_clear<ngưỡng>.tif
-  với 2 band: MNDWI, N_obs
+Đầu ra: reports/data/raw/seasonal/MNDWI/mndwi-median-<năm>-<s|w>.tif, 2 band: MNDWI, N_obs
 """
-from gee_common import download_index
+from gee_yearly import download_yearly
 
-download_index("MNDWI", "SR_B3", "SR_B6")
+download_yearly("MNDWI")
