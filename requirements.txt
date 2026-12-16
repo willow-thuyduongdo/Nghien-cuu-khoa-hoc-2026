@@ -5,3 +5,7 @@ pyogrio
 shapely
 pyproj
 pandas
+pyarrow
+rasterio
+matplotlib
+scipy

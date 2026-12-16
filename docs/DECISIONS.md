@@ -13,4 +13,5 @@ Ghi mỗi quyết định quan trọng một dòng để sau này giải thích 
 | 2026-12-16 | Ranh giới = hợp zone 1–3 của gói `USS_2026_1_9_vong_cung_vanh_dai.gpkg` (282,45 km²), lưu tại `reports/data/processed/boundary/` | Dùng dữ liệu sinh viên cung cấp. Lưu ý: vành đai 3 có 2 đoạn nối khép kín (thẳng 2,0 km; và 7,4 km theo đường chính), xem cột `gap_filled` trong layer `ring_roads` | Sinh viên |
 | 2026-12-16 | Đơn vị đếm là NGÀY chụp, ghép 2 khung (row 45+46) cùng ngày; mây tính trên toàn khu vực | Khu vực nằm giữa hai khung, mỗi khung chỉ phủ một phần | Sinh viên |
 | 2026-12-16 | Giữ nguyên giai đoạn 2020–2025, không mở rộng sang 2026 | Đúng phạm vi phiếu đã đăng ký. GEE đã có ảnh Landsat và Dynamic World tới tháng 12/2026 nhưng cố ý không dùng. Hạn chế cần nêu: GBA (ảnh nguồn ~2019), WorldCover 2021 và GHS 2020 cũ hơn phần lớn dữ liệu LST | Sinh viên |
+| 2026-12-16 | Ô lưới phân tích 90 m (EPSG:3405); giữ ô có ≥ 50% diện tích trong ranh giới | Bội số của pixel Landsat 30 m. Sẽ chạy thêm 120 m để kiểm tra độ nhạy. Kênh nhiệt gốc 100 m nên các ô kề nhau không độc lập | Sinh viên |
 | | | | |

@@ -16,7 +16,7 @@ Trạng thái: **BẢN NHÁP**. Các mục đánh dấu `[CẦN CHỐT]` phải 
 | Không gian | Nội đô Hà Nội = khu vực trong Vành đai 3 (cần file ranh giới GeoJSON) | **Đã chốt** 2026-12-16 |
 | Thời gian | 2020–2025. Hai mùa: nóng (tháng 5–9) và lạnh (tháng 11–2). LST trung vị theo mùa, xem DECISIONS.md | Đề xuất, chờ giảng viên; số cảnh chờ đếm trên GEE |
 | Cảm biến | Chỉ Landsat 8 và 9. Không dùng Landsat 7 | **Đã chốt** (lý do trong DECISIONS.md) |
-| Đơn vị phân tích | Ô lưới vuông, khởi đầu 90 m, thử thêm 120 m và 150 m (độ nhạy) | Đề xuất |
+| Đơn vị phân tích | Ô lưới vuông 90 m; thử thêm 120 m và 150 m (độ nhạy) | **Đã chốt** 2026-12-16 |
 | Hệ tọa độ | VN-2000 / UTM 48N (EPSG:3405) cho lưu trữ và tính toán | **Đã chốt** 2026-12-16 |
 | LST | Chỉ ban ngày (Landsat chụp khoảng 10:30 sáng giờ địa phương). Không kết luận về đảo nhiệt ban đêm | Cố định |
 
@@ -72,6 +72,8 @@ Hệ quả: mùa nóng chỉ có 10 ngày cho cả 6 năm và 2025 không có ng
 Lưu ý quan trọng: bộ `toa_chuan_dung` không phủ 47,9 km² (16,9%) khu vực nên GBA thô được chọn làm nguồn chính.
 
 Ba chỉ báo diện tích xây dựng/không thấm cho kết quả rất khác nhau trên cùng khu vực (trung bình toàn khu vực): footprint GBA 17,3%; GHS-BUILT-S 21,6%; WorldCover lớp 'built' 43,5%; Dynamic World tần suất 'built' 57%. Footprint và GHS chỉ đo công trình, còn WorldCover/Dynamic World gồm cả đường và sân bãi, nhưng Dynamic World có thể phóng đại. Cần hiệu chỉnh hoặc kiểm tra mẫu trước khi chọn ISA.
+
+**Bảng phân tích:** `reports/data/processed/grid_90m.parquet` (GeoParquet, EPSG:3405, 34.879 ô), tạo bằng `src/build_grid.py`, kiểm tra bằng `src/grid_check.py`. Quy tắc gộp ghi ở đầu file `build_grid.py`. `BLD_H` là NaN ở 33,7% ô không có công trình: khi mô hình hóa phải chọn cách xử lý (ví dụ dùng `BLD_VOL`).
 
 ## 5. Đặc tả phương pháp (theo thứ tự ưu tiên)
 
