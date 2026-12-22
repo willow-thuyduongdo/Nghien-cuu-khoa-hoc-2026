@@ -41,3 +41,6 @@
 - **Quyết định.** WorldCover cho phân tích chính, các nguồn khác thành nhánh đa vũ trụ. Người quyết: Claude, **chờ giảng viên xác nhận**. Độ chắc: vừa.
 - **Điểm yếu.** Footprint, đường và WorldCover cùng dựa trên ảnh khoảng 2019–2021 và có thể dùng chung OSM ở một số bước, nên không hoàn toàn độc lập. GHS đo riêng công trình, không gồm đường, nên bị thiệt trong phép so này.
 - **Việc cho sinh viên.** Mở `isa_diem_mau.gpkg` trong QGIS, điền 1 hoặc 0 cho 150 điểm. Nếu kết quả đảo thứ tự các nguồn thì phải xem lại.
+
+## Tóm tắt để phản biện
+Dữ liệu chính gồm 8 ngày Landsat và 7 lượt ECOSTRESS. Ba chỗ dễ bị hỏi: loại 2 ngày vì khác số đông (NK-007), chọn lượt ECOSTRESS theo mức khớp với lớp phủ (NK-008), và nguồn ISA chưa được người kiểm bằng mắt (NK-009).

@@ -18,3 +18,6 @@ Ghi mỗi quyết định quan trọng một dòng để sau này giải thích 
 | 2026-12-23 | Phân tích chính dùng 10 ngày mùa nóng quang mây ≥ 94%, 2020–2025, Landsat 8/9. Bộ mốc 2000–2025 thành phần phụ. **Thay thế** quyết định cuối ngày 2026-12-16 | Ảnh trung vị thiếu nhiều ô; đúng phiếu đã ký; khớp mốc footprint | Sinh viên | NK-001 |
 | 2026-12-23 | Điểm mới: phân tích đa vũ trụ cho nhân tố LST, kèm mô phỏng có đáp án và so sánh ngày/đêm. Thêm RQ4, RQ5 | "GWR + SHAP" đã phổ biến | Sinh viên duyệt; chờ ý kiến giảng viên | NK-002, NK-003, NK-004 |
 | 2026-12-23 | Chỉ trích dẫn bài đã đối chiếu DOI và bài gốc; ghi mức đã đọc | Công cụ tìm kiếm từng gán nhầm kết quả | Claude đề xuất, sinh viên duyệt | NK-005 |
+| 2026-12-23 | Phân tích chính còn **8 ngày** Landsat (loại 2021-05-30 và 2022-09-30); 7 lượt ECOSTRESS | Hai ngày bị loại còn mây mỏng, tương quan 0,30 và −0,11 với các ngày khác | Claude, theo tiêu chí số | NK-007, NK-008 |
+| 2026-12-23 | ISA chính = WorldCover; Dynamic World, GHS và vector để kiểm độ nhạy | Bỏ sót 7,6%, nhận nhầm 1,9%, tốt nhất trong các ứng viên | Claude; **chờ giảng viên xác nhận** | NK-009 |
+| 2026-12-23 | Khóa bộ biến, các nhánh đa vũ trụ và tiêu chí "vững" trong `docs/KE-HOACH-PHAN-TICH.md` | Tránh chọn nhánh sau khi thấy kết quả | Claude, theo kế hoạch đã duyệt | NK-010, NK-011 |

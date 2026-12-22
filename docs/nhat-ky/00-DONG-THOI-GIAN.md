@@ -11,3 +11,9 @@
 | 23/12/2026, ghi bù | [NK-003](pha-0.md#nk-003) | Điểm mới, lần 2 | Chọn phân tích đa vũ trụ, chờ kiểm tra tính mới ở Pha 1 |
 | 23/12/2026, ghi bù | [NK-004](pha-0.md#nk-004) | Thêm dữ liệu ban đêm | ECOSTRESS có đủ lượt đêm để thử |
 | 23/12/2026, ghi bù | [NK-005](pha-0.md#nk-005) | Quy tắc trích dẫn | Không tin tóm tắt của công cụ tìm kiếm, phải đối chiếu bài gốc |
+| ghi bù 23/12/2026 02:29 | [NK-006](pha-1.md#nk-006) | Đổi nguồn tìm tài liệu | Dùng Europe PMC, DOAJ, Crossref; chọn 290 bài để đọc |
+| 23/12/2026 02:21 | [NK-007](pha-2.md#nk-007) | Kiểm 10 ngày "sạch" | Loại 2 ngày còn mây mỏng, giữ 8 ngày |
+| 23/12/2026 02:21 | [NK-008](pha-2.md#nk-008) | Chọn lượt ECOSTRESS | 7 trong 95 lượt dùng được |
+| 23/12/2026 02:25 | [NK-009](pha-2.md#nk-009) | Chọn nguồn ISA | WorldCover là chính, chờ sinh viên kiểm 150 điểm |
+| 23/12/2026 02:29 | [NK-010](pha-3.md#nk-010) | Chọn bộ biến | 8 biến, 7 nhân tố, chọn theo VIF mà không nhìn LST |
+| 23/12/2026 02:29 | [NK-011](pha-3.md#nk-011) | Khóa thiết kế | 49.920 xếp hạng, tiêu chí "vững" và dự đoán được ghi trước |
