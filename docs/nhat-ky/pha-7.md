@@ -19,3 +19,5 @@
 
 ## Tóm tắt để phản biện
 Danh sách bốn phường đứng đầu khá ổn định qua nhiều cách tính, nhưng thứ tự giữa bốn phường thì không. Câu dễ bị hỏi: "Vì sao khuyên trồng cây khi mô hình xếp cây gần cuối?" Xem NK-014 và NK-016.
+
+> **Cập nhật:** danh sách phường ở NK-021 đã được sửa sau khi rà mã. Dùng số ở [NK-022](pha-6.md#nk-022): ba phường, không phải bốn.

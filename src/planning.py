@@ -19,6 +19,7 @@ from core import GOOD_DAYS, PROC, RES, ROOT, anomaly, load, target_columns
 
 RAW = ROOT / "reports/data/raw"
 MIN_CELLS = 20
+MIN_COVER = 0.5  # phường phải có LST ở ít nhất nửa số ô thì cách tính dùng thời điểm đó mới được tính
 
 
 def population(d):
@@ -45,14 +46,15 @@ def main():
         q = d[d.WATER_PCT < .5] if water == "bo50" else d
         h = days[heat][q.index]
         g = h.groupby(q.phuong)
-        hot = g.mean() if stat == "trung_binh" else (h > h.quantile(.8)).groupby(q.phuong).mean()
+        hot = g.mean() if stat == "trung_binh" else (h > h.quantile(.8)).astype(float).where(h.notna()).groupby(q.phuong).mean()
+        hot = hot.where(h.notna().groupby(q.phuong).mean() >= MIN_COVER)
         pop = q.groupby("phuong").dan.sum() / (q.groupby("phuong").inside_frac.sum() * 0.0081)  # người/km²
         r = hot.rank(pct=True)
         return r if expo == "chi_nong" else (r + pop.rank(pct=True)) / 2 if expo == "nong_va_nguoi" else (hot - hot.min()).mul(pop).rank(pct=True)
 
     specs = list(product(days, ["trung_binh", "ty_le_o_nong"], ["chi_nong", "nong_va_nguoi", "nhan"], ["bo50", "giu"]))
     S = pd.DataFrame({"|".join(s): score(*s) for s in specs}).loc[keep]
-    top = S.rank(ascending=False) <= np.ceil(len(S) / 4)
+    top = (S.rank(ascending=False) <= np.ceil(S.notna().sum() / 4)).astype(float).where(S.notna())
     weight = pd.Series([1 / sum(x[0] in g for x in specs) for s in specs for g in [set(GOOD_DAYS) | {"tb8"} if s[0] in {*GOOD_DAYS, "tb8"} else {s[0]}]], S.columns)
     weight /= weight.sum()  # ba thời điểm (sáng, chiều, tối/đêm) nặng bằng nhau
     q = d[d.WATER_PCT < .5]
@@ -61,7 +63,8 @@ def main():
                       **{f"LST_{t}": days[t][q.index].groupby(q.phuong).mean() for t in ("tb8", "eco_chieu", "eco_dem")},
                       "khong_tham": g.ISA_wc.mean(), "mai": g.BLD_DEN.mean(), "nen_cung": g.nen_cung.mean(), "cay": g.TREE_PCT.mean(), "nuoc": d.groupby("phuong").WATER_PCT.mean()})
     T["diem_chinh"] = S["tb8|trung_binh|nong_va_nguoi|bo50"]
-    T["dong_thuan"] = top.mul(weight, axis=1).sum(axis=1)
+    T["dong_thuan"] = top.mul(weight, axis=1).sum(axis=1) / top.notna().mul(weight, axis=1).sum(axis=1)
+    T["so_cach"] = top.notna().sum(axis=1)
     T["dong_thuan_sang"] = top[[c for c in S if not c.startswith("eco")]].mean(axis=1)
     T["dong_thuan_dem"] = top[[c for c in S if c.startswith("eco_dem")]].mean(axis=1)
     T["muc"] = pd.cut(T.dong_thuan, [-.01, .25, .5, .75, .9, 1.01], labels=["thấp", "không kết luận", "mong manh", "khá vững", "vững"])

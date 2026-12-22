@@ -142,15 +142,43 @@ def full(city):
     return city, len(L), good, imp, sign, f
 
 
+def one_table(city):
+    return city, table(city)[2]
+
+
+def days_needed(reps=40):
+    """Cần bao nhiêu ngày ảnh? Mỗi lần chia ngẫu nhiên các ngày thành hai nửa: một nửa làm chuẩn, nửa kia để rút k ngày.
+    Hai nửa không trùng ngày nào, nên tỷ lệ khớp không bị lạc quan."""
+    rng, jobs = np.random.default_rng(2026), []
+    with ProcessPoolExecutor(6) as ex:
+        for city, good in ex.map(one_table, ("Huế", "Đà Nẵng")):
+            half = len(good) // 2
+            for r in range(reps):
+                o = list(rng.permutation(good))
+                jobs.append((city, tuple(o[:half]), f"chuan_{r}"))
+                jobs += [(city, tuple(o[half:half + k]), f"rut_{r}") for k in (1, 2, 3, 5, 8, 12) if k <= len(good) - half]
+        D = pd.DataFrame(list(ex.map(fit, jobs, chunksize=5)))
+    D[["loai", "lan"]] = D.nhan.str.split("_", expand=True)
+    out = []
+    for city, d in D.groupby("thanh_pho"):
+        ref = d[d.loai == "chuan"].set_index("lan")[list(G)].astype(float)
+        for k, q in d[d.loai == "rut"].groupby("so_ngay"):
+            v = q.set_index("lan")[list(G)].astype(float)
+            t3 = lambda s: set(s.nlargest(3).index)
+            out.append({"thanh_pho": city, "so_ngay": k, "so_ngay_chuan": int(d[d.loai == "chuan"].so_ngay.iloc[0]), "so_lan": len(v), "dung_top1": np.mean([v.loc[i].idxmax() == ref.loc[i].idxmax() for i in v.index]),
+                        "dung_ca_top3": np.mean([t3(v.loc[i]) == t3(ref.loc[i]) for i in v.index]), "tau_tb": np.mean([stats.kendalltau(v.loc[i], ref.loc[i])[0] for i in v.index]),
+                        "sai_lech_ty_trong": np.mean([(v.loc[i] - ref.loc[i]).abs().max() for i in v.index])})
+    O = pd.DataFrame(out)
+    O.to_csv(RES / "bao_nhieu_ngay.csv", index=False, encoding="utf-8-sig")
+    print(O.round(3).to_string(index=False))
+
+
 def main():
-    rng = np.random.default_rng(2026)
     with ProcessPoolExecutor(8) as ex:
         F = list(ex.map(full, CITIES))
         jobs = []
         for city, _, good, *_ in F:
             jobs += [(city, (g,), "tung_ngay") for g in good] + [(city, tuple(good), "tat_ca")]
-            if len(good) >= 12:
-                jobs += [(city, tuple(rng.choice(good, k, replace=False)), "rut") for k in (1, 2, 3, 5, 8, 12) for _ in range(20) if k < len(good)]
         D = pd.DataFrame(list(ex.map(fit, jobs, chunksize=4)))
     rows = []
     for city, n, good, imp, sign, f in F:
@@ -163,16 +191,6 @@ def main():
     pd.concat(rows).to_csv(RES / "thanh_pho_xep_hang.csv", index=False, encoding="utf-8-sig")
     pd.DataFrame([{"thanh_pho": c, "ngay_du_phu": n, "ngay_dat": len(g), **f} for c, n, g, _, _, f in F]).to_csv(RES / "thanh_pho_do_khop.csv", index=False, encoding="utf-8-sig")
     D.to_csv(RES / "thanh_pho_theo_ngay.csv", index=False, encoding="utf-8-sig")
-    out = []
-    for city, g in D[D.nhan == "rut"].groupby("thanh_pho"):
-        ref = D[(D.thanh_pho == city) & (D.nhan == "tat_ca")].iloc[0][list(G)].astype(float)
-        for k, q in g.groupby("so_ngay"):
-            v = q[list(G)].astype(float)
-            out.append({"thanh_pho": city, "so_ngay": k, "dung_top1": (v.idxmax(axis=1) == ref.idxmax()).mean(), "dung_ca_top3": np.mean([set(r.nlargest(3).index) == set(ref.nlargest(3).index) for _, r in v.iterrows()]),
-                        "tau_tb": np.mean([stats.kendalltau(r, ref)[0] for _, r in v.iterrows()]), "sai_lech_ty_trong": (v - ref).abs().max(axis=1).mean()})
-    O = pd.DataFrame(out)
-    O.to_csv(RES / "bao_nhieu_ngay.csv", index=False, encoding="utf-8-sig")
-    print("\n", O.round(3).to_string(index=False))
 
 
 if __name__ == "__main__":
@@ -182,5 +200,7 @@ if __name__ == "__main__":
         init_ee()
         with ThreadPoolExecutor(4) as ex:
             list(ex.map(fetch, CITIES))
+    elif sys.argv[1:] == ["ngay"]:
+        days_needed()
     else:
         main()

@@ -98,3 +98,7 @@ Trong các bài thực nghiệm có xếp hạng, kiểm tra nhân tố đứng 
 | 23/12/2026 02:46 | Làm rõ: ô cần có ít nhất một nửa số ngày ảnh để tính `LST_ANOM` | Chưa ghi trong bản khóa | NK-012 |
 | 23/12/2026 02:46 | Thêm phân tích thay thế lớp phủ (thăm dò) | Hệ số của cây dễ bị hiểu sai khi ISA có trong mô hình | NK-014 |
 | 23/12/2026 02:46 | CV ngẫu nhiên chỉ chạy trên 1/5 số bộ đa vũ trụ | Giảm thời gian; chỉ dùng để so R², không ảnh hưởng xếp hạng | NK-015 |
+| 23/12/2026 03:15 | Thêm kiểm tra chiều cao ban đêm và 5 cỡ khối CV (thăm dò) | Nghi chiều cao chỉ đại diện cho vị trí trung tâm | NK-016 |
+| 23/12/2026 03:15 | Ghi bù: bootstrap của ECOSTRESS chạy 100 lần, không phải 200 | Giảm thời gian; Landsat vẫn 200 lần | NK-022 |
+| 23/12/2026 03:15 | Ghi bù: mỗi lần mô phỏng lấy ngẫu nhiên 6.000 ô của lưới 150 m | Giảm thời gian | NK-022 |
+| 23/12/2026 03:15 | Kết quả MGWR không dùng để kết luận | Băng thông chạm mức nhỏ nhất cho phép (40 ô) | NK-022 |

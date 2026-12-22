@@ -2,7 +2,7 @@
 
 Chạy:  python src/mv_summary.py            (đọc các file da_vu_tru*.parquet)
        python src/mv_summary.py tam        (thử mã trên phần đã chạy xong)
-Đầu ra (reports/data/results/): dvt_tan_suat.csv, dvt_doi_ket_luan.csv, dvt_phuong_sai.csv, dvt_chieu.csv, dvt_tom_tat.csv
+Đầu ra (reports/data/results/): dvt_tan_suat.csv, dvt_doi_ket_luan.csv, dvt_phuong_sai.csv, dvt_chieu.csv, dvt_tom_tat.csv, dvt_theo_muc.csv, dvt_on_dinh.csv
 """
 import sys
 from itertools import combinations
@@ -58,6 +58,32 @@ def variance(d, R, dims):
     return pd.DataFrame(rows)
 
 
+BASE = {"target": "tb8", "cell": 90, "water": "bo50", "extent": "tat_ca", "isa": "wc", "height": "BLD_H", "variables": "A"}
+
+
+def by_level(D):
+    """Nhân tố nào đứng đầu khi cố định một mức của một lựa chọn."""
+    D = D.assign(top=D[COMMON].idxmax(axis=1))
+    out = [D.groupby(["thoi_diem", k]).top.value_counts(normalize=True).unstack(fill_value=0).reindex(columns=COMMON, fill_value=0).reset_index().rename(columns={k: "muc"}).assign(lua_chon=k) for k in DIMS]
+    return pd.concat(out)
+
+
+def stability(D):
+    """RQ3: giữ phân tích chính, chỉ đổi ngày ảnh hoặc cỡ ô; Kendall's W cho từng phương pháp."""
+    rows = []
+    for k, levels in (("ngay_anh", core.GOOD_DAYS), ("them_2_ngay_bi_loai", ["tb8", "tb10"]), ("trung_binh_hay_trung_vi", ["tb8", "tv8"]), ("co_o", [90, 120, 150, 300])):
+        dim = "cell" if k == "co_o" else "target"
+        for m in METHODS:
+            q = D[(D.phuong_phap == m) & D[dim].isin(levels)]
+            for o, v in BASE.items():
+                if o != dim:
+                    q = q[q[o] == v]
+            if len(q) > 1:
+                top = q[COMMON].idxmax(axis=1)
+                rows.append({"thay_doi": k, "phuong_phap": m, "so_muc": len(q), "kendall_w": kendall_w(q[COMMON].values), "hay_dung_dau": top.mode()[0], "ty_le": (top == top.mode()[0]).mean()})
+    return pd.DataFrame(rows)
+
+
 def main():
     if sys.argv[1:] == ["tam"]:
         P = [pd.read_pickle(f) for f in sorted((RES / "_dvt").glob("*.pkl"))]
@@ -105,9 +131,11 @@ def main():
     print("chênh R² ngẫu nhiên − khối:", (cv.r2_xgb_ngau_nhien - cv.r2_xgb_khoi).groupby([cv.thoi_diem, cv.cell]).median().round(3).to_dict())
     print(F.groupby("thoi_diem")[["r2_ols", "r2_xgb_khoi", "r2_rf_khoi"]].median().round(3).to_string())
     print(F[F.target.isin(["tb8", "tb10"])].groupby("target").r2_xgb_khoi.median().round(3).to_dict())
-    for n, x in (("tan_suat", freq), ("doi_ket_luan", sw), ("phuong_sai", va), ("chieu", sg), ("tom_tat", su)):
+    lv, st = by_level(D), stability(D)
+    for n, x in (("theo_muc", lv), ("on_dinh", st), ("tan_suat", freq), ("doi_ket_luan", sw), ("phuong_sai", va), ("chieu", sg), ("tom_tat", su)):
         if sys.argv[1:] != ["tam"]:
             x.to_csv(RES / f"dvt_{n}.csv", index=False, encoding="utf-8-sig")
+    print(lv.round(2).to_string(index=False)); print(st.round(3).to_string(index=False) if len(st) else "chưa đủ bộ để tính độ ổn định")
     print(su.round(3).to_string(index=False)); print(freq[freq.pham_vi == "tat_ca"].pivot(index="nhan_to", columns="thoi_diem", values=["top1", "top3"]).loc[COMMON].round(3).to_string())
     print(sw.round(3).to_string(index=False))
     print(va.groupby(["thoi_diem", "lua_chon"])[["bac_mot", "tong"]].mean().unstack(0).round(3).to_string())
