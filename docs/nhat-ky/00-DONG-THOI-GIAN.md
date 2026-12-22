@@ -31,3 +31,5 @@
 | 23/12/2026 03:27 | [NK-023](pha-1.md#nk-023) | Kiểm lại tính mới | Vẫn chưa thấy bài trùng; thêm một tiền lệ so hai cách hồi quy |
 | 23/12/2026 03:34 | [NK-024](pha-1.md#nk-024) | Rà lại toàn bộ bảng mã hóa | 24% số ô phải sửa hoặc bỏ; bề mặt không thấm không còn là nhân tố đứng đầu nhiều nhất trong tài liệu |
 | 23/12/2026 03:39 | [NK-025](pha-7.md#nk-025) | Đối chiếu số trong sản phẩm | Sửa 4 chỗ; nói rõ tỷ lệ đồng thuận của phường có trọng số |
+| 23/12/2026 04:07 | [NK-026](pha-5.md#nk-026) | Đa vũ trụ đủ 4.992 bộ | Bề mặt không thấm đứng đầu 74,3% (mong manh), vào nhóm 3 đứng đầu 96% (vững); cách xếp hạng ảnh hưởng mạnh nhất |
+| 23/12/2026 04:08 | [NK-027](pha-8.md#nk-027) | Dựng bản cuối báo cáo Word, slide, poster | Số đa vũ trụ là số cuối; còn 4 việc cần người thật |

@@ -44,7 +44,7 @@ def main():
     stat(s, 8.3, 5.15, 4.4, 1.6, f"{ng} nhóm", "nhân tố khác nhau được xếp thứ nhất", 32, c=RED)
     foot(s, f"Nguồn: tổng quan của đề tài, 118 bài thực nghiệm, {nr} bài có xếp hạng.")
 
-    s = d.slide("Nhóm chạy mọi cách phân tích hợp lý, thay vì chọn một cách", "Mỗi nhà nghiên cứu phải chọn ngày ảnh, cỡ ô, nguồn dữ liệu, phương pháp. Mỗi lựa chọn đều hợp lý. Chúng tôi chạy hết để xem kết luận có đổi không. Danh sách lựa chọn và ngưỡng 'vững' được khóa trên git trước khi chạy.")
+    s = d.slide("Nhóm chạy hết các cách đã chốt trước, thay vì chọn một cách", "Mỗi nhà nghiên cứu phải chọn ngày ảnh, cỡ ô, nguồn dữ liệu, phương pháp. Mỗi lựa chọn đều hợp lý. Chúng tôi chạy hết để xem kết luận có đổi không. Danh sách lựa chọn và ngưỡng 'vững' được khóa trên git trước khi chạy.")
     ch = [("13", "cách lấy ngày ảnh"), ("4", "cỡ ô: 90–300 m"), ("3", "cách xử lý mặt nước"), ("2", "khu vực: tất cả, lõi"), ("4", "nguồn bề mặt không thấm"), ("2", "cách đo chiều cao"), ("2", "bộ biến"), ("10", "cách xếp hạng")]
     for i, (n, l) in enumerate(ch):
         x, y = .6 + (i % 4) * 3.05, 1.9 + (i // 4) * 1.55

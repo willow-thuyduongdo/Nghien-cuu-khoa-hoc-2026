@@ -52,7 +52,20 @@ Mỗi câu gồm câu trả lời ngắn, bằng chứng và **điểm yếu cò
 
 ## C. Điểm mới
 
-<!-- DVT -->
+### 10. Vì sao gọi kết quả là “mong manh” khi bê tông đứng đầu tới 74,3%?
+- **Trả lời.** Ngưỡng “khá vững” đặt trước khi chạy là 75%. Kết quả thiếu 0,7 điểm, và nhóm không đổi ngưỡng sau khi thấy số. Điều vững là bê tông thuộc nhóm 3 đứng đầu (96%).
+- **Bằng chứng.** NK-026, `dvt_tom_tat.csv`, mục 5 của kế hoạch đã khóa.
+- **Điểm yếu.** Ngưỡng 75% và 90% là quy ước. Các nhánh nặng bằng nhau nên 74,3% không phải xác suất đúng.
+
+### 11. Có phải nhóm chọn WorldCover vì nó cho kết quả đẹp?
+- **Trả lời.** Không. WorldCover được chọn vì khớp dấu chân nhà và đường nhất, trước khi chạy đa vũ trụ. Nhưng đúng là nó thuận lợi nhất: bê tông đứng đầu 92%, còn ba nguồn kia 66–70%. Báo cáo nêu cả bốn.
+- **Bằng chứng.** NK-009, NK-026, `dvt_theo_muc.csv`.
+- **Điểm yếu.** Chưa kiểm tại chỗ 150 điểm. Chưa tách được khả năng WorldCover trùng tín hiệu với cây xanh.
+
+### 12. Cách xếp hạng làm đổi kết luận nhiều nhất. Vậy nên tin cách nào?
+- **Trả lời.** Không cách nào đúng cho mọi câu hỏi. Tương quan tính cả phần chung giữa các nhân tố; hoán vị chỉ tính phần riêng. Trong mô phỏng, hoán vị trên XGBoost tìm đúng phần riêng nhiều nhất. Nên dùng ít nhất hai cách và nói rõ câu hỏi.
+- **Bằng chứng.** NK-018, NK-026, `dvt_doi_ket_luan.csv`: đổi cách xếp hạng làm đổi nhân tố đứng đầu 34%, đổi ngày ảnh 17%.
+- **Điểm yếu.** Mô hình sai số không gian xếp mặt nước đứng đầu (42%) trên bê tông (39%). Nhóm chưa giải thích trọn vẹn khác biệt này.
 
 ### 13. Phép mô phỏng có thiên vị phương pháp hoán vị không?
 - **Trả lời.** Có một phần. Đáp án được định nghĩa là phần đóng góp **riêng** của từng nhân tố. Tương quan và LMG cố ý tính cả phần chung nên chịu thiệt.

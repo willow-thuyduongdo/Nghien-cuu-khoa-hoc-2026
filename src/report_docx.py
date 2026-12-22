@@ -45,7 +45,7 @@ def front(k):
           f"**Ban đêm thì khác.** Chiều cao nhà đứng đầu ở {pct(top.ty_le['dem'])} số cách xếp hạng. Nhưng phần lớn tín hiệu này là do nhà cao tập trung gần trung tâm.",
           "**Kết quả khác nhau theo nơi.** Trong Vành đai 1, hầu hết bề mặt đã là bê tông nên mật độ nhà mới tạo ra khác biệt, còn nhà cao đi cùng bề mặt mát hơn vào buổi sáng.",
           mv_line(), "**Ba phường nên xem xét trước:** Bạch Mai, Ô Chợ Dừa và Đống Đa. Tỷ lệ đồng thuận của ba phường là 79–87% qua 132 cách tính."])
-    k.p("Đóng góp chính là phép thử “đa vũ trụ”: chạy mọi tổ hợp lựa chọn phân tích hợp lý trên cùng một bộ dữ liệu. Trong 237 bài đã tổng hợp, nhóm chưa tìm thấy bài nào làm điều này cho nhân tố của LST đô thị. Mọi kết quả là **mối liên hệ**, không phải bằng chứng nhân quả, và LST không phải nhiệt độ không khí mà người dân cảm nhận.")
+    k.p("Đóng góp chính là phép thử “đa vũ trụ”: chạy mọi tổ hợp của tám lựa chọn phân tích đã chốt trước, trên cùng một bộ dữ liệu. Trong 237 bài đã tổng hợp, nhóm chưa tìm thấy bài nào làm điều này cho nhân tố của LST đô thị. Mọi kết quả là **mối liên hệ**, không phải bằng chứng nhân quả, và LST không phải nhiệt độ không khí mà người dân cảm nhận.")
     k.toc()
 
 
