@@ -36,9 +36,9 @@ def main():
     e = ev.set_index("nhom"); up, dn, nr, ng = e.chieu_duong["ISA"], e.chieu_am["ISA"], ev.dung_dau.sum(), (ev.dung_dau > 0).sum()
     s = d.slide("Các nghiên cứu đồng ý cái gì làm nóng, nhưng không đồng ý cái gì quan trọng nhất", f"Chiều tác động rất thống nhất: {up} trên {up + dn} bài có chiều rõ đều ghi bề mặt không thấm đi cùng nóng. Nhưng hỏi nhân tố nào đứng đầu thì {nr} bài chia ra {ng} nhóm. Lưu ý: các bài được chọn theo hạn ngạch chủ đề, nên biểu đồ không đại diện cho mọi bài trên thế giới.")
     lab = {"ISA": "Bề mặt không thấm", "CAY": "Tỷ lệ cây xanh", "NDBI": "Chỉ số xây dựng", "MATDO": "Mật độ xây dựng", "NDVI": "Chỉ số thực vật", "CAO": "Chiều cao nhà", "KHAC": "Khác", "DIAHINH": "Địa hình", "KTXH": "Kinh tế, dân số", "CAUTRUC": "Cấu trúc cảnh quan", "NUOC": "Mặt nước"}
-    q = ev[ev.dung_dau > 0].set_index("nhom").dung_dau.sort_values(ascending=False)
-    text(s, .6, 1.75, 7, .35, f"Số bài xếp nhân tố này đứng đầu ({nr} bài)", 14, GREY)
-    bars(s, .5, 2.05, 7.2, 4.8, [lab[i] for i in q.index], {"Số bài": q.tolist()}, "0", 14, highlight=[0], alt="Biểu đồ cột: " + "; ".join(f"{lab[i]} {v} bài" for i, v in q.items()))
+    q = ev[ev.dung_dau > 0].set_index("nhom").dung_dau.sort_values(ascending=False); q = q.reindex([i for i in q.index if i != "KHAC"] + ["KHAC"])
+    text(s, .6, 1.75, 7, .35, f"Số bài xếp nhân tố này đứng đầu ({nr} bài). Đậm: nhóm xây dựng", 14, GREY)
+    bars(s, .5, 2.05, 7.2, 4.8, [lab[i] for i in q.index], {"Số bài": q.tolist()}, "0", 14, highlight=[i for i, n in enumerate(q.index) if n in ("ISA", "NDBI", "MATDO")], alt="Biểu đồ cột: " + "; ".join(f"{lab[i]} {v} bài" for i, v in q.items()))
     stat(s, 8.3, 1.85, 4.4, 1.45, "237 bài", "đã đọc và ghi vào một bảng chung (125 bài có toàn văn)", 32)
     stat(s, 8.3, 3.5, 4.4, 1.45, f"{up} trên {up + dn}", "bài có chiều rõ: bê tông đi cùng nóng", 32)
     stat(s, 8.3, 5.15, 4.4, 1.6, f"{ng} nhóm", "nhân tố khác nhau được xếp thứ nhất", 32, c=RED)

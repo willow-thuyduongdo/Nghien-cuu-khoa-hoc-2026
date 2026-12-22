@@ -19,3 +19,4 @@
 | VD-15 | 23/12/2026 03:15 | MGWR chọn cửa sổ nhỏ nhất được phép (40 ô) | Cùng nguyên nhân VD-12 | Không dùng MGWR để kết luận | Bỏ một kết luận về mật độ xây dựng | Đóng |
 | VD-16 | 23/12/2026 | Chưa ai kiểm ISA ngoài thực địa hoặc trên ảnh rõ nét | Cần người thật | 150 điểm mẫu sẵn ở `isa_diem_mau.gpkg` | ISA là nhân tố đứng đầu nên sai số ở đây quan trọng | **Mở, cần sinh viên** |
 | VD-17 | 23/12/2026 | 22 bài sát đề tài chưa đọc được | Thu phí | Danh sách ở `docs/tong-quan/BAI-CAN-LAY.md` | Có thể làm yếu nhận định về tính mới | **Mở, cần sinh viên** |
+| VD-18 | 23/12/2026 03:34 | 3 trên 20 ô kiểm ngẫu nhiên trong bảng mã hóa tài liệu bị sai | Hướng dẫn mã hóa xếp SVF chung với chiều cao; coi bài một nhân tố là bài xếp hạng | Rà lại cả 314 ô với bài gốc (NK-024) | Số bài có xếp hạng từ 80 còn 58; bỏ một câu trong báo cáo | Đóng |

@@ -75,7 +75,7 @@ def correct(A):
     if not f.exists():
         return
     d = pd.read_csv(f, dtype=str, keep_default_na=False)
-    for r in d[d.ket_luan == "sai"].itertuples():
+    for r in d[d.ket_luan != "dung"].itertuples():  # dòng không kiểm được cũng bỏ, chỉ giữ dòng đã đối chiếu
         a = A[r.ma]
         if r.muc == "chieu":
             a["chieu"].pop(r.nhom, None)

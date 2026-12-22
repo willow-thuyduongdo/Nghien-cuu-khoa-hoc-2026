@@ -19,30 +19,32 @@ Tìm ngày 23/12/2026. Mã trong ngoặc (ví dụ VN014) là mã bài trong [ma
 - **DOI.** Cả 268 DOI đều trả về đúng tên bài trên Crossref.
 - **Giới hạn.** Thiên về bài mở và tiếng Anh. Các bài chọn theo hạn ngạch nên **không** suy ra tỷ lệ cho toàn ngành. 22 bài chưa đọc phần lớn ở tạp chí thu phí (*Sustainable Cities and Society*, *Building and Environment*), trong đó có nhiều bài sát đề tài.
 
+- **Đính chính 23/12/2026.** Đã đối chiếu lại toàn bộ 314 ô về chiều tác động và nhân tố đứng đầu với bài gốc: 240 đúng, 66 sai, 8 không kiểm được. Chỉ giữ ô đúng hoặc đã sửa. Chi tiết từng ô ở [dinh-chinh.csv](dinh-chinh.csv), lý do ở NK-024. Mọi số dưới đây là số sau đính chính.
+
 ## 2. Tài liệu đồng ý ở đâu
 Trong 118 bài thực nghiệm:
 
 | Nhóm nhân tố | Đứng đầu | Ghi làm nóng | Ghi làm mát |
 |---|---|---|---|
-| Bề mặt không thấm | 13 | 36 | 0 |
-| NDBI | 9 | 13 | 0 |
-| Mật độ xây dựng | 7 | 26 | 0 |
-| Tỷ lệ cây xanh | 9 | 1 | 42 |
-| NDVI | 7 | 1 | 32 |
-| Mặt nước | 4 | 0 | 26 |
-| Chiều cao, khối tích | 7 | 2 | 17 |
+| Bề mặt không thấm | 7 | 31 | 0 |
+| NDBI | 7 | 13 | 0 |
+| Mật độ xây dựng | 6 | 23 | 0 |
+| Tỷ lệ cây xanh | 4 | 1 | 31 |
+| NDVI | 8 | 1 | 31 |
+| Mặt nước | 2 | 0 | 23 |
+| Chiều cao, khối tích | 3 | 4 | 13 |
 
 **Chiều** tác động ban ngày rất thống nhất: xây dựng làm nóng, cây và nước làm mát. Vùng khô là ngoại lệ: ở 65 trên 93 thành phố khô hạn, LST ban ngày giảm khi tỷ lệ không thấm tăng (HINHTHAI016), Cairo là "đảo mát" ban ngày (DEM014), nhiều đô thị Ấn Độ cũng vậy trước mùa mưa (DEM012).
 
 ## 3. Tài liệu mâu thuẫn ở đâu
-**Thứ hạng** thì không thống nhất. 80 bài có xếp hạng chia cho 11 nhóm nhân tố khác nhau.
+**Thứ hạng** thì không thống nhất. 58 bài có xếp hạng chia cho 11 nhóm nhân tố khác nhau.
 - *Cùng thành phố, cùng khu vực, ngược kết luận.* Trong vành đai 5 Bắc Kinh, ML005 thấy hình thái 3D mạnh ở cỡ ô lớn, ML014 thấy mạnh ở cỡ ô nhỏ (cả hai mới đọc tóm tắt).
-- *Thứ hạng đổi theo thành phố.* ML017 (9 thành phố đồng bằng Châu Giang), HINHTHAI001 (62 thành phố), SEA003 (16 đô thị Đông Nam Á).
+- *Thứ hạng đổi theo thành phố.* ML017 (9 thành phố đồng bằng Châu Giang), HINHTHAI001 (62 thành phố).
 - *Thứ hạng đổi theo năm.* VN001 (Đà Nẵng).
-- *Thứ hạng đổi giữa ngày và đêm.* DEM009 (Thiên Tân): ban ngày là NDVI, ban đêm là chiều cao nhà và cây. DEM022 (New York): với **nhiệt độ tán cây**, nhà cao làm mát ban ngày, giữ ấm ban đêm.
+- *Thứ hạng đổi giữa ngày và đêm.* DEM009 (Thiên Tân): ban ngày là NDVI, ban đêm là chiều cao nhà và cây. GWR015 (Bắc Kinh): ban ngày NDVI nổi bật, ban đêm hình thái 3D mạnh hơn. DEM022 (New York): với **nhiệt độ tán cây**, nhà cao làm mát ban ngày, giữ ấm ban đêm.
 - *Xử lý mặt nước.* VN014 (Hà Nội): bỏ pixel nước làm R² giữa LST và NDVI năm 2007 tăng từ 0,001 lên 0,316.
 
-**Cách làm có giải thích được mâu thuẫn không?** Từ bảng mã hóa thì **chưa**: nhân tố đứng đầu không liên quan rõ tới cách đo (Cramér's V 0,28; p = 0,22), cỡ ô (p = 0,27), ngày/đêm (p = 0,46) hay việc dùng chỉ số phổ (p = 0,11). Các bài khác nhau cùng lúc ở quá nhiều điểm nên so giữa các bài không tách được nguyên nhân. Đây là lý do phải thử trên **cùng một** bộ dữ liệu.
+**Cách làm có giải thích được mâu thuẫn không?** Từ bảng mã hóa thì **chưa**: nhân tố đứng đầu không liên quan rõ tới cách đo (Cramér's V 0,32; p = 0,30), cỡ ô (p = 0,32), ngày/đêm (p = 0,27). Việc dùng chỉ số phổ có p = 0,03, nhưng thử năm lần thì ngưỡng phải là 0,01, nên chưa coi là bằng chứng. Các bài khác nhau cùng lúc ở quá nhiều điểm nên so giữa các bài không tách được nguyên nhân. Đây là lý do phải thử trên **cùng một** bộ dữ liệu.
 
 ## 4. Các bài ít báo cáo điều gì
 Trong 64 bài thực nghiệm có toàn văn: 15 bài nêu cách kiểm định chéo, 26 bài nêu cách xử lý nước, 36 bài nêu số ngày ảnh. Trong 118 bài: 6 bài kiểm định theo không gian, 15 bài thử nhiều cỡ ô, 27 bài thử nhiều mô hình, 15 bài thay đổi từ ba lựa chọn trở lên.

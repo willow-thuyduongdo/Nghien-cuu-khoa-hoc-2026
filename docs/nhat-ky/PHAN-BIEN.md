@@ -90,4 +90,4 @@ Mỗi câu gồm câu trả lời ngắn, bằng chứng và **điểm yếu cò
 ### 19. Đã trích dẫn 237 bài, có đọc hết không?
 - **Trả lời.** 125 bài có toàn văn, 112 bài chỉ có tóm tắt (ghi dấu [T]). Bài dài được đọc qua bản rút gọn.
 - **Bằng chứng.** `docs/tong-quan/ma-hoa.csv`; 40 bài được ghi lại lần hai, kappa 0,93 cho nhân tố đứng đầu.
-- **Điểm yếu.** Hai lượt ghi đều do AI làm, nên có thể sai giống nhau.
+- **Điểm yếu.** Hai lượt ghi đều do AI làm và từng sai giống nhau. Khi rà lại 314 ô, 24% phải sửa hoặc bỏ (NK-024). Bảng hiện tại đã sửa, nhưng sinh viên vẫn nên tự kiểm một số ô.

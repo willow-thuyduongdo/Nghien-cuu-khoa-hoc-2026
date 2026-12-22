@@ -30,3 +30,21 @@
 - **Kết quả.** Vẫn chưa thấy bài đa vũ trụ cho nhân tố LST. Nhưng tìm ra một tiền lệ mình đã bỏ sót: Qiao và cs. (10.1080/01431161.2018.1484962) so hai cách hồi quy cho LST đô thị và thấy vai trò của NDVI không ổn định.
 - **Quyết định.** Dẫn bài này trong báo cáo, vì nó cho thấy ý “kết luận phụ thuộc cách phân tích” đã có người nêu ở quy mô nhỏ. Điểm mới của đề tài là phạm vi: 7 lựa chọn dữ liệu và 10 cách xếp hạng, chạy đủ tổ hợp.
 - **Độ chắc.** Vừa. Mới đọc tóm tắt của bài này; toàn văn thu phí.
+
+<a id="nk-024"></a>
+## NK-024. Bảng mã hóa có lỗi hệ thống, rà lại toàn bộ (đang ở Pha 8, 23/12/2026 03:34)
+
+- **Phát hiện.** Agent phụ kiểm ngẫu nhiên 20 cặp bài – chiều tác động: 3 sai. Sửa riêng ba chỗ đó là không đủ, nên mình cho rà lại **cả 314 ô** về chiều tác động và nhân tố đứng đầu, hai agent, mỗi ô phải có câu trích nguyên văn. Mã kiểm tra xác nhận mọi câu trích đều có thật trong bài.
+- **Kết quả.** 240 đúng, 66 sai, 8 không kiểm được (`docs/tong-quan/dinh-chinh.csv`). Tức là 24% số ô bị sửa hoặc bỏ.
+- **Nguyên nhân, phần lớn do mình:**
+  1. Hướng dẫn mã hóa của mình xếp SVF (độ thoáng bầu trời) chung nhóm với chiều cao nhà. Hai biến này ngược chiều nhau.
+  2. Bài chỉ xét một nhân tố bị ghi là “nhân tố đó đứng đầu”.
+  3. Bài chỉ so các lớp LCZ bị ghi là có đo mật độ hoặc tỷ lệ cây.
+- **Vì sao kiểm lần đầu không bắt được.** Hai lượt mã hóa khớp nhau với kappa 0,91–0,93, vì cả hai cùng theo một hướng dẫn sai. **Khớp nhau không có nghĩa là đúng.**
+- **Kết luận nào đổi?**
+  - Số bài có xếp hạng: 80 còn 58.
+  - “Bề mặt không thấm đứng đầu nhiều nhất trong tài liệu (13 bài)” **không còn đúng**: chỉ 7 bài, ngang NDBI và dưới NDVI (8). Câu còn đúng là cả nhóm xây dựng cộng lại (20 trên 58) nhiều hơn các nhóm khác.
+  - Chiều tác động vẫn thống nhất: không thấm 31 trên 31 bài đi cùng nóng, nước 23 trên 23 đi cùng mát.
+  - Chiều cao nhà kém thống nhất hơn trước: 13 bài mát, 4 bài nóng.
+- **Không ảnh hưởng** tới phân tích ở Hà Nội: các nhánh đa vũ trụ đã khóa trước và không dùng cột này.
+- **Còn yếu.** Agent đọc theo đoạn quanh từ khóa, không đọc trọn bài. Sinh viên nên tự kiểm vài ô trong `dinh-chinh.csv`.
