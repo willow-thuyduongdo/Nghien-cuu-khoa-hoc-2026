@@ -1,0 +1,315 @@
+﻿ma,muc,nhom,gia_tri_cu,ket_luan,nhom_dung,gia_tri_dung,bang_chung,ghi_chu
+DEM001,chieu,CAO,-,sai,,,low-rise zones generally had higher LST than high-rise LCZs,"Chỉ so lớp LCZ, không đo riêng nhân tố; nếu chấp nhận LCZ làm đại diện thì chiều đúng."
+DEM001,chieu,MATDO,+,sai,,,urban landscapes of compact buildings tended to heat up faster than open buildings,"Chỉ so lớp LCZ, không đo riêng nhân tố; nếu chấp nhận LCZ làm đại diện thì chiều đúng."
+DEM001,chieu,CAY,khong_ro,dung,,,"vegetation cover, percentage of impervious surface, and population size were related to LST","Chỉ nêu có liên hệ, không nêu chiều."
+DEM001,chieu,ISA,khong_ro,dung,,,"vegetation cover, percentage of impervious surface, and population size were related to LST","Chỉ nêu có liên hệ, không nêu chiều."
+DEM009,chieu,NDVI,-,dung,,,"Overall, NDVI is negatively correlated with LST across all three grid scales.",
+DEM009,chieu,CAY,+,sai,,,trees at 0–3 m height (TH) exhibited a positive correlation with LST,"Dấu + là của chiều cao cây (TH), không phải tỷ lệ/diện tích cây"
+DEM009,dung_dau,NDVI,,dung,,,NDVI and bare land coverage have the greatest impact on daytime LST,
+DEM010,chieu,CAY,-,sai,,,"meanwhile the LCZ 4, A/B and G have lower SUHI","Chỉ so lớp LCZ, không đo riêng nhân tố; nếu chấp nhận LCZ làm đại diện thì chiều đúng."
+DEM010,chieu,NUOC,-,sai,,,"meanwhile the LCZ 4, A/B and G have lower SUHI","Chỉ so lớp LCZ, không đo riêng nhân tố; nếu chấp nhận LCZ làm đại diện thì chiều đúng."
+DEM011,chieu,MATDO,khong_ro,sai,,,"Densely built zones (LCZ 2, LCZ 5) exhibited the highest temperatures, especially at night","Biến là lớp LCZ, không đo mật độ xây dựng"
+DEM012,chieu,NDVI,-,dung,,,SUHII are negatively correlated with the difference in NDVI between urban and non-urban regions,Theo chênh lệch đô thị–ngoại ô.
+DEM012,dung_dau,KHAC,,sai,,,Reduction of evaporative cooling is considered to be the dominant factor contributing to UHI,"Nhận định định tính, không có cách đo xếp hạng các nhân tố."
+DEM013,chieu,ISA,+,dung,,,Controlling the percent impervious surface in construction land at a relatively low level,
+DEM016,chieu,CAY,-,dung,,,parks containing certain dense trees and water had better CE inside and out,
+DEM016,chieu,NUOC,khong_ro,sai,NUOC,-,"The parks with water were cooler than LCZA, LCZB, and LCZC.",Công viên có mặt nước mát hơn (ban ngày).
+DEM016,chieu,CAO,khong_ro,dung,,,The height and density of buildings had a relatively obvious impact on the CE of parks,"Tác động lên hiệu ứng làm mát, không nêu chiều LST."
+DEM016,chieu,MATDO,khong_ro,dung,,,The height and density of buildings had a relatively obvious impact on the CE of parks,"Tác động lên hiệu ứng làm mát, không nêu chiều LST."
+DEM017,chieu,MATDO,+,sai,,,Compact buildings generally experience higher SUHII than open buildings,"Biến là lớp LCZ (compact/open), không đo mật độ"
+DEM017,chieu,CAY,-,sai,,,vegetation and water bodies act as heat sinks during the day and heat sources at night,"So theo lớp phủ/LCZ, chiều ban ngày đúng [thống nhất hai lô] chỉ so lớp LCZ, không đo tỷ lệ"
+DEM017,chieu,NUOC,-,sai,,,vegetation and water bodies act as heat sinks during the day and heat sources at night,"So theo lớp phủ/LCZ, chiều ban ngày đúng [thống nhất hai lô] chỉ so lớp LCZ, không đo tỷ lệ"
+DEM018,chieu,MATDO,+,sai,,,high-temperature areas during the day were concentrated in building areas,"Chỉ so lớp LCZ, không đo riêng nhân tố; nếu chấp nhận LCZ làm đại diện thì chiều đúng."
+DEM018,chieu,NUOC,-,sai,,,low-temperature areas were concentrated in natural landscape areas comprising trees and water bodies,"Chỉ so lớp LCZ, không đo riêng nhân tố; nếu chấp nhận LCZ làm đại diện thì chiều đúng."
+DEM018,chieu,CAY,-,sai,,,low-temperature areas were concentrated in natural landscape areas comprising trees and water bodies,"Chỉ so lớp LCZ, không đo riêng nhân tố; nếu chấp nhận LCZ làm đại diện thì chiều đúng."
+DEM019,chieu,CAO,khong_ro,sai,,,we analyzed the influence between SVF and LST in different spatial and temporal scales,"Chỉ đo SVF, không thuộc CAO"
+DEM019,dung_dau,CAO,,sai,,,we analyzed the influence between SVF and LST in different spatial and temporal scales,"Chỉ một nhân tố SVF, không có xếp hạng; SVF không thuộc CAO"
+DEM020,dung_dau,DIAHINH,,sai,,,Altitude shows the strongest contrast among zones,"Chỉ LST đêm; tương quan theo vùng, không xếp hạng chung."
+DEM021,chieu,NDBI,+,dung,,,a positive correlation existed between NDBI and LST,
+DEM021,chieu,NDVI,-,dung,,,negative correlations of LST with NDVI and MNDWI,
+DEM021,chieu,ISA,+,dung,,,"we found positive correlations between ISF, BH, BD, and FAR and LST whether in daytime or nighttime",
+DEM021,chieu,MATDO,+,dung,,,the building density showed an especially significant positive association with LST,
+DEM021,chieu,CAO,+,dung,,,"we found positive correlations between ISF, BH, BD, and FAR and LST whether in daytime or nighttime",
+DEM021,dung_dau,NDBI,,dung,,,"NDBI shows the greatest influence in summer, while NDVI exhibits the biggest impact in winter",Đứng đầu vào mùa hè; mùa đông là NDVI
+DEM022,chieu,CAY,-,sai,,,we provide the first diurnal analysis of city-scale canopy temperature,"Kết quả là nhiệt độ tán cây, không phải LST đô thị; bỏ."
+DEM022,chieu,NUOC,-,sai,,,we provide the first diurnal analysis of city-scale canopy temperature,"Kết quả là nhiệt độ tán cây, không phải LST đô thị; bỏ."
+DEM022,chieu,CAO,-,sai,,,we provide the first diurnal analysis of city-scale canopy temperature,"Kết quả là nhiệt độ tán cây, không phải LST đô thị; bỏ."
+DEM022,dung_dau,CAY,,sai,,,we provide the first diurnal analysis of city-scale canopy temperature,"Kết quả là nhiệt độ tán cây, không phải LST đô thị; bỏ."
+DEM023,chieu,ISA,+,dung,,,a higher proportion of grey space was associated with higher model-predicted LST_D,
+DEM023,chieu,MATDO,+,dung,,,"BD mainly operated in LCZ 1–3, contributing 25.4% and 27.5% to daytime LST",Chiều + suy từ tương tác BD và B_PLAND
+DEM023,chieu,CAO,-,dung,,,each 0.5 increase in normalized BH was associated with an overall decrease of approximately,
+DEM023,chieu,CAY,-,sai,CAY,khong_ro,G_PLAND did not show a consistent cooling effect on daytime LST,Chiều âm chỉ rõ cho ban đêm
+DEM023,dung_dau,ISA,,dung,,,"B_PLAND showed the most stable contribution, with an average value of 26.78%",Xếp theo LCZ; B_PLAND (không gian xám) lớn nhất
+DEM025,dung_dau,KTXH,,sai,,,A similar pattern held for Latinx neighborhoods.,"Chỉ xét biến xã hội, không xếp hạng thu nhập trên chủng tộc."
+DEM026,dung_dau,KTXH,,sai,,,analysis framework to systematically assess the spatiotemporal response patterns and coupling mechanisms between LST and NTL,"Chỉ xét NTL, không có xếp hạng"
+DEM028,dung_dau,KTXH,,dung,,,present-day income inequality is a stronger predictor of heat burden than the legacy of redlining,Chỉ so hai biến xã hội.
+GIAIPHAP001,chieu,CAY,-,dung,,,the increase in FTC has a substantial impact on reducing,
+GIAIPHAP001,dung_dau,CAY,,sai,,,"reductions in T _s and T _a , respectively, for every 1% increase in fractional tree cover","Chỉ xét che phủ cây, không xếp hạng"
+GIAIPHAP005,chieu,NUOC,-,dung,,,An appreciable average temperature dip of 7.51 °C and 3.12 °C is observed,
+GIAIPHAP005,dung_dau,NUOC,,sai,,,stream water features affect the temperature variation in urban areas,"Bài chỉ nghiên cứu một nhân tố, không có xếp hạng tầm quan trọng."
+GIAIPHAP006,chieu,CAY,-,dung,,,green spaces reduced the LST of the whole study area by 1.32°C,
+GIAIPHAP006,dung_dau,CAUTRUC,,khong_kiem_duoc,,,green space area (GA) and shape index (GSI) possess an obvious influence on green space cooling capacity,"Không xếp hạng chung; GSI đầu với cường độ mát, GA đầu với diện tích mát"
+GIAIPHAP010,chieu,NUOC,-,dung,,,Suzhou Bay is broadly capable of lowering daytime temperatures.,
+GIAIPHAP010,dung_dau,NUOC,,sai,,,the distance to the Suzhou Bay is a great factor for the relationship,"Bài chỉ nghiên cứu một nhân tố, không có xếp hạng tầm quan trọng."
+GIAIPHAP012,chieu,NDVI,-,dung,,,NDMI (vegetation moisture content) correlated more strongly with LST,
+GIAIPHAP012,dung_dau,KHAC,,dung,,,NDMI (vegetation moisture content) correlated more strongly with LST,Chỉ so hai chỉ số bằng tương quan
+GIAIPHAP016,chieu,NUOC,-,dung,,,the cooling effect of water bodies were stronger than that of vegetation in most cases,
+GIAIPHAP016,chieu,CAY,-,dung,,,the cooling effect of water bodies were stronger than that of vegetation in most cases,
+GIAIPHAP016,dung_dau,NUOC,,dung,,,the cooling effect of water bodies were stronger than that of vegetation in most cases,Chỉ so hai nhân tố.
+GIAIPHAP017,chieu,NUOC,-,dung,,,LST variations along a river are more related to its transverse width,
+GIAIPHAP017,chieu,CAY,-,dung,,,The cooling effect of a river reach could be enhanced if it is accompanied by green spaces.,Hệ số bề rộng dải xanh âm
+GIAIPHAP017,chieu,NDVI,-,dung,,,"the width of riverside green spaces and the NDVI of riverside green spaces, influence",Hệ số NDVI âm trong bảng hồi quy
+GIAIPHAP017,dung_dau,NUOC,,dung,,,Land surface temperature (LST) variations along the river are more related to the width of the river reach,
+GWR005,dung_dau,CAUTRUC,,dung,,,"in August, the average size of green spaces is most influential","Hạng nhất đổi theo tháng (LSI, AREA_MN, PD), đều là cấu trúc."
+GWR007,chieu,MATDO,+,dung,,,"an obvious positive correlation was found between urban BH, BD, and LST",Mật độ cao lại mát hơn mật độ trung bình
+GWR007,chieu,CAO,khong_ro,sai,CAO,+,"In terms of the three-dimensional structure, BH and LST are positively correlated.",Bài kết luận dương (dù nhà rất cao mát hơn nhà trung tầng)
+GWR007,chieu,CAY,-,dung,,,urban green space and altitude negatively affect LST,
+GWR007,dung_dau,KTXH,,sai,,,the area of middle-rise buildings has the greatest impact on LST,"Hệ số POI (0,44) nhỏ hơn nhiều biến khác; POI không đứng đầu"
+GWR008,chieu,ISA,+,dung,,,"As the PIS increased from 0 to 100, the LST continuously increased.",
+GWR008,dung_dau,KTXH,,dung,,,Socio-economic factors had the largest contributions to LST in both cities,"Theo nhóm; ở Chongqing riêng PIS (32,2%) cao hơn đèn đêm."
+GWR011,chieu,NDVI,-,dung,,,"AREA_MN, AI, P, and NDVI were primarily negative",
+GWR011,dung_dau,KHAC,,dung,,,the magnitude of the q-value of each influence factor in summer was P > air temperature > NDVI,
+GWR012,chieu,NDVI,-,dung,,,"normalized difference vegetation index, and modified normalized difference water index data were found to be negatively correlated",
+GWR012,chieu,MATDO,+,dung,,,point-of-interest number and building-coverage ratio were generally positively correlated with LSTs,
+GWR013,chieu,MATDO,+,dung,,,"shows positive effects on LST, especially in high-density areas",
+GWR013,chieu,CAY,-,sai,,,GVI exhibits stable negative correlations with LST,"GVI là chỉ số nhìn thấy cây từ ảnh đường phố, không đo diện tích"
+GWR013,dung_dau,MATDO,,dung,,,BD has the highest global importance with a SHAP value of 0.665,
+GWR015,chieu,NDVI,-,dung,,,daytime cooling was dominated by the normalized difference vegetation index (NDVI),
+GWR015,chieu,CAO,-,sai,CAO,+,BH tends to exert an increasingly positive effect on LST,SHAP ngày hè: nhà càng cao càng nóng (trên ~20 m).
+GWR015,chieu,MATDO,+,dung,,,BD has a positive promoting effect on the thermal environmental change as a whole,
+GWR015,dung_dau,NDVI,,dung,,,daytime cooling was dominated by the normalized difference vegetation index (NDVI),
+GWR016,chieu,NDVI,-,dung,,,characterized by a midday NDVI-induced evapotranspiration cooling effect,
+GWR020,chieu,NDBI,+,dung,,,NDBI9.3224412.1524194.331146,Hệ số OLS dương (bảng 2).
+GWR020,chieu,NDVI,-,dung,,,NDVI− 7.8085860.873421− 8.940228,Hệ số OLS âm (bảng 2).
+GWR021,dung_dau,KHAC,,dung,,,landscape composition has more significant effects on thermal environment than configuration,Xếp nhóm thành phần trên cấu hình
+GWR023,chieu,CAY,-,dung,,,Analysis of cooling effects confirmed the important role of UGS in mitigating surface temperatures.,
+GWR023,dung_dau,CAY,,sai,KHAC,,The distance to green space (DGS) was found to be the primary factor influencing cooling,"Hạng nhất là khoảng cách tới mảng xanh, không phải diện tích; mục tiêu là chỉ số làm mát CEI."
+GWR024,chieu,MATDO,+,dung,,,BV and BD positively linked with LST,
+GWR024,chieu,NDVI,-,dung,,,"the FAR, GVI, SVF, BVF, and NDVI revealed negative associations",
+GWR024,chieu,CAY,-,sai,,,"the FAR, GVI, SVF, BVF, and NDVI revealed negative associations","Chỉ có GVI (ảnh đường phố), không đo diện tích cây"
+GWR024,chieu,CAO,khong_ro,dung,,,"BV and BD positively linked with LST. However, the FAR","BV dương, FAR và BH âm"
+GWR024,dung_dau,MATDO,,dung,,,building density (BD) and average building volume (BV) are positively connected with LST,"Hệ số trung bình BD 0,287 so NDVI -0,262, hơn sít"
+GWR026,chieu,NDBI,+,dung,,,"NDBI, GDP, PD, and PM2.5 were positively correlated with LST",
+GWR026,chieu,NDVI,-,dung,,,"NDVI, NDWI, and DEM were negatively correlated with LST",
+GWR026,dung_dau,KHAC,,dung,,,Summer0.5540.6250.5820.2870.5560.2620.4230.664,"q mùa hè: lớp phủ 0,664 > NDVI 0,625 > NDBI 0,582."
+HINHTHAI001,chieu,ISA,+,dung,,,non-building impervious surface coverage has a,
+HINHTHAI001,chieu,CAY,-,dung,,,Urban trees have a higher cooling effect than other green,
+HINHTHAI001,chieu,NUOC,-,dung,,,negative correlation between,
+HINHTHAI001,chieu,CAO,-,dung,,,building height was weakly negatively correlated,
+HINHTHAI001,chieu,MATDO,phi_tuyen,sai,MATDO,+,relationship between SRHII and building coverage in both daytime and night-time,Mật độ (building coverage) dương tuyến tính; phi tuyến là khối tích
+HINHTHAI001,dung_dau,DIAHINH,,dung,,,the DEM and impervious surface area coverage,"Kết quả chung mọi mùa, ngày và đêm; riêng từng bối cảnh khác nhau"
+HINHTHAI002,chieu,CAY,-,dung,,,Trees are the most influential factor in reducing LST,
+HINHTHAI002,chieu,CAO,-,dung,,,scattered distribution of buildings with high rise can facilitate the mitigation of LST,
+HINHTHAI002,dung_dau,CAY,,dung,,,Trees are the most influential factor in reducing LST,
+HINHTHAI004,chieu,ISA,+,dung,,,the positive correlation of ISF on LST and the negative correlation effect of NDVI,
+HINHTHAI004,chieu,NDVI,-,dung,,,the positive correlation of ISF on LST and the negative correlation effect of NDVI,
+HINHTHAI004,chieu,MATDO,+,dung,,,BD shows the strongest positive correlation in all six built up UFZs,
+HINHTHAI004,chieu,CAO,-,dung,,,"BVD’s negative correlations to LST, BH’s negative correlations",
+HINHTHAI004,dung_dau,ISA,,khong_kiem_duoc,,,the strongest positive correlation is ISF and the strongest negative correlation is NDVI,Không so độ lớn ISF với NDVI; hình tầm quan trọng RF không đọc được
+HINHTHAI009,chieu,NDVI,-,dung,,,NDVI has an overall negative impact on LST in spring and summer,"Thu, đông thì dương."
+HINHTHAI009,chieu,CAO,phi_tuyen,dung,,,these relationships are complex and highly nonlinear,Tóm tắt không mô tả riêng đường cong chiều cao.
+HINHTHAI009,dung_dau,NDBI,,sai,NDVI,,"NDVI is the dominant factor, with contributions of 40% in summer",NDBI chỉ đứng đầu mùa xuân; mùa nóng là NDVI.
+HINHTHAI010,chieu,ISA,+,sai,ISA,khong_ro,specific urban forms particularly related to density and shape correspond with higher overall LST,"Chỉ có tổng diện tích không thấm (TSA), tương quan -0,017 không ý nghĩa"
+HINHTHAI010,chieu,MATDO,+,dung,,,areas of HD have a higher overall mean and maximum LST,Cấp đô thị hóa gộp mật độ nhà và dân số
+HINHTHAI010,dung_dau,CAUTRUC,,dung,,,significant negative correlation between ED and both mean LST (-0.336*) and maximum LST,
+HINHTHAI012,chieu,ISA,phi_tuyen,dung,,,the quadratic polynomial function is the best fitting model between them,"Đường chữ U ngược, nhìn chung tương quan dương."
+HINHTHAI012,chieu,CAY,-,dung,,,"green space and water bodies, play an important role in alleviating SUHIs",Kết luận định tính.
+HINHTHAI012,chieu,NUOC,-,dung,,,"green space and water bodies, play an important role in alleviating SUHIs",Kết luận định tính.
+HINHTHAI012,dung_dau,ISA,,sai,,,the ISA can explain the spatial distribution of LST well,"Bài chỉ nghiên cứu một nhân tố, không có xếp hạng tầm quan trọng."
+HINHTHAI013,chieu,CAY,phi_tuyen,sai,CAY,khong_ro,increasing tree height initially elevates LST but eventually leads to cooling,Phi tuyến là theo chiều cao cây; tóm tắt không nêu chiều của độ che phủ
+HINHTHAI014,chieu,NDVI,phi_tuyen,dung,,,Vegetation cooling exhibits a saturation effect,
+HINHTHAI014,chieu,MATDO,phi_tuyen,dung,,,building warming effects converge at extremely high densities due to mutual shading,
+HINHTHAI015,chieu,ISA,+,dung,,,Area and MPS were positively correlated with LST,Diện tích đất xây dựng phân loại từ Sentinel-2
+HINHTHAI015,dung_dau,ISA,,dung,,,"Urban landscape composition, particularly the extent and size of impervious surfaces, strongly influences LST",So với các chỉ số hình dạng
+HINHTHAI016,chieu,ISA,+,dung,,,LST shows an increasing trend along AISF gradients,
+HINHTHAI016,dung_dau,ISA,,sai,,,understanding how temperature changes with the AIS fraction (AISF) is crucial,"Bài chỉ nghiên cứu một nhân tố, không có xếp hạng tầm quan trọng."
+HINHTHAI017,chieu,CAY,-,sai,,,There is a negative correlation between the SGR and the LST in most streets.,"Tỷ lệ cây nhìn từ đường phố (phân đoạn ảnh), không đo diện tích"
+HINHTHAI017,dung_dau,CAY,,sai,,,the relationship between SGR and LST was investigated,"Chỉ một nhân tố, không xếp hạng"
+HINHTHAI022,chieu,CAY,-,dung,,,compact UGS of 10–25 ha with dense trees have the most pronounced cooling effect,
+HINHTHAI022,dung_dau,KHAC,,dung,,,depends more on the type of LCZ than on the type of UGS,
+HINHTHAI023,chieu,NDVI,-,dung,,,NDVI) was the main factor for cities to reduce urban LST,
+HINHTHAI023,chieu,NDBI,+,dung,,,NDBI showed a significant positive correlation with LST,
+HINHTHAI023,chieu,MATDO,+,dung,,,BD and SVF showed a significant positive correlation with LST,
+HINHTHAI023,chieu,CAO,-,dung,,,"the higher the block average height (BH), the lower the LST",
+HINHTHAI023,chieu,ISA,khong_ro,sai,,,"four 2D urban morphology factors, namely building area (BA), NDVI, NDBI, MNDWI",Bài không đo tỷ lệ bề mặt không thấm
+HINHTHAI023,dung_dau,NDVI,,dung,,,the urban morphology factor with the largest LST contribution to Xiamen Island in summer was NDVI,
+HINHTHAI024,chieu,CAY,-,khong_kiem_duoc,,,focus on increasing green spaces and reducing impervious surfaces and water bodies,"Chỉ có khuyến nghị; MGWR không đồng nhất, tóm tắt không nêu chiều."
+HINHTHAI024,chieu,ISA,+,khong_kiem_duoc,,,focus on increasing green spaces and reducing impervious surfaces and water bodies,"Chỉ có khuyến nghị; MGWR không đồng nhất, tóm tắt không nêu chiều."
+HINHTHAI026,chieu,MATDO,+,dung,,,"a positive correlation with building density, with a correlation coefficient of 0.24",
+HINHTHAI026,chieu,CAO,-,dung,,,The LST is negatively correlated with building height,
+HINHTHAI026,dung_dau,MATDO,,dung,,,The correlation coefficients of LST with building height and density were -0.16 and 0.24,Chỉ so hai nhân tố
+HINHTHAI027,chieu,CAO,-,dung,,,"Moreover, both ⟨BH⟩ and PSF negatively correlated with LST.",
+HINHTHAI027,dung_dau,KHAC,,dung,,,PSF was the main factor influencing LST for other LCZ built types,PSF là phần bù của mặt không thấm; có thể cân nhắc nhóm ISA.
+HINHTHAI028,chieu,ISA,+,dung,,,"mitigated by reducing the area proportion, natural connectivity, and shape complexity of high-density impervious surfaces",
+HINHTHAI028,dung_dau,CAUTRUC,,khong_kiem_duoc,,,landscape patterns of IPSD levels 4 and 5 were the key factors in UHI enhancement,Tóm tắt không xếp chỉ số cấu trúc trên tỷ lệ diện tích
+HINHTHAI029,chieu,CAO,-,dung,,,Building's height and LST have a negative logarithmic correlation,
+HINHTHAI029,dung_dau,CAO,,sai,,,We employed bivariate correlation analysis to explore possible associations of building,"Bài chỉ nghiên cứu một nhân tố, không có xếp hạng tầm quan trọng."
+HINHTHAI032,chieu,CAY,-,dung,,,both mean and mode value of LSTs decrease with greenspace proportion,
+HINHTHAI032,chieu,NDVI,-,dung,,,Pearson Correlation−.486**,Tương quan NDVI với LST âm (bảng 8)
+HINHTHAI032,chieu,CAO,phi_tuyen,dung,,,mid-rise building areas appear to be the warmest types,
+HINHTHAI032,chieu,NUOC,-,dung,,,Areas dominated by water and vegetation show lower temperatures than those dominated by buildings,Theo lớp phủ/LCZ G
+HINHTHAI032,dung_dau,CAY,,dung,,,both mean and mode value of LSTs decrease with greenspace proportion,"r=-0,632 cao nhất"
+HINHTHAI033,chieu,NDBI,+,dung,,,IBI was the key positive factor related to the increases in LST,
+HINHTHAI033,chieu,CAY,-,dung,,,Urban green spaces (UGSs) can mitigate SUHIs at the sample scale,Đo thực địa trong mảng xanh.
+HINHTHAI033,chieu,NDVI,-,dung,,,NDVI and MNDWI were the crucial factors related to decreases in LST,
+HINHTHAI033,dung_dau,NDBI,,dung,,,IBI (0.5174) > FV (−0.4581) > NDVI (−0.4495) > MNDWI (−0.2871),
+HINHTHAI034,chieu,CAO,-,dung,,,The results show that building height and LST are negatively correlated.,
+HINHTHAI034,dung_dau,CAO,,sai,,,this study analyzes the relationship between building height and Landsat LST,"Chỉ một nhân tố, không xếp hạng"
+HINHTHAI035,chieu,ISA,+,sai,,,the warming effect of LCZ2 was lower than that of LCZE (bare rock or paver),LCZ E (đá trần/mặt lát) không phải tỷ lệ mặt không thấm.
+HINHTHAI035,chieu,CAY,-,dung,,,"the cooling effect was in the order: LCZD (-0.272) > LCZA (dense trees, -0.104)",Theo tỷ lệ diện tích LCZ A.
+HINHTHAI035,chieu,MATDO,+,sai,,,the warming effect was in the order: LCZE (0.314) > LCZ2 (0.236),"Chỉ có tỷ lệ LCZ nén, không đo mật độ xây dựng; chiều dương nếu chấp nhận LCZ."
+HINHTHAI035,chieu,NUOC,-,dung,,,"LCZA, LCZD and LCZG showed significant negative correlations with LST",Theo tỷ lệ diện tích LCZ G (nước).
+HINHTHAI035,dung_dau,ISA,,sai,KHAC,,the warming effect was in the order: LCZE (0.314) > LCZ2 (0.236),"Biến đứng đầu là tỷ lệ LCZ E, không phải ISA."
+HINHTHAI036,chieu,CAY,-,dung,,,"green area (GA) and water area (WA), were key characteristics that strong negatively affect",
+HINHTHAI036,chieu,NUOC,-,dung,,,"green area (GA) and water area (WA), were key characteristics that strong negatively affect",
+HINHTHAI038,chieu,NDVI,-,dung,,,The negative correlation is most pronounced for NVDI,
+HINHTHAI038,chieu,MATDO,+,dung,,,the positive correlation is most pronounced for BD (building density),
+HINHTHAI038,chieu,NUOC,-,dung,,,water bodies have a cooling effect on the surrounding environment,
+HINHTHAI038,dung_dau,NDVI,,dung,,,The negative correlation is most pronounced for NVDI,"So hệ số hồi quy chưa chuẩn hóa (-14,8 so với 8,55)."
+HINHTHAI040,chieu,ISA,+,dung,,,the built-up area has the highest mean LST,Theo lớp phủ
+HINHTHAI040,chieu,NDVI,-,dung,,,The statistical correlation between NDVI and LST was found to be negative,
+HINHTHAI043,chieu,MATDO,+,dung,,,the building density has a greater effect than the building height,
+HINHTHAI044,chieu,ISA,+,dung,,,"the larger percent (PLANT, R = 0.78)",
+HINHTHAI044,chieu,NUOC,-,dung,,,WL had a better cooling effect,
+HINHTHAI044,chieu,CAY,-,dung,,,"the larger area of GL, AL, WL",
+HINHTHAI044,dung_dau,ISA,,dung,,,The area proportion of land use was the most important indicator of the contribution on LST.,
+HINHTHAI046,chieu,ISA,+,dung,,,the PLAND and COHESION of impervious surface and bare land were positively correlated with LST,
+HINHTHAI046,chieu,CAY,-,dung,,,"of woodland, water body, and cropland were negatively correlated with LST",
+HINHTHAI046,chieu,NUOC,-,dung,,,"of woodland, water body, and cropland were negatively correlated with LST",
+HINHTHAI046,dung_dau,ISA,,dung,,,"Moran’s I is 0.53, indicating that the impervious surfaces PLAND is positively correlated","Sát nút: nước -0,52, rừng -0,48."
+HINHTHAI047,chieu,NDVI,-,dung,,,the vegetative cover had a cooling effect on LST,
+HINHTHAI047,chieu,MATDO,+,dung,,,the building density gradually decreased from the center to the periphery,LST thay đổi đồng bộ với mật độ
+HINHTHAI048,chieu,ISA,+,dung,,,"The impervious surface area (ISA), building area (BA), and space congestion (SC) acted positively",
+HINHTHAI048,chieu,CAY,-,dung,,,Vegetation cover (VC) and floor area ratio (FAR) acted negatively,
+HINHTHAI048,chieu,MATDO,khong_ro,sai,MATDO,+,"building area (BA), and space congestion (SC) acted positively",Diện tích công trình tác động dương; FAR thuộc CAO.
+HINHTHAI048,chieu,CAO,phi_tuyen,sai,CAO,khong_ro,the building height (BH) was changing from a positive to a negative role,"Đổi dấu theo năm, không phải phi tuyến; FAR âm."
+HINHTHAI048,dung_dau,ISA,,khong_kiem_duoc,,,with the average action intensity of the ISA changing from 0.12 to 0.20,Tóm tắt không xếp ISA thứ nhất rõ ràng; năm 2010 |VC| lớn hơn.
+HINHTHAI049,chieu,CAY,-,dung,,,Green areas continue to have a strong negative correlation,
+HINHTHAI049,chieu,ISA,+,dung,,,Built-up areas were identified as the largest contributors to the urban heat island.,
+HINHTHAI049,chieu,NUOC,-,dung,,,"Water areas, with their expansive surfaces, were the most effective in reducing LST",
+HINHTHAI049,dung_dau,CAY,,sai,ISA,,Built-up areas were identified as the largest contributors to the urban heat island.,"Bài nêu đất xây dựng đứng đầu; |r| cây 0,969 và xây dựng 0,965 gần bằng"
+HINHTHAI050,chieu,ISA,+,dung,,,"the mean LSTs were 28.75 °C, 29.77 °C and 31.91 °C in the urban areas",
+HINHTHAI052,chieu,CAO,khong_ro,dung,,,"BHM, representing average building height, exhibited the greatest explanatory power","Geodetector, không cho chiều"
+HINHTHAI052,dung_dau,CAO,,dung,,,although building height emerged as the primary explanatory factor,
+HINHTHAI055,chieu,CAY,-,dung,,,complete surface area ratio showed negative correlations and building density showed positive correlations,
+HINHTHAI055,chieu,MATDO,khong_ro,sai,MATDO,+,building density showed positive correlations,Bài nêu rõ mật độ xây dựng tương quan dương.
+ML001,chieu,NDBI,+,dung,,,the LST of a certain raster cell increases as the surrounding region is more urbanized,
+ML001,chieu,NDVI,-,dung,,,the surrounding region is more urbanized and less vegetated,
+ML001,chieu,NUOC,-,dung,,,the existence of inland water (710) showed strong negative associations with LST,
+ML001,dung_dau,NDBI,,dung,,,NDBI and GNDVI were found to be the most important predictors of LST,
+ML004,chieu,CAY,-,dung,,,the cooling effect of vegetation was significantly strong,
+ML004,chieu,CAO,phi_tuyen,dung,,,Low-rise and high-rise buildings tend to alleviate LST while buildings with medium height heating,
+ML005,chieu,CAO,phi_tuyen,dung,,,a cooling tendency is observed when Mean Building Height (MBH) exceeds 15 m,
+ML009,chieu,MATDO,+,dung,,,BD showed a positive and linear correlation with LST.,
+ML009,chieu,CAO,-,dung,,,the MCF and MBH showed the negative and non-linear pattern,
+ML009,dung_dau,MATDO,,dung,,,"BD, MCF, and MBH were highly correlated to LST and BD showed the greatest",
+ML010,chieu,NDBI,+,dung,,,NDBI and ALBEDO consistently contributed to LST increases across all regions,
+ML010,dung_dau,NDBI,,dung,,,"NDBI, reflecting building density, is the primary factor influencing the thermal environment",
+ML011,chieu,MATDO,+,dung,,,higher BD is associated with higher LST,
+ML011,chieu,CAO,phi_tuyen,dung,,,a warming and then cooling effect in the morning and midday,
+ML011,dung_dau,MATDO,,dung,,,with BD exerting the most significant impact at 11:51,Trưa: BD đầu; 17:14 thì chiều cao đầu.
+ML012,chieu,NDVI,-,dung,,,NDVI showed a significant negative correlation with LST in both areas,
+ML012,chieu,CAO,phi_tuyen,sai,CAO,-,"LST tended to increase as BH, BHD, and the SVF decreased",Vùng trung tâm: nhà cao hơn thì LST giảm
+ML012,chieu,ISA,+,dung,,,The NLI and PIS were both positively correlated with LST.,
+ML012,dung_dau,NDVI,,dung,,,the driving factor with the highest contribution to LST was NDVI,
+ML014,chieu,NUOC,phi_tuyen,dung,,,the water body fraction between 0.20 and 0.35 provides the strongest cooling,
+ML014,chieu,CAY,phi_tuyen,dung,,,plant coverage offers maximum cooling between 0.25 and 0.45,
+ML014,chieu,MATDO,phi_tuyen,dung,,,building coverage ratio generates the greatest warming between 0.08 and 0.32,
+ML014,chieu,CAO,phi_tuyen,dung,,,mean building height shows a positive correlation with LST below 6 m but a negative,
+ML014,dung_dau,ISA,,sai,,,the impervious surface fraction at 600–1200 m,"Câu này nói thang đo tối ưu, không xếp ISA thứ nhất."
+ML017,chieu,NDVI,-,khong_kiem_duoc,,,Vegetation has a cooling effect through,Geodetector không cho dấu; câu về chiều chỉ là bàn luận
+ML017,dung_dau,KTXH,,dung,,,"In 2015, the NLI was the dominant driver of LST",Toàn PRD 2015; năm 2005 là độ cao
+ML018,dung_dau,CAUTRUC,,dung,,,changes in the largest area are the key factor influencing regional LST,Chỉ so trong các chỉ số cấu hình mảng xanh.
+ML019,chieu,ISA,+,dung,,,LST possesses a positive relationship with ISA for all seasons,
+ML019,chieu,NUOC,-,dung,,,water has the strongest cooling effect from spring to autumn,
+ML019,dung_dau,ISA,,dung,,,has the highest Pearson coefficient for summer (r = 0.89),
+ML020,chieu,NDVI,+,dung,,,Weak positive correlations were observed between LST and vegetation metrics,
+ML020,chieu,CAY,khong_ro,sai,CAY,+,r = 0.114 for VegFrac,Tỷ lệ thực vật tương quan dương yếu.
+ML020,chieu,MATDO,khong_ro,dung,,,Building morphology indicators (BCR and BADR) exhibited near-zero correlation with LST,
+ML020,dung_dau,NDVI,,dung,,,NDVI_mean dominated feature importance (55.3%).,
+ML021,dung_dau,MATDO,,sai,,,"In Jiefang West Road, NLI ranks first (0.35), followed by BD (0.28)",BD không đứng đầu khu nào; NLI hoặc cây đứng đầu (ban đêm) [thống nhất hai lô] chỉ có ban đêm và nhân tố đứng đầu khác nhau theo khu
+ML023,chieu,NDVI,-,dung,,,high DEM and NDVI values are generally associated with negative SHAP values,
+ML023,chieu,ISA,+,dung,,,high BuiltUp and Night_Light_index values are more often associated with positive SHAP values,
+ML023,dung_dau,DIAHINH,,dung,,,Digital Elevation Model (DEM) shows the largest mean absolute SHAP value,
+ML024,chieu,CAY,phi_tuyen,dung,,,A and P_mean showed clearer directional transitions overall,
+ML024,dung_dau,CAY,,dung,,,"A, P_mean, and NV_mean had the largest mean absolute SHAP contributions overall",Mô hình chỉ có biến thực vật
+ML026,chieu,NDVI,phi_tuyen,dung,,,the cooling-associated contribution of NDVI levels off at high values,
+ML026,chieu,CAY,-,dung,,,"NDVI, green cover and the weighted Gini coefficient, exhibited clear model-associated cooling contributions",
+ML026,chieu,ISA,+,sai,MATDO,+,all UAs exhibit a monotonic increasing trend for BD,Bài không có biến mặt không thấm; BD là mật độ xây dựng.
+ML026,chieu,CAO,-,sai,,,higher SVF is associated with lower model-predicted LST in this value range,"Chỉ có SVF, không có chiều cao."
+ML027,chieu,NDBI,+,dung,,,NDBI increases LST almost monotonically,
+ML027,chieu,NDVI,-,dung,,,"higher NDVI typically corresponds to lower LST, while higher NDBI",
+ML027,chieu,ISA,+,dung,,,"Impervious surface density (ID), cropland density (CD) and FAR also exhibit positive associations",
+ML027,chieu,MATDO,+,khong_kiem_duoc,,,population/built-up → positive SHAP (warming),Không nêu riêng chiều của BD
+ML027,dung_dau,NDBI,,sai,KTXH,,population density was most influential in summer,Mùa hè mật độ dân số đứng đầu
+ML028,chieu,CAO,+,dung,,,identified Building Volume Density (BVD) as the primary warming driver,
+ML028,chieu,NDVI,phi_tuyen,dung,,,NDVI exhibits a significant nonlinear “cooling threshold effect” at 0.3,
+ML028,dung_dau,CAO,,dung,,,identified Building Volume Density (BVD) as the primary warming driver,
+ML029,chieu,ISA,+,dung,,,barren land and impervious areas were the main heat contributors,
+ML029,chieu,NUOC,-,dung,,,"water bodies, grasslands, and forests played cooling roles",
+ML029,chieu,CAY,-,dung,,,"water bodies, grasslands, and forests played cooling roles",
+ML029,dung_dau,DIAHINH,,dung,,,"Among these factors, Elevation dominates",
+ML030,dung_dau,DIAHINH,,dung,,,"The dominant drivers consisted of DEM, DSR, Normalized Difference Moisture Index",Bài không tách riêng xếp hạng ngày.
+ML031,chieu,ISA,+,dung,,,every 10% increase in UABI warmed the LSTs,
+ML031,dung_dau,DIAHINH,,dung,,,The ranking of single-factor influence was DEM (digital elevation model),
+ML039,chieu,CAO,-,sai,,,each 0.1 increase in SVF is associated with an average LST decrease,Bằng chứng chiều là SVF; không thấy chiều của chiều cao/FAR.
+ML039,chieu,MATDO,phi_tuyen,dung,,,identifies a BD Predictive Threshold of 0.270,
+ML039,chieu,NDVI,-,dung,,,The negative association between EVI and LST shows a significant diminishing marginal effect,
+ML039,dung_dau,CAO,,sai,KHAC,,SVF is identified as the most temporally stable LST predictor,"Biến đứng đầu là SVF, không thuộc CAO."
+ML041,chieu,NDBI,+,dung,,,A positive association was observed between LST and NDBI,
+ML041,chieu,NDVI,-,dung,,,and NDVI revealed a consistent negative pattern,
+ML041,chieu,NUOC,-,dung,,,"Proximity to river impacts LST, likely due to the cooling effects of water bodies",
+ML041,dung_dau,NDBI,,dung,,,"built-up areas, as captured by NDBI, are dominant contributors to UHI formation",
+ML042,chieu,CAO,-,dung,,,"The average building height (BH) exhibits a positive correlation with shaded area, thereby reducing LST",
+ML042,chieu,MATDO,+,dung,,,LST gradually increases with increasing building density in the warm seasons,
+ML042,dung_dau,CAO,,dung,,,BH dominates the LST across seasons,
+SEA001,chieu,ISA,+,dung,,,mean LST and the density of impervious surface (positive) and green space (negative),
+SEA001,chieu,CAY,-,dung,,,mean LST and the density of impervious surface (positive) and green space (negative),
+SEA003,chieu,ISA,+,dung,,,there is a positive spatial correlation between PLAND and LST,
+SEA003,chieu,NDVI,khong_ro,dung,,,Highly populated and wealthier cities showed marked PLAND increases and NDVI declines,Tương quan NDVI–LST trái dấu giữa các cụm đô thị.
+SEA003,dung_dau,ISA,,sai,,,"built-up percentage of landscape (PLAND), Normalized Difference Vegetation Index (NDVI), and Land Surface",Không có xếp hạng tầm quan trọng các nhân tố cho LST.
+SEA004,chieu,ISA,+,dung,,,ISA fraction and LST were consistently and positively associated across cities and years,
+SEA005,chieu,ISA,+,dung,,,The ratios of built-up and bare soil had positive relationship trends with LST,
+SEA005,chieu,CAY,-,dung,,,"LST can be effectively mitigated by using below green (shrubs, grasses, and yards), above green",
+SEA005,chieu,NUOC,-,dung,,,"LST can be effectively mitigated by using below green (shrubs, grasses, and yards), above green",
+SEA005,chieu,CAO,-,dung,,,"Increased edge density, patch density of buildings, and building height caused reductions in LST.",
+SEA009,chieu,ISA,+,dung,,,"Built up, Green 2, and Bare land had caused the highest heating effect",
+SEA009,chieu,CAY,khong_ro,dung,,,Green 1 and Water had caused the considerable cooling effect,"Green 1 mát, Green 2 nóng"
+SEA009,chieu,NUOC,-,dung,,,Green 1 and Water had caused the considerable cooling effect,
+SEA013,chieu,NDVI,-,dung,,,"EVI_D, showing a strong negative correlation (r = −0.77)",Mục tiêu là SUHI trung bình năm.
+SEA013,dung_dau,NDVI,,dung,,,the predictor most strongly correlated with the SUHI (based on Pearson’s correlation coefficient) was EVI_D,
+SEA014,chieu,NDBI,+,dung,,,built-up intensity exhibits the strongest standardized association with surface temperature,
+SEA014,chieu,NDVI,-,dung,,,vegetation deficit retains an independent contribution,
+SEA014,dung_dau,NDBI,,dung,,,built-up intensity exhibits the strongest standardized association with surface temperature,
+SEA016,chieu,ISA,+,dung,,,Anthropogenic heat flux and urban ratio have positive contributions to SUHII variation,
+SEA016,chieu,CAY,-,dung,,,vegetation and water ratios are negative contributors to SUHII variation,
+SEA016,chieu,NUOC,-,dung,,,vegetation and water ratios are negative contributors to SUHII variation,
+SEA023,chieu,ISA,+,dung,,,factors significantly influencing the warming in the BMA are pervious and impervious surfaces,"Chiều suy ra, tóm tắt không nêu dấu"
+SEA023,chieu,MATDO,+,dung,,,"the building coverage ratio, and the anthropogenic heat flux",
+SEA023,chieu,CAO,khong_ro,dung,,,"such as the sky view, building coverage, building height, surface albedo",
+SEA023,chieu,NUOC,-,dung,,,the lowest LST is 28.32 °C in areas of water bodies,So theo lớp LCZ mặt nước
+SEA025,chieu,NUOC,-,dung,,,The Padma River functioned as the primary macro-scale cooling sink,
+SEA025,chieu,MATDO,+,sai,,,dense compact zones restricted penetration below 700 m,"Nói về tầm lan làm mát của sông, không đo mật độ xây dựng với LST."
+SEA027,chieu,MATDO,+,sai,,,areas with higher building density and minimal vegetation cover were 1.2°C warmer,"Biến là lớp LCZ, không đo mật độ"
+SEA027,chieu,CAY,-,sai,,,High-density built-up areas had higher LSTs and Surface Urban Heat Island (SUHI) estimates,"So theo lớp LCZ/NDVI [thống nhất hai lô] chỉ so lớp LCZ, không đo tỷ lệ"
+VN001,chieu,CAY,-,dung,,,the strongest negative correlation was found between greenspace density and LST,
+VN001,chieu,ISA,+,dung,,,"built-up density, greenspace density, and NDBI significantly influence LST variations",Chiều dương theo biểu đồ tương quan và đoạn bàn luận.
+VN001,chieu,NDBI,+,dung,,,"NDBI demonstrated a strong influence on LST, with R values ranging from 0.72 to 0.82",
+VN001,chieu,NDVI,-,dung,,,NDVI exhibited a moderate to strong negative correlation with LST,
+VN001,dung_dau,CAY,,dung,,,"In 2024, greenspace density regained prominence",2019 thì mật độ đất xây dựng đứng đầu.
+VN004,chieu,CAY,-,dung,,,a 10 % increase in vegetation cover reduced LST by 0.56 °C in summer,
+VN009,chieu,ISA,+,dung,,,built-up density raised the value of the outcome variable by 0.0623 °C per 1% increase,
+VN009,chieu,CAY,-,dung,,,a 1% increase in green space density associated with a decrease of 0.0087 °C,
+VN009,dung_dau,ISA,,dung,,,built-up density is the most influential factor,
+VN010,chieu,CAY,-,dung,,,The function of the vegetation to lower the LST in a hot environment is evident.,
+VN010,chieu,ISA,+,dung,,,"from vegetation to built-up between two years, 2016 and 2017, can result in enhanced thermal contrast",
+VN014,chieu,NDBI,+,dung,,,This indicates a positive correlation between LST and NDBI.,
+VN014,chieu,NDVI,-,dung,,,the LST is strongly and negatively correlated with veg,
+VN014,chieu,ISA,+,sai,,,Vegetation coverage and built-up land estimation,"""Đất xây dựng"" chính là NDBI, không đo tỷ lệ lớp phủ."
+VN014,chieu,CAY,-,sai,,,The NDVI can be considered as indications of the presence of vegetation,"""Thực vật"" chính là NDVI, không đo diện tích."
+VN014,dung_dau,NDBI,,dung,,,absolute values of regression coefficients of NDBI were greater than those of NDVI,
+VN022,chieu,NDVI,-,dung,,,the vegetation cover and the water surface are inversely correlated with the surface temperature,
+VN022,chieu,NDBI,+,dung,,,the built-up area has a positive correlation with the surface temperature,
+VN037,chieu,MATDO,+,dung,,,a positive impact of building density (+0.392),
+VN037,chieu,CAY,-,dung,,,a negative impact of urban green space (-0.217),
+VN037,dung_dau,MATDO,,dung,,,a positive impact of building density (+0.392),

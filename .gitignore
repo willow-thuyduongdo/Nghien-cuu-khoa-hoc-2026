@@ -13,3 +13,6 @@ reports/data/raw/*
 gee-key*.json
 .venv/
 __pycache__/
+
+# Kết quả trung gian của đa vũ trụ (đã gộp thành parquet)
+reports/data/results/_dvt/

@@ -1,0 +1,79 @@
+﻿nguon,nhom,chuoi,tong,lay_ve,loi,ngay
+europepmc,VN,hanoi|ha noi AND land surface temperature|heat island|surface temperature,4.0,4,,2026-12-23
+europepmc,VN,vietnam|viet nam AND land surface temperature,14.0,14,,2026-12-23
+europepmc,VN,vietnam|viet nam AND urban heat|heat island,13.0,13,,2026-12-23
+europepmc,VN,ho chi minh|da nang|hue city|can tho|hai phong AND land surface temperature|heat island,9.0,9,,2026-12-23
+europepmc,SEA,southeast asia|south-east asia|bangkok|jakarta|manila|kuala lumpur|singapore AND land surface temperature,32.0,32,,2026-12-23
+europepmc,SEA,tropical AND city|cities|urban AND land surface temperature AND heat island,13.0,13,,2026-12-23
+europepmc,HINHTHAI,urban morphology|urban form AND land surface temperature,58.0,58,,2026-12-23
+europepmc,HINHTHAI,building height|building density|three-dimensional|3d AND land surface temperature AND urban,82.0,82,,2026-12-23
+europepmc,HINHTHAI,landscape metrics|landscape pattern|spatial configuration AND land surface temperature AND urban,57.0,57,,2026-12-23
+europepmc,HINHTHAI,impervious surface AND land surface temperature AND urban,70.0,70,,2026-12-23
+europepmc,HINHTHAI,local climate zone|local climate zones AND land surface temperature,40.0,40,,2026-12-23
+europepmc,ML,shap|shapley AND land surface temperature,52.0,52,,2026-12-23
+europepmc,ML,random forest|xgboost|gradient boosting AND land surface temperature AND urban AND driving factors|drivers|importance|influencing factors,52.0,52,,2026-12-23
+europepmc,GWR,geographically weighted AND land surface temperature,58.0,58,,2026-12-23
+europepmc,GWR,geoshapley|geodetector|geographical detector AND land surface temperature|urban heat,34.0,34,,2026-12-23
+europepmc,DEM,ecostress AND urban|city|cities,18.0,18,,2026-12-23
+europepmc,DEM,nighttime|night-time|diurnal AND land surface temperature AND urban AND vegetation|building|morphology,74.0,74,,2026-12-23
+europepmc,SANPHAM,landsat AND surface temperature AND validation|accuracy AND emissivity|collection 2,17.0,17,,2026-12-23
+europepmc,SANPHAM,clear-sky bias|clear sky bias AND temperature,4.0,4,,2026-12-23
+europepmc,TINCAY,spatial cross-validation|spatial block cross-validation|spatial blocking,261.0,200,,2026-12-23
+europepmc,TINCAY,shap|shapley|variable importance|feature importance AND collinearity|multicollinearity|correlated features|correlated predictors,343.0,200,,2026-12-23
+europepmc,TINCAY,multiverse analysis|specification curve|vibration of effects,455.0,200,,2026-12-23
+europepmc,TINCAY,modifiable areal unit problem|scale effect AND land surface temperature|urban heat,8.0,8,,2026-12-23
+europepmc,GIAIPHAP,cooling effect|cooling effects AND urban AND trees|tree canopy|green space AND land surface temperature,36.0,36,,2026-12-23
+europepmc,GIAIPHAP,cool roof|cool roofs|green roof|green roofs AND urban heat,91.0,91,,2026-12-23
+europepmc,GIAIPHAP,water bodies|lakes|blue space AND cooling effect|cooling AND land surface temperature,26.0,26,,2026-12-23
+doaj,VN,hanoi|ha noi AND land surface temperature|heat island|surface temperature,15.0,15,,2026-12-23
+doaj,VN,vietnam|viet nam AND land surface temperature,24.0,24,,2026-12-23
+doaj,VN,vietnam|viet nam AND urban heat|heat island,26.0,26,,2026-12-23
+doaj,VN,ho chi minh|da nang|hue city|can tho|hai phong AND land surface temperature|heat island,16.0,16,,2026-12-23
+doaj,SEA,southeast asia|south-east asia|bangkok|jakarta|manila|kuala lumpur|singapore AND land surface temperature,66.0,50,,2026-12-23
+doaj,SEA,tropical AND city|cities|urban AND land surface temperature AND heat island,43.0,43,,2026-12-23
+doaj,HINHTHAI,urban morphology|urban form AND land surface temperature,175.0,50,,2026-12-23
+doaj,HINHTHAI,building height|building density|three-dimensional|3d AND land surface temperature AND urban,186.0,50,,2026-12-23
+doaj,HINHTHAI,landscape metrics|landscape pattern|spatial configuration AND land surface temperature AND urban,95.0,50,,2026-12-23
+doaj,HINHTHAI,impervious surface AND land surface temperature AND urban,133.0,50,,2026-12-23
+doaj,HINHTHAI,local climate zone|local climate zones AND land surface temperature,139.0,50,,2026-12-23
+doaj,ML,shap|shapley AND land surface temperature,148.0,50,,2026-12-23
+doaj,ML,random forest|xgboost|gradient boosting AND land surface temperature AND urban AND driving factors|drivers|importance|influencing factors,99.0,50,,2026-12-23
+doaj,GWR,geographically weighted AND land surface temperature,146.0,50,,2026-12-23
+doaj,GWR,geoshapley|geodetector|geographical detector AND land surface temperature|urban heat,81.0,50,,2026-12-23
+doaj,DEM,ecostress AND urban|city|cities,49.0,49,,2026-12-23
+doaj,DEM,nighttime|night-time|diurnal AND land surface temperature AND urban AND vegetation|building|morphology,157.0,50,,2026-12-23
+doaj,SANPHAM,landsat AND surface temperature AND validation|accuracy AND emissivity|collection 2,60.0,50,,2026-12-23
+doaj,SANPHAM,clear-sky bias|clear sky bias AND temperature,4.0,4,,2026-12-23
+doaj,TINCAY,spatial cross-validation|spatial block cross-validation|spatial blocking,426.0,50,,2026-12-23
+doaj,TINCAY,shap|shapley|variable importance|feature importance AND collinearity|multicollinearity|correlated features|correlated predictors,281.0,50,,2026-12-23
+doaj,TINCAY,multiverse analysis|specification curve|vibration of effects,71.0,50,,2026-12-23
+doaj,TINCAY,modifiable areal unit problem|scale effect AND land surface temperature|urban heat,15.0,15,,2026-12-23
+doaj,GIAIPHAP,cooling effect|cooling effects AND urban AND trees|tree canopy|green space AND land surface temperature,69.0,50,,2026-12-23
+doaj,GIAIPHAP,cool roof|cool roofs|green roof|green roofs AND urban heat,239.0,50,,2026-12-23
+doaj,GIAIPHAP,water bodies|lakes|blue space AND cooling effect|cooling AND land surface temperature,84.0,50,,2026-12-23
+crossref,VN,hanoi|ha noi AND land surface temperature|heat island|surface temperature,,5,,2026-12-23
+crossref,VN,vietnam|viet nam AND land surface temperature,,12,,2026-12-23
+crossref,VN,vietnam|viet nam AND urban heat|heat island,,10,,2026-12-23
+crossref,VN,ho chi minh|da nang|hue city|can tho|hai phong AND land surface temperature|heat island,,1,,2026-12-23
+crossref,SEA,southeast asia|south-east asia|bangkok|jakarta|manila|kuala lumpur|singapore AND land surface temperature,,2,,2026-12-23
+crossref,SEA,tropical AND city|cities|urban AND land surface temperature AND heat island,,60,,2026-12-23
+crossref,HINHTHAI,urban morphology|urban form AND land surface temperature,,38,,2026-12-23
+crossref,HINHTHAI,building height|building density|three-dimensional|3d AND land surface temperature AND urban,,51,,2026-12-23
+crossref,HINHTHAI,landscape metrics|landscape pattern|spatial configuration AND land surface temperature AND urban,,47,,2026-12-23
+crossref,HINHTHAI,impervious surface AND land surface temperature AND urban,,57,,2026-12-23
+crossref,HINHTHAI,local climate zone|local climate zones AND land surface temperature,,39,,2026-12-23
+crossref,ML,shap|shapley AND land surface temperature,,21,,2026-12-23
+crossref,ML,random forest|xgboost|gradient boosting AND land surface temperature AND urban AND driving factors|drivers|importance|influencing factors,,57,,2026-12-23
+crossref,GWR,geographically weighted AND land surface temperature,,21,,2026-12-23
+crossref,GWR,geoshapley|geodetector|geographical detector AND land surface temperature|urban heat,,2,,2026-12-23
+crossref,DEM,ecostress AND urban|city|cities,,26,,2026-12-23
+crossref,DEM,nighttime|night-time|diurnal AND land surface temperature AND urban AND vegetation|building|morphology,,59,,2026-12-23
+crossref,SANPHAM,landsat AND surface temperature AND validation|accuracy AND emissivity|collection 2,,55,,2026-12-23
+crossref,SANPHAM,clear-sky bias|clear sky bias AND temperature,,1,,2026-12-23
+crossref,TINCAY,spatial cross-validation|spatial block cross-validation|spatial blocking,,22,,2026-12-23
+crossref,TINCAY,shap|shapley|variable importance|feature importance AND collinearity|multicollinearity|correlated features|correlated predictors,,1,,2026-12-23
+crossref,TINCAY,multiverse analysis|specification curve|vibration of effects,,8,,2026-12-23
+crossref,TINCAY,modifiable areal unit problem|scale effect AND land surface temperature|urban heat,,1,,2026-12-23
+crossref,GIAIPHAP,cooling effect|cooling effects AND urban AND trees|tree canopy|green space AND land surface temperature,,55,,2026-12-23
+crossref,GIAIPHAP,cool roof|cool roofs|green roof|green roofs AND urban heat,,15,,2026-12-23
+crossref,GIAIPHAP,water bodies|lakes|blue space AND cooling effect|cooling AND land surface temperature,,28,,2026-12-23
