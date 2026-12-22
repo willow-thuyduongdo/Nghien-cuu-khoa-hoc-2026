@@ -18,7 +18,7 @@ from shapely.geometry import box
 
 ROOT = Path(__file__).resolve().parents[1]
 USS = Path(r"C:\.work-directory\05-KGN\Urban-Surface-Subsurface-Assessment\20_du_lieu_chuan")
-RINGS = USS / r"2_du_an_uss\[USS-2026][1.9] vong_cung_vanh_dai\USS_2026_1_9_vong_cung_vanh_dai.gpkg"
+RINGS = USS / r"2_du_an_uss\[USS-2026][1.9] vong_cung_vanh_dai\du_lieu\hanoi_rings_20261025.gpkg"
 GBA = USS / r"3_nguon_mo\[MO-GBA-2025][2.3] toa_nha_do_cao\du_lieu"
 BOUNDARY_OUT = ROOT / "reports/data/processed/boundary"
 FOOTPRINT_OUT = ROOT / "reports/data/raw/footprints"
@@ -26,7 +26,7 @@ FOOTPRINT_OUT = ROOT / "reports/data/raw/footprints"
 
 def boundary():
     BOUNDARY_OUT.mkdir(parents=True, exist_ok=True)
-    rings = gpd.read_file(RINGS, layer="hanoi_rings_20261025__rings")
+    rings = gpd.read_file(RINGS, layer="rings")
     inside = rings[rings.zone_id.isin([1, 2, 3])]
     geom = inside.geometry.union_all().buffer(0)
     g = gpd.GeoDataFrame({"name_vi": ["Trong Vành đai 3"]}, geometry=[geom], crs=rings.crs).to_crs(3405)

@@ -9,3 +9,14 @@ pyarrow
 rasterio
 matplotlib
 scipy
+scikit-learn
+xgboost
+shap
+esda
+libpysal
+spreg
+mgwr
+requests
+pypdf
+python-docx
+python-pptx
