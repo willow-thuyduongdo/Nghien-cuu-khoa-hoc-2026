@@ -61,58 +61,63 @@ def ols(y, X):
     return coef, fit
 
 
-g = pd.DataFrame(gpd.read_parquet(OUT / f"grid_{CELL}m.parquet").drop(columns="geometry"))
-periods = [f"{y}_{s}" for y, s in PERIODS if f"{y}_{s}" not in UNUSABLE]
+def main():
+    g = pd.DataFrame(gpd.read_parquet(OUT / f"grid_{CELL}m.parquet").drop(columns="geometry"))
+    periods = [f"{y}_{s}" for y, s in PERIODS if f"{y}_{s}" not in UNUSABLE]
 
-d = g.drop(columns=["cell_id", "inside_m2", "inside_frac"])
-desc = pd.DataFrame({
-    "n": d.count(), "thieu_%": 100 * d.isna().mean(), "trung_binh": d.mean(), "do_lech_chuan": d.std(),
-    "min": d.min(), "p25": d.quantile(.25), "trung_vi": d.median(), "p75": d.quantile(.75), "max": d.max(),
-    "do_lech": d.skew(),
-})
+    d = g.drop(columns=["cell_id", "inside_m2", "inside_frac"])
+    desc = pd.DataFrame({
+        "n": d.count(), "thieu_%": 100 * d.isna().mean(), "trung_binh": d.mean(), "do_lech_chuan": d.std(),
+        "min": d.min(), "p25": d.quantile(.25), "trung_vi": d.median(), "p75": d.quantile(.75), "max": d.max(),
+        "do_lech": d.skew(),
+    })
 
-rows = []
-for p in periods:
-    names = INDICES + (STATIC if p[:4] in ("2020", "2025") else [])
-    for name, col in columns_for(p, names).items():
-        pair = g[[f"LST_{p}", col]].dropna()
-        rows.append({"nam_mua": p, "bien": name, "n": len(pair),
-                     "pearson_r": stats.pearsonr(pair.iloc[:, 0], pair.iloc[:, 1])[0],
-                     "spearman_rho": stats.spearmanr(pair.iloc[:, 0], pair.iloc[:, 1])[0]})
-corr = pd.DataFrame(rows)
+    rows = []
+    for p in periods:
+        names = INDICES + (STATIC if p[:4] in ("2020", "2025") else [])
+        for name, col in columns_for(p, names).items():
+            pair = g[[f"LST_{p}", col]].dropna()
+            rows.append({"nam_mua": p, "bien": name, "n": len(pair),
+                         "pearson_r": stats.pearsonr(pair.iloc[:, 0], pair.iloc[:, 1])[0],
+                         "spearman_rho": stats.spearmanr(pair.iloc[:, 0], pair.iloc[:, 1])[0]})
+    corr = pd.DataFrame(rows)
 
-coefs, fits, matrices = [], [], {}
-for p in MODEL_PERIODS:
-    cols = columns_for(p, FULL)
-    data = g[[f"LST_{p}", *cols.values()]].dropna()
-    y = data[f"LST_{p}"]
-    X = data[list(cols.values())].set_axis(list(cols), axis=1)
-    matrices[p] = X.corr()
-    reduced = X
-    while vif(reduced).max() > VIF_MAX:
-        reduced = reduced.drop(columns=vif(reduced).idxmax())
-    for label, M in (("day_du", X), ("rut_gon", reduced)):
-        c, f = ols(y, M)
-        coefs.append(c.rename_axis("bien").reset_index().assign(nam_mua=p, mo_hinh=label))
-        fits.append({"nam_mua": p, "mo_hinh": label, "so_bien": M.shape[1], **f,
-                     "bien_bi_loai": ", ".join(c_ for c_ in X if c_ not in M)})
-coefs = pd.concat(coefs)
-coefs = coefs[["nam_mua", "mo_hinh"] + [c for c in coefs if c not in ("nam_mua", "mo_hinh")]]
-fits = pd.DataFrame(fits)
+    coefs, fits, matrices = [], [], {}
+    for p in MODEL_PERIODS:
+        cols = columns_for(p, FULL)
+        data = g[[f"LST_{p}", *cols.values()]].dropna()
+        y = data[f"LST_{p}"]
+        X = data[list(cols.values())].set_axis(list(cols), axis=1)
+        matrices[p] = X.corr()
+        reduced = X
+        while vif(reduced).max() > VIF_MAX:
+            reduced = reduced.drop(columns=vif(reduced).idxmax())
+        for label, M in (("day_du", X), ("rut_gon", reduced)):
+            c, f = ols(y, M)
+            coefs.append(c.rename_axis("bien").reset_index().assign(nam_mua=p, mo_hinh=label))
+            fits.append({"nam_mua": p, "mo_hinh": label, "so_bien": M.shape[1], **f,
+                         "bien_bi_loai": ", ".join(c_ for c_ in X if c_ not in M)})
+    coefs = pd.concat(coefs)
+    coefs = coefs[["nam_mua", "mo_hinh"] + [c for c in coefs if c not in ("nam_mua", "mo_hinh")]]
+    fits = pd.DataFrame(fits)
 
-dest = OUT / f"thong_ke_{CELL}m"
-dest.mkdir(exist_ok=True)
-tables = {"mo_ta": desc.rename_axis("bien").reset_index(), "tuong_quan_voi_LST": corr,
-          "OLS_do_khop": fits, "OLS_he_so": coefs}
-for p, m in matrices.items():
-    tables[f"ma_tran_{p}"] = m.rename_axis("bien").reset_index()
-for name, table in tables.items():
-    table.to_csv(dest / f"{name}.csv", index=False, encoding="utf-8-sig", float_format="%.4f")
+    dest = OUT / f"thong_ke_{CELL}m"
+    dest.mkdir(exist_ok=True)
+    tables = {"mo_ta": desc.rename_axis("bien").reset_index(), "tuong_quan_voi_LST": corr,
+              "OLS_do_khop": fits, "OLS_he_so": coefs}
+    for p, m in matrices.items():
+        tables[f"ma_tran_{p}"] = m.rename_axis("bien").reset_index()
+    for name, table in tables.items():
+        table.to_csv(dest / f"{name}.csv", index=False, encoding="utf-8-sig", float_format="%.4f")
 
-pd.set_option("display.width", 200)
-print(desc.round(2).to_string(), "\n")
-print(corr.pivot(index="bien", columns="nam_mua", values="pearson_r").round(2).to_string(), "\n")
-print(corr.pivot(index="bien", columns="nam_mua", values="spearman_rho").round(2).to_string(), "\n")
-print(fits.round(3).to_string(index=False), "\n")
-print(coefs.round(3).to_string(index=False))
-print("\nĐã lưu", dest.relative_to(ROOT))
+    pd.set_option("display.width", 200)
+    print(desc.round(2).to_string(), "\n")
+    print(corr.pivot(index="bien", columns="nam_mua", values="pearson_r").round(2).to_string(), "\n")
+    print(corr.pivot(index="bien", columns="nam_mua", values="spearman_rho").round(2).to_string(), "\n")
+    print(fits.round(3).to_string(index=False), "\n")
+    print(coefs.round(3).to_string(index=False))
+    print("\nĐã lưu", dest.relative_to(ROOT))
+
+
+if __name__ == "__main__":
+    main()

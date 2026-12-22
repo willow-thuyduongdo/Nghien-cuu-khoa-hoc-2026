@@ -17,3 +17,7 @@
 | 23/12/2026 02:25 | [NK-009](pha-2.md#nk-009) | Chọn nguồn ISA | WorldCover là chính, chờ sinh viên kiểm 150 điểm |
 | 23/12/2026 02:29 | [NK-010](pha-3.md#nk-010) | Chọn bộ biến | 8 biến, 7 nhân tố, chọn theo VIF mà không nhìn LST |
 | 23/12/2026 02:29 | [NK-011](pha-3.md#nk-011) | Khóa thiết kế | 49.920 xếp hạng, tiêu chí "vững" và dự đoán được ghi trước |
+| 23/12/2026 02:46 | [NK-012](pha-4.md#nk-012) | Phân tích chính | Ban ngày ISA đứng đầu, ban đêm chiều cao nhà đứng đầu; 3 dự đoán sai |
+| 23/12/2026 02:46 | [NK-013](pha-4.md#nk-013) | GWR quá khớp | Bỏ AICc, chọn cửa sổ bằng CV có vùng đệm |
+| 23/12/2026 02:46 | [NK-014](pha-4.md#nk-014) | Vì sao cây "không quan trọng" | Do cách đặt mô hình; thêm phân tích thay thế lớp phủ |
+| 23/12/2026 02:46 | [NK-015](pha-5.md#nk-015) | Kiểm thử mã | Bắt được lỗi ước lượng lambda, chuyển sang spreg |

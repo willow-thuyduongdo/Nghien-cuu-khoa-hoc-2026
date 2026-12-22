@@ -94,3 +94,7 @@ Trong các bài thực nghiệm có xếp hạng, kiểm tra nhân tố đứng 
 ## 9. Thay đổi sau khi khóa
 | Thời điểm | Thay đổi | Lý do | Mã nhật ký |
 |---|---|---|---|
+| 23/12/2026 02:46 | GWR 90 m chọn cửa sổ bằng CV có vùng đệm 500 m thay cho AICc | AICc chọn cửa sổ nhỏ nhất, 68% ô có hệ số không tin được | NK-013 |
+| 23/12/2026 02:46 | Làm rõ: ô cần có ít nhất một nửa số ngày ảnh để tính `LST_ANOM` | Chưa ghi trong bản khóa | NK-012 |
+| 23/12/2026 02:46 | Thêm phân tích thay thế lớp phủ (thăm dò) | Hệ số của cây dễ bị hiểu sai khi ISA có trong mô hình | NK-014 |
+| 23/12/2026 02:46 | CV ngẫu nhiên chỉ chạy trên 1/5 số bộ đa vũ trụ | Giảm thời gian; chỉ dùng để so R², không ảnh hưởng xếp hạng | NK-015 |
