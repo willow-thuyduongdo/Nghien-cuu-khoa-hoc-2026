@@ -33,7 +33,7 @@ def csv(name):
 
 def front(k):
     for t, s, b, a in (("BÁO CÁO TỔNG KẾT ĐỀ TÀI NGHIÊN CỨU KHOA HỌC SINH VIÊN", 13, 90, 60), ("Khám phá mối liên hệ giữa các đặc trưng không gian đô thị và nhiệt độ bề mặt tại Hà Nội", 22, 0, 24),
-                       ("Nhân tố nào chi phối, và kết luận đó chắc đến đâu?", 15, 0, 90), ("Khu vực trong Vành đai 3 · Ảnh vệ tinh mùa nóng 2020–2025", 13, 0, 60),
+                       ("Nhân tố nào chi phối, và kết luận đó chắc đến đâu?", 15, 0, 90), ("Khu vực trong Vành đai 3 · Ảnh vệ tinh mùa nóng 2020–2024", 13, 0, 60),
                        ("Nhóm sinh viên: ........................................................", 13, 0, 6), ("Giảng viên hướng dẫn: ................................................", 13, 0, 90), ("Hà Nội, tháng 12 năm 2026", 13, 0, 0)):
         p = k.d.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p.paragraph_format.space_before, p.paragraph_format.space_after = Pt(b), Pt(a)
@@ -44,7 +44,7 @@ def front(k):
     k.ul([f"**Buổi sáng, bề mặt không thấm là nhân tố đứng đầu.** Nó chiếm 54% tổng đóng góp trong mô hình chính (khoảng tin cậy 95%: 49–59%). Trong 42.240 cách xếp hạng cho buổi sáng, nó đứng đầu ở {pct(top.ty_le['sang'], 1)}, mức {top.muc['sang']} theo ngưỡng đặt trước.",
           f"**Ban đêm thì khác.** Chiều cao nhà đứng đầu ở {pct(top.ty_le['dem'])} số cách xếp hạng. Nhưng phần lớn tín hiệu này là do nhà cao tập trung gần trung tâm.",
           "**Kết quả khác nhau theo nơi.** Trong Vành đai 1, hầu hết bề mặt đã là bê tông nên mật độ nhà mới tạo ra khác biệt, còn nhà cao đi cùng bề mặt mát hơn vào buổi sáng.",
-          mv_line(), "**Ba phường nên xem xét trước:** Bạch Mai, Ô Chợ Dừa và Đống Đa. Mỗi phường nằm trong nhóm 25% đứng đầu ở 79–87% số cách tính."])
+          mv_line(), "**Ba phường nên xem xét trước:** Bạch Mai, Ô Chợ Dừa và Đống Đa. Tỷ lệ đồng thuận của ba phường là 79–87% qua 132 cách tính."])
     k.p("Đóng góp chính là phép thử “đa vũ trụ”: chạy mọi tổ hợp lựa chọn phân tích hợp lý trên cùng một bộ dữ liệu. Trong 237 bài đã tổng hợp, nhóm chưa tìm thấy bài nào làm điều này cho nhân tố của LST đô thị. Mọi kết quả là **mối liên hệ**, không phải bằng chứng nhân quả, và LST không phải nhiệt độ không khí mà người dân cảm nhận.")
     k.toc()
 
@@ -107,7 +107,7 @@ def data(k):
     k.h(2, "3.2. Các đặc điểm đô thị")
     k.table("Bảy nhân tố trong phân tích chính", [["Nhân tố", "Đo bằng"], ["Cây xanh", "% diện tích ô có cây"], ["Bề mặt không thấm", "% diện tích ô là nhà, đường, sân bê tông"], ["Mật độ xây dựng", "% diện tích ô nằm dưới mái nhà"], ["Chiều cao", "Chiều cao nhà trung bình"], ["Đường", "% diện tích ô là đường"],
             ["Mặt nước", "% mặt nước và khoảng cách tới nước"], ["Phân mảnh", "Mức chia cắt của đất xây dựng (mật độ cạnh)"]], [5, 11])
-    k.p("Bốn nguồn bề mặt không thấm cho giá trị trung bình rất khác nhau, từ 17% đến 57%. WorldCover khớp với dấu chân nhà nhất (bỏ sót 7,6%, nhận nhầm 1,9%) nên được chọn làm nguồn chính. Bảy nhân tố có mức trùng thông tin chấp nhận được (VIF lớn nhất 6,6). Nếu đưa tất cả biến đã tính vào cùng lúc, VIF lên tới 379.")
+    k.p("Bốn nguồn bề mặt không thấm cho giá trị trung bình rất khác nhau, từ 22% đến 57%. WorldCover khớp với dấu chân nhà nhất (bỏ sót 7,6%, nhận nhầm 1,9%) nên được chọn làm nguồn chính. Bảy nhân tố có mức trùng thông tin chấp nhận được (VIF lớn nhất 6,6). Nếu đưa tất cả biến đã tính vào cùng lúc, VIF lên tới 379.")
 
 
 def methods(k):
@@ -142,7 +142,7 @@ def results(k):
     k.fig("thay_the", "Chênh lệch LST buổi sáng khi lớp phủ khác thay cho 10% bề mặt không thấm. Vạch ngang: khoảng tin cậy 95%.", "Nước âm 1,46 độ, ruộng âm 0,93, cây âm 0,77, cỏ âm 0,74, đất trống âm 0,44 khi chỉ xét lớp phủ.", 14)
     k.p("Các con số này gần với tài liệu: 0,56 °C cho mỗi 10% thực vật mùa hè ở Hà Nội [@VN004], và 0,075 °C cho mỗi 1% cây ở 392 đô thị châu Âu [@GIAIPHAP001]. Mô hình phi tuyến của đề tài cho mức thấp hơn, trung bình 0,34 °C.")
     k.h(2, "5.3. RQ2: Khác nhau theo khu vực")
-    k.p("Khi xét theo từng nơi (GWR), R² tăng từ 0,81 lên 0,91. Điểm khác biệt chính nằm ở lõi đô thị.")
+    k.p("Khi xét theo từng nơi (GWR), R² tăng từ 0,80 lên 0,91. Điểm khác biệt chính nằm ở lõi đô thị.")
     k.table("Quan hệ với LST buổi sáng theo vành đai (GWR)", [["Vùng", "Bề mặt không thấm trung bình", "Không thấm đi cùng nóng", "Mật độ nhà đi cùng nóng", "Nhà cao đi cùng mát"], ["Trong Vành đai 1", "80%", "37% số ô", "87%", "91%"], ["Vành đai 1–2", "48%", "79%", "83%", "38%"], ["Vành đai 2–3", "44%", "87%", "89%", "31%"]], [3.6, 3.4, 3.2, 3, 2.8],
             note="Các tỷ lệ là phần số ô có hệ số có ý nghĩa thống kê.")
     k.fig("ban_do_gwr", "Hệ số GWR theo từng nơi. Đỏ: đi cùng nóng; xanh: đi cùng mát.", "Ba bản đồ hệ số. Bề mặt không thấm đỏ gần khắp nơi trừ phía tây nam lõi; chiều cao nhà xanh nhạt ở toàn bộ phía nam sông Hồng.")
@@ -152,10 +152,10 @@ def results(k):
     k.h(2, "5.5. RQ5: Ngày và đêm")
     k.p("Ban đêm khu vực bớt chênh lệch hẳn: 90% số ô nằm trong khoảng ±1,5 °C, so với khoảng ±6 °C buổi sáng. Mô hình giải thích được 51% khác biệt ban đêm và 35% buổi chiều, thấp hơn buổi sáng (85%).")
     k.ul(["**Chiều cao nhà** đứng đầu ban đêm với 31% (25–37%), bề mặt không thấm 23%.", "**Mặt nước đổi vai.** Buổi sáng mát, ban đêm ấm hơn xung quanh: 10% mặt nước thay cho bê tông gắn với LST cao hơn 0,10 °C.", "**Cây** vẫn đi cùng mát nhưng yếu: 10% cây thay cho bê tông gắn với −0,13 °C."])
-    k.p("Nhóm nghi ngờ chiều cao chỉ thay mặt cho “gần trung tâm” nên kiểm tra thêm. Khi đưa khoảng cách tới Hoàn Kiếm vào mô hình, tỷ trọng của chiều cao giảm từ 32% xuống 18%. Khi chỉ so các ô trong bán kính 1–3 km với nhau, chiều cao tụt xuống hạng 6 trên 7. Vì vậy **không nên** kết luận rằng một tòa nhà cao làm ô của nó nóng hơn về đêm. Nếu chỉ dựa vào SHAP, báo cáo đã viết sai điều này.")
+    k.p("Nhóm nghi ngờ chiều cao chỉ thay mặt cho “gần trung tâm” nên kiểm tra thêm. Khi đưa khoảng cách tới Hoàn Kiếm vào mô hình, tỷ trọng của chiều cao giảm từ 32% xuống 18% (32% là của một lần chạy, 31% ở trên là trung vị các lần rút lại). Khi chỉ so các ô trong bán kính 1–3 km với nhau, chiều cao tụt xuống hạng 6 trên 7. Vì vậy **không nên** kết luận rằng một tòa nhà cao làm ô của nó nóng hơn về đêm. Nếu chỉ dựa vào SHAP, báo cáo đã viết sai điều này.")
     k.h(2, "5.6. RQ4: Lựa chọn phân tích nào làm đổi kết luận"); rq4(k)
     k.h(2, "5.7. Phương pháp nào tìm đúng khi biết trước đáp án")
-    k.p("Các đặc điểm đô thị thường đi cùng nhau: nơi nhiều bê tông cũng nhiều nhà. Khi đó các phương pháp khác nhau rõ. XGBoost hoán vị tìm đúng nhân tố mạnh nhất 95% số lần; tương quan Spearman và GeoDetector chỉ 54–58%. Khi xáo trộn để các đặc điểm không còn đi cùng nhau, mọi phương pháp đều đúng trung bình từ 82%.")
+    k.p("Các đặc điểm đô thị thường đi cùng nhau: nơi nhiều bê tông cũng nhiều nhà. Khi đó các phương pháp khác nhau rõ. XGBoost hoán vị tìm đúng nhân tố mạnh nhất 95% số lần; tương quan Spearman và GeoDetector chỉ 54–58%. Khi xáo trộn để các đặc điểm không còn đi cùng nhau, mọi phương pháp đều đúng trung bình từ 83%.")
     k.fig("mo_phong", "Tỷ lệ tìm đúng nhân tố mạnh nhất trong dữ liệu mô phỏng (trung bình 8 trường hợp × 50 lần mỗi điểm).", "Biểu đồ chấm: XGBoost hoán vị 95%, mô hình sai số không gian 84%, rừng ngẫu nhiên hoán vị 83%, OLS và SHAP 80%, LMG 69%, MDI 65%, gain 64%, GeoDetector 58%, Spearman 54%.", 14.5)
     k.p("Cần đọc kết quả này cẩn thận. “Đáp án” được định nghĩa là phần đóng góp **riêng** của từng nhân tố. Định nghĩa này bất lợi cho tương quan và LMG, vốn cố ý tính cả phần chung.")
     k.h(2, "5.8. Kết quả có đúng cho thành phố khác không")
@@ -193,12 +193,12 @@ def discussion(k):
     k.h(2, "6.3. Hạn chế")
     k.ul(["**LST không phải nhiệt độ không khí.** Ở châu Âu, vào ban ngày, 1% cây gắn với LST giảm 0,075 °C nhưng nhiệt độ không khí chỉ giảm 0,006 °C [@GIAIPHAP001]. Không được đọc các con số ở đây như mức mát mà người dân cảm nhận.", "**Liên hệ, không phải nhân quả.** Dữ liệu chụp tại một thời kỳ, không có so sánh trước và sau can thiệp.",
           "**Ít ngày ảnh.** Tám buổi sáng trời quang không đại diện cho mọi ngày hè. Ban đêm chỉ có 4 lượt, vào các giờ khác nhau.", "**Dữ liệu lệch năm.** Dấu chân nhà và WorldCover quanh năm 2021, còn ảnh nhiệt từ 2020 đến 2024.", "**Nguồn bề mặt không thấm chưa được kiểm tại chỗ.** Đã chuẩn bị 150 điểm mẫu nhưng chưa có người kiểm.",
-          "**Đa vũ trụ không bao hết.** Các nhánh do nhóm chọn và được tính nặng như nhau. Tỷ lệ phần trăm mô tả tập lựa chọn này, không phải xác suất đúng.", "**Tổng quan thiên về bài mở và tiếng Anh.** Còn 22 bài thu phí sát đề tài chưa đọc được."])
+          "**Đa vũ trụ không bao hết.** Các nhánh do nhóm chọn và được tính nặng như nhau. Tỷ lệ phần trăm mô tả tập lựa chọn này, không phải xác suất đúng.", "**Tổng quan thiên về bài mở và tiếng Anh.** Còn 22 bài đã chọn nhưng không lấy được nội dung, phần lớn thu phí và nhiều bài sát đề tài."])
 
 
 def planning(k):
     k.h(1, "7. Đề xuất quy hoạch")
-    k.p("Nhóm xếp ưu tiên các phường theo hai tiêu chí: bề mặt nóng và nhiều người sống. Vì có nhiều cách tính hợp lý, nhóm thử 132 cách (thời điểm, cách đo độ nóng, cách tính dân số, xử lý mặt nước). **Tỷ lệ đồng thuận** là phần các cách đưa phường vào nhóm 25% đứng đầu. Ngày nào phường bị mây che quá nửa số ô thì không tính ngày đó cho phường.")
+    k.p("Nhóm xếp ưu tiên các phường theo hai tiêu chí: bề mặt nóng và nhiều người sống. Vì có nhiều cách tính hợp lý, nhóm thử 132 cách (thời điểm, cách đo độ nóng, cách tính dân số, xử lý mặt nước). **Tỷ lệ đồng thuận** là phần các cách đưa phường vào nhóm 25% đứng đầu, trong đó sáng, chiều và đêm được tính nặng bằng nhau. Nếu đếm mọi cách như nhau, buổi sáng lấn át (9 trên 11 thời điểm) và tỷ lệ cao hơn: Ô Chợ Dừa và Bạch Mai 92%, Văn Miếu 90%, Kim Liên 88%, Đống Đa 86%. Vì vậy Văn Miếu và Kim Liên cũng đáng xem xét nếu chỉ quan tâm buổi sáng. Ngày nào phường bị mây che quá nửa số ô thì không tính ngày đó cho phường.")
     k.fig("phuong", "Tỷ lệ đồng thuận về phường ưu tiên.", "Bản đồ và biểu đồ cột: Bạch Mai 87%, Ô Chợ Dừa 84%, Đống Đa 79%, Cửa Nam 74%, Hoàn Kiếm 67%, các phường khác thấp hơn.")
     t = csv("phuong_uu_tien").head(7)
     k.table("Bảy phường có tỷ lệ đồng thuận cao nhất", [["Phường", "Đồng thuận", "Nóng hơn trung vị", "Người/km²", "Mái nhà", "Cây"]] + [[r.phuong.replace("Phường ", ""), f"{pct(r.dong_thuan)} ({r.muc})", vn(r.LST_tb8) + " °C", f"{r.nguoi_km2:,.0f}".replace(",", "."), pct(r.mai), pct(r.cay)] for r in t.itertuples()], [4.6, 3.8, 2.6, 2.2, 1.5, 1.3])

@@ -64,6 +64,7 @@ def main():
                       "khong_tham": g.ISA_wc.mean(), "mai": g.BLD_DEN.mean(), "nen_cung": g.nen_cung.mean(), "cay": g.TREE_PCT.mean(), "nuoc": d.groupby("phuong").WATER_PCT.mean()})
     T["diem_chinh"] = S["tb8|trung_binh|nong_va_nguoi|bo50"]
     T["dong_thuan"] = top.mul(weight, axis=1).sum(axis=1) / top.notna().mul(weight, axis=1).sum(axis=1)
+    T["dong_thuan_khong_trong_so"] = top.mean(axis=1)  # mỗi cách tính như nhau, không cân ba thời điểm
     T["so_cach"] = top.notna().sum(axis=1)
     T["dong_thuan_sang"] = top[[c for c in S if not c.startswith("eco")]].mean(axis=1)
     T["dong_thuan_dem"] = top[[c for c in S if c.startswith("eco_dem")]].mean(axis=1)

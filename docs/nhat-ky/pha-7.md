@@ -21,3 +21,18 @@
 Danh sách bốn phường đứng đầu khá ổn định qua nhiều cách tính, nhưng thứ tự giữa bốn phường thì không. Câu dễ bị hỏi: "Vì sao khuyên trồng cây khi mô hình xếp cây gần cuối?" Xem NK-014 và NK-016.
 
 > **Cập nhật:** danh sách phường ở NK-021 đã được sửa sau khi rà mã. Dùng số ở [NK-022](pha-6.md#nk-022): ba phường, không phải bốn.
+
+<a id="nk-025"></a>
+## NK-025. Đối chiếu mọi con số trong sản phẩm (đang ở Pha 8, 23/12/2026 03:39)
+
+Một agent phụ so khoảng 400 lượt số trong báo cáo, slide, poster với CSV. Mình kiểm lại từng lỗi trước khi sửa.
+
+| Chỗ sai | Sửa |
+|---|---|
+| Trang bìa ghi ảnh “2020–2025” | 2020–2024: năm 2025 không có ngày mùa nóng nào đủ sạch |
+| Trung bình các nguồn ISA “từ 17%” (cả NK-009 và mục 4 của kế hoạch) | Từ **22%** (GHSL). 17% là riêng dấu chân nhà, không tính đường, và không phải nguồn ISA đã dùng |
+| R² của OLS “0,81” | 0,80 |
+| Tỷ lệ đồng thuận của phường không nói có trọng số | Ghi rõ sáng, chiều, đêm nặng bằng nhau |
+
+- **Điều đáng chú ý.** Cách đặt trọng số làm đổi danh sách. Đếm mọi cách như nhau thì Văn Miếu (90%) và Kim Liên (88%) vượt Đống Đa (86%), vì 9 trên 11 thời điểm là buổi sáng. Mình giữ cách cân ba thời điểm đã dùng từ NK-021, nhưng báo cả hai.
+- **Câu để tự phản biện.** Phân tích này nói các bài khác nên công khai lựa chọn của mình. Chính danh sách phường cũng phụ thuộc một lựa chọn, và ban đầu mình đã không nói ra.

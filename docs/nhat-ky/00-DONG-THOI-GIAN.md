@@ -30,3 +30,4 @@
 | 23/12/2026 03:15 | [NK-022](pha-6.md#nk-022) | Agent phụ rà mã | Sửa: ba phường ưu tiên thay vì bốn; cần 5–8 ngày ảnh thay vì 3; bỏ kết luận từ MGWR |
 | 23/12/2026 03:27 | [NK-023](pha-1.md#nk-023) | Kiểm lại tính mới | Vẫn chưa thấy bài trùng; thêm một tiền lệ so hai cách hồi quy |
 | 23/12/2026 03:34 | [NK-024](pha-1.md#nk-024) | Rà lại toàn bộ bảng mã hóa | 24% số ô phải sửa hoặc bỏ; bề mặt không thấm không còn là nhân tố đứng đầu nhiều nhất trong tài liệu |
+| 23/12/2026 03:39 | [NK-025](pha-7.md#nk-025) | Đối chiếu số trong sản phẩm | Sửa 4 chỗ; nói rõ tỷ lệ đồng thuận của phường có trọng số |

@@ -106,15 +106,15 @@ def main():
     foot(s, SRC + "8 trường hợp × 50 lần thử.")
 
     w = csv("phuong_uu_tien").head(8)
-    s = d.slide("Ba phường nên khảo sát trước: Bạch Mai, Ô Chợ Dừa, Đống Đa", "Chúng tôi xếp ưu tiên theo 132 cách tính. Không phường nào đạt mức vững 90%. Danh sách mới dựa vào bề mặt nóng và dân số, chưa có tuổi, thu nhập, điều kiện nhà ở.")
-    text(s, .6, 1.6, 7, .35, "Tỷ lệ cách tính đưa phường vào nhóm 25% ưu tiên nhất", 14, GREY)
+    s = d.slide("Ba phường nên khảo sát trước: Bạch Mai, Ô Chợ Dừa, Đống Đa", "Chúng tôi xếp ưu tiên theo 132 cách tính. Sáng, chiều, đêm được tính nặng bằng nhau; theo cách này không phường nào đạt mức vững 90%. Nếu đếm mọi cách như nhau thì Văn Miếu và Kim Liên cũng rất cao, vì buổi sáng chiếm 9 trên 11 thời điểm. Danh sách mới dựa vào bề mặt nóng và dân số, chưa có tuổi, thu nhập, điều kiện nhà ở.")
+    text(s, .6, 1.6, 7, .35, "Tỷ lệ đồng thuận: vào nhóm 25% ưu tiên nhất, ba thời điểm nặng bằng nhau", 14, GREY)
     bars(s, .5, 1.95, 6.6, 4.85, [x.replace("Phường ", "").replace(" - Quốc Tử Giám", "") for x in w.phuong], {"Đồng thuận": w.dong_thuan.tolist()}, "0%", 15, highlight=[i for i, v in enumerate(w.dong_thuan) if v >= .75], vmax=1, alt="Bạch Mai 87%, Ô Chợ Dừa 84%, Đống Đa 79%, Cửa Nam 74%")
     table(s, 7.5, 1.95, [2.1, 3.15], [["Khu vực", "Hướng nên xem xét"], ["Phường lõi", "Mái mát, mái xanh, cây đường phố; làm thử và đo trước, sau"], ["Khu nhiều sân, bãi", "Thay một phần nền cứng bằng cây bóng mát"], ["Đông Anh, Gia Lâm", "Giữ ruộng, cây, mặt nước khi đô thị hóa"]], 15, .85)
     text(s, 7.5, 5.7, 5.25, 1.1, "Hiệu quả của mái mát chưa được đo trong đề tài này.", 14, GREY)
     foot(s, SRC + "Dân số: GHS-POP 2020.")
 
     s = d.slide("Những điều đề tài chưa trả lời được", "Nên tự nói ra trước khi hội đồng hỏi. Kiểm tra ở Đà Nẵng và Huế cho thấy không được mang kết quả Hà Nội áp thẳng sang nơi khác.")
-    it = [("Bề mặt, không phải không khí", "Nhiệt độ bề mặt đổi nhiều hơn nhiều so với nhiệt độ người dân cảm nhận."), ("Liên hệ, không phải nguyên nhân", "Không có so sánh trước và sau can thiệp."), ("Ít ngày ảnh", "8 buổi sáng trời quang, 4 lượt đêm ở các giờ khác nhau."), ("Chưa kiểm tại chỗ", "150 điểm mẫu bề mặt không thấm đang chờ người kiểm."), ("Không tự động đúng nơi khác", "Đà Nẵng: cây đứng đầu. Huế: chiều cao công trình."), ("Tổng quan còn thiếu", "22 bài thu phí sát đề tài chưa đọc được.")]
+    it = [("Bề mặt, không phải không khí", "Nhiệt độ bề mặt đổi nhiều hơn nhiều so với nhiệt độ người dân cảm nhận."), ("Liên hệ, không phải nguyên nhân", "Không có so sánh trước và sau can thiệp."), ("Ít ngày ảnh", "8 buổi sáng trời quang, 4 lượt đêm ở các giờ khác nhau."), ("Chưa kiểm tại chỗ", "150 điểm mẫu bề mặt không thấm đang chờ người kiểm."), ("Không tự động đúng nơi khác", "Đà Nẵng: cây đứng đầu. Huế: chiều cao công trình."), ("Tổng quan còn thiếu", "22 bài đã chọn nhưng chưa lấy được nội dung.")]
     for i, (a, b_) in enumerate(it):
         x, y = .6 + (i % 3) * 4.1, 1.75 + (i // 3) * 2.5
         card(s, x, y, 3.9, 2.25); text(s, x + .25, y + .25, 3.4, .7, a, 18, NAVY, True); text(s, x + .25, y + 1.0, 3.4, 1.15, b_, 15)

@@ -46,7 +46,7 @@ def main():
     MV.poster(s, L, y, CW, head)
     w = csv("phuong_uu_tien").head(6)
     head(R, y, "4. Nơi nên khảo sát trước")
-    text(s, R, y + .85, CW, .5, "Tỷ lệ cách tính đưa phường vào nhóm ưu tiên nhất (132 cách)", 20, GREY)
+    text(s, R, y + .85, CW, .5, "Tỷ lệ đồng thuận qua 132 cách tính, ba thời điểm nặng bằng nhau", 20, GREY)
     bars(s, R - .1, y + 1.25, CW + .1, 5.0, [x.replace("Phường ", "").replace(" - Quốc Tử Giám", "") for x in w.phuong], {"Đồng thuận": w.dong_thuan.tolist()}, "0%", 22, highlight=[i for i, v in enumerate(w.dong_thuan) if v >= .75], vmax=1.05, alt="Bạch Mai 87%, Ô Chợ Dừa 84%, Đống Đa 79%")
     y = 25.2
     text(s, L, y, W - 2 * M, .8, "Thay 10% bê tông bằng lớp phủ khác, bề mặt buổi sáng mát hơn", 34, NAVY, True)

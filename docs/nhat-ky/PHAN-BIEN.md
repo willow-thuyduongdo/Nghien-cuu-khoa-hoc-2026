@@ -12,7 +12,7 @@ Mỗi câu gồm câu trả lời ngắn, bằng chứng và **điểm yếu cò
 ### 2. SHAP cho LST đã có hàng trăm bài, đề tài này mới ở đâu?
 - **Trả lời.** Không đề xuất thuật toán mới. Đề tài hỏi: kết luận “nhân tố nào đứng đầu” có đứng vững khi đổi cách phân tích không?
 - **Bằng chứng.** NK-002, NK-003, NK-017; [GAP-ANALYSIS](../GAP-ANALYSIS.md).
-- **Điểm yếu.** Chỉ được nói “chưa tìm thấy”, không nói “chưa ai làm”. Còn 22 bài thu phí chưa đọc.
+- **Điểm yếu.** Chỉ được nói “chưa tìm thấy”, không nói “chưa ai làm”. Còn 22 bài đã chọn nhưng chưa lấy được, phần lớn thu phí.
 
 ### 3. Vì sao loại 2 trong 10 ngày ảnh? Có phải vì chúng cho kết quả xấu?
 - **Trả lời.** Không. Tiêu chí dựa trên tương quan giữa bản đồ của các ngày, đặt trước khi xem xếp hạng. Hai ngày này chỉ đạt 0,30 và −0,11, các ngày khác 0,89–0,96.
@@ -72,9 +72,9 @@ Mỗi câu gồm câu trả lời ngắn, bằng chứng và **điểm yếu cò
 ## D. Đề xuất quy hoạch
 
 ### 16. Vì sao chọn Bạch Mai, Ô Chợ Dừa, Đống Đa?
-- **Trả lời.** Trong 132 cách tính, ba phường này vào nhóm 25% đứng đầu ở 87%, 84% và 79% số cách.
+- **Trả lời.** Qua 132 cách tính, tỷ lệ đồng thuận của ba phường là 87%, 84% và 79%, với sáng, chiều, đêm nặng bằng nhau.
 - **Bằng chứng.** NK-021, NK-022, `phuong_uu_tien.csv`.
-- **Điểm yếu.** Không phường nào đạt mức “vững” (90%). Danh sách chưa tính tuổi, thu nhập, điều kiện nhà ở.
+- **Điểm yếu.** Trọng số ảnh hưởng tới danh sách: nếu đếm mọi cách như nhau, Văn Miếu (90%) và Kim Liên (88%) vượt Đống Đa (86%). Không phường nào đạt mức “vững” (90%) khi cân ba thời điểm. Danh sách chưa tính tuổi, thu nhập, điều kiện nhà ở.
 
 ### 17. Mái mát có hiệu quả ở Hà Nội không?
 - **Trả lời.** Đề tài không đo. Đây là hướng nên thử nghiệm, dựa trên bài ở nơi khác.
