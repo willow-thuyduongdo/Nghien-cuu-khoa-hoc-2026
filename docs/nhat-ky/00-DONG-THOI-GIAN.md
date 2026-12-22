@@ -25,3 +25,5 @@
 | 23/12/2026 02:56 | [NK-017](pha-1.md#nk-017) | Chốt tính mới | Chưa thấy bài trùng; tiền lệ gần nhất là TINCAY003 |
 | 23/12/2026 02:56 | [NK-018](pha-5.md#nk-018) | Mô phỏng có đáp án | Permutation tốt nhất (92–98%), tương quan và GeoDetector kém nhất (52–61%) |
 | 23/12/2026 02:56 | [NK-019](pha-6.md#nk-019) | Đà Nẵng, Huế, TP.HCM | Nhân tố đứng đầu khác nhau theo thành phố; cần ít nhất 3 ngày ảnh |
+| 23/12/2026 02:59 | [NK-020](pha-6.md#nk-020) | Phần phụ 2000–2025 | Chỉ 3 trên 6 mốc đủ dữ liệu; lõi đô thị vẫn nóng nhất, chênh lệch với vùng ngoài hẹp lại |
+| 23/12/2026 02:59 | [NK-021](pha-7.md#nk-021) | Phường ưu tiên theo 132 cách tính | Bạch Mai, Ô Chợ Dừa, Đống Đa, Cửa Nam khá vững (76–85%); không phường nào đạt 90% |

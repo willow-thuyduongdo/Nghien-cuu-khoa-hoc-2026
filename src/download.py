@@ -11,6 +11,7 @@ Các lớp (lưu trong reports/data/raw/):
   dynamic_world           xác suất và tần suất lớp 'built' 2020-2025, 10 m -> isa_candidates/
   ghs_built               GHS-BUILT-S 2020, m² xây dựng/ô 100 m            -> isa_candidates/
   worldcover              ESA WorldCover 2021, 10 m                         -> landcover/
+  population              GHS-POP 2020, số người mỗi ô 100 m                -> population/
   hot_days                10 ngày mùa nóng quang mây 2020-2025, Landsat 8/9, 30 m -> hot_days/<ngày>.tif
                           band: LST, NDVI, NDBI, MNDWI, ST_unc (°C). PHÂN TÍCH CHÍNH.
   ecostress               LST ECOSTRESS từng lượt bay mùa nóng, 70 m -> ecostress/<ngày>_<giờ VN>.tif
@@ -206,6 +207,10 @@ def ghs_built(aoi):
     save(img, aoi, RAW / "isa_candidates/ghs_built_s_2020.tif", 100)
 
 
+def population(aoi):
+    save(ee.Image("JRC/GHSL/P2023A/GHS_POP/2020").select("population_count"), aoi, RAW / "population/ghs_pop_2020.tif", 100)
+
+
 def worldcover(aoi):
     img = ee.ImageCollection("ESA/WorldCover/v200").first().select("Map").rename("lc")
     save(img, aoi, RAW / "landcover/worldcover_2021.tif", 10)
@@ -219,6 +224,7 @@ LAYERS = {
     "dynamic_world": dynamic_world,
     "ghs_built": ghs_built,
     "worldcover": worldcover,
+    "population": population,
     "hot_days": hot_days,
     "ecostress": ecostress,
 }
