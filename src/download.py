@@ -11,6 +11,9 @@ Các lớp (lưu trong reports/data/raw/):
   dynamic_world           xác suất và tần suất lớp 'built' 2020-2025, 10 m -> isa_candidates/
   ghs_built               GHS-BUILT-S 2020, m² xây dựng/ô 100 m            -> isa_candidates/
   worldcover              ESA WorldCover 2021, 10 m                         -> landcover/
+  hot_days                10 ngày mùa nóng quang mây 2020-2025, Landsat 8/9, 30 m -> hot_days/<ngày>.tif
+                          band: LST, NDVI, NDBI, MNDWI, ST_unc (°C). PHÂN TÍCH CHÍNH.
+  ecostress               LST ECOSTRESS từng lượt bay mùa nóng, 70 m -> ecostress/<ngày>_<giờ VN>.tif
 
 Cách làm với Landsat:
 - Mùa nóng (s): tháng 5-9 của năm Y. Mùa lạnh (w): tháng 11 năm Y-1 đến hết tháng 2 năm Y.
@@ -23,6 +26,7 @@ import os
 import sys
 import time
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import ee
@@ -37,6 +41,9 @@ OLD = {"sats": ["LT05", "LE07"], "T": "ST_B6",
        "green": "SR_B2", "red": "SR_B3", "nir": "SR_B4", "swir": "SR_B5"}
 NEW = {"sats": ["LC08", "LC09"], "T": "ST_B10",
        "green": "SR_B3", "red": "SR_B4", "nir": "SR_B5", "swir": "SR_B6"}
+# Ngày mùa nóng có >= 94% khu vực quang mây (reports/data/processed/scene_log.csv)
+HOT_DAYS = ("2020-06-28", "2021-05-30", "2021-06-15", "2021-07-17", "2021-08-18", "2022-09-06",
+            "2022-09-30", "2023-07-07", "2023-09-01", "2024-08-10")
 INDICES = {"NDVI": ("nir", "red"), "NDBI": ("swir", "nir"), "MNDWI": ("green", "swir")}
 
 
@@ -133,6 +140,59 @@ def landsat(var, aoi):
             save(ee.Image.cat([c.median().rename(var), c.count().rename("N_obs")]), aoi, dest, 30)
 
 
+def hot_days(aoi):
+    """Mỗi ngày một ảnh. Lọc chặt hơn bộ theo mùa: nới vùng mây thêm 150 m, bỏ pixel có
+    sai số LST do nhà cung cấp ước tính (ST_QA) trên 6 K, bỏ pixel bão hòa phổ."""
+    for day in HOT_DAYS:
+        dest = RAW / "hot_days" / f"{day}.tif"
+        if dest.exists():
+            print("  đã có:", dest.name)
+            continue
+        d0 = dt.date.fromisoformat(day)
+        ic = (ee.ImageCollection("LANDSAT/LC08/C02/T1_L2").merge(ee.ImageCollection("LANDSAT/LC09/C02/T1_L2"))
+              .filterBounds(aoi).filterDate(str(d0), str(d0 + dt.timedelta(days=1))))
+
+        def prep(i):
+            out = ee.Image.cat([landsat_variable(i, v, NEW) for v in ("LST", "NDVI", "NDBI", "MNDWI")])
+            unc = i.select("ST_QA").multiply(0.01).rename("ST_unc")
+            cloud = i.select("QA_PIXEL").bitwiseAnd(0b11110).neq(0)
+            near = cloud.focalMax(150, "circle", "meters")
+            ok = near.Not().And(unc.lte(6)).And(i.select("QA_RADSAT").eq(0))
+            return out.addBands(unc).updateMask(ok).toFloat()
+        save(ic.map(prep).mosaic(), aoi, dest, 30)
+
+
+def ecostress(aoi, min_clear=0.6):
+    """Lượt bay tháng 5-9, 2020-2025, có >= min_clear khu vực quang mây. Ghép các tile cùng lượt."""
+    ic = (ee.ImageCollection("NASA/ECOSTRESS/L2T_LSTE/V2").filterBounds(aoi)
+          .filterDate("2020-01-01", "2026-01-01").filter(ee.Filter.calendarRange(5, 9, "month")))
+    region = aoi.simplify(300)
+
+    def good(i):
+        lst = i.select("LST")
+        return lst.subtract(273.15).updateMask(i.select("cloud").eq(0).And(lst.gt(280)).And(lst.lt(345))).rename("LST").toFloat()
+    times = sorted(ic.aggregate_array("system:time_start").getInfo())
+    passes = []
+    for t in times:  # các tile cách nhau dưới 5 phút là cùng một lượt
+        if passes and t - passes[-1][-1] < 300_000:
+            passes[-1].append(t)
+        else:
+            passes.append([t])
+
+    def one(p):
+        sub = ic.filter(ee.Filter.And(ee.Filter.gte("system:time_start", p[0]), ee.Filter.lte("system:time_start", p[-1])))
+        img = sub.map(good).mosaic()
+        frac = img.mask().reduceRegion(ee.Reducer.mean(), region, 500, "EPSG:32648", bestEffort=True).get("LST").getInfo()
+        when = dt.datetime.fromtimestamp(p[0] / 1000, dt.timezone.utc) + dt.timedelta(hours=7)
+        name = f"{when:%Y-%m-%d_%H%M}.tif"
+        if (frac or 0) >= min_clear:
+            save(img, aoi, RAW / "ecostress" / name, 70)
+        return name, round(frac or 0, 3)
+    with ThreadPoolExecutor(6) as ex:
+        res = list(ex.map(one, passes))
+    print(f"  {len(passes)} lượt; đạt ≥ {min_clear:.0%}: {sum(f >= min_clear for _, f in res)}")
+
+
 def dynamic_world(aoi):
     dw = ee.ImageCollection("GOOGLE/DYNAMICWORLD/V1").filterBounds(aoi).filterDate("2020-01-01", "2026-01-01")
     img = ee.Image.cat([dw.select("built").mean().rename("built_prob_mean"),
@@ -159,6 +219,8 @@ LAYERS = {
     "dynamic_world": dynamic_world,
     "ghs_built": ghs_built,
     "worldcover": worldcover,
+    "hot_days": hot_days,
+    "ecostress": ecostress,
 }
 
 if __name__ == "__main__":
