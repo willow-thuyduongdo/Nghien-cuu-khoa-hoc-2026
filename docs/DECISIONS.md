@@ -21,3 +21,6 @@ Ghi mỗi quyết định quan trọng một dòng để sau này giải thích 
 | 2026-12-23 | Phân tích chính còn **8 ngày** Landsat (loại 2021-05-30 và 2022-09-30); 7 lượt ECOSTRESS | Hai ngày bị loại còn mây mỏng, tương quan 0,30 và −0,11 với các ngày khác | Claude, theo tiêu chí số | NK-007, NK-008 |
 | 2026-12-23 | ISA chính = WorldCover; Dynamic World, GHS và vector để kiểm độ nhạy | Bỏ sót 7,6%, nhận nhầm 1,9%, tốt nhất trong các ứng viên | Claude; **chờ giảng viên xác nhận** | NK-009 |
 | 2026-12-23 | Khóa bộ biến, các nhánh đa vũ trụ và tiêu chí "vững" trong `docs/KE-HOACH-PHAN-TICH.md` | Tránh chọn nhánh sau khi thấy kết quả | Claude, theo kế hoạch đã duyệt | NK-010, NK-011 |
+| 2026-12-23 | GWR chọn cửa sổ bằng CV có vùng đệm 500 m, không dùng AICc; không kết luận từ MGWR | AICc luôn chọn cửa sổ nhỏ nhất vì các ô kề nhau gần như trùng giá trị | Claude | NK-013, NK-022 |
+| 2026-12-23 | Đề xuất cây xanh dựa trên phép “thay lớp phủ”, không dựa trên thứ hạng | Thứ hạng của cây không trả lời câu hỏi quy hoạch | Claude; **chờ giảng viên xác nhận** | NK-014, NK-016 |
+| 2026-12-23 | Chỉ nêu ba phường ưu tiên ở mức “khá vững” | Các phường khác dưới ngưỡng 75% đặt trước | Claude, theo tiêu chí số | NK-021, NK-022 |

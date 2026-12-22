@@ -133,7 +133,7 @@ def main():
     print(F[F.target.isin(["tb8", "tb10"])].groupby("target").r2_xgb_khoi.median().round(3).to_dict())
     lv, st = by_level(D), stability(D)
     for n, x in (("theo_muc", lv), ("on_dinh", st), ("tan_suat", freq), ("doi_ket_luan", sw), ("phuong_sai", va), ("chieu", sg), ("tom_tat", su)):
-        if sys.argv[1:] != ["tam"]:
+        if True:  # bản "tam" cũng ghi file để thử dựng báo cáo; chạy lại bản đủ để ghi đè
             x.to_csv(RES / f"dvt_{n}.csv", index=False, encoding="utf-8-sig")
     print(lv.round(2).to_string(index=False)); print(st.round(3).to_string(index=False) if len(st) else "chưa đủ bộ để tính độ ổn định")
     print(su.round(3).to_string(index=False)); print(freq[freq.pham_vi == "tat_ca"].pivot(index="nhan_to", columns="thoi_diem", values=["top1", "top3"]).loc[COMMON].round(3).to_string())

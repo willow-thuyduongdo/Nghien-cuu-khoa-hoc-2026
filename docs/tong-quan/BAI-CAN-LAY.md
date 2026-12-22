@@ -26,3 +26,5 @@ Nhờ thư viện trường. Đặt PDF vào `02-research-data/tai-lieu/`, khôn
 | HINHTHAI003 | Effects of 2D/3D urban morphology on land surface temperature: Contribution, response, and interaction | 2023 | [10.1016/j.uclim.2023.101791](https://doi.org/10.1016/j.uclim.2023.101791) |
 | HINHTHAI005 | Understanding the effects of 2D/3D urban morphology on land surface temperature based on local climate zones | 2021 | [10.1016/j.buildenv.2021.108578](https://doi.org/10.1016/j.buildenv.2021.108578) |
 | HINHTHAI006 | Characterizing the impact of urban morphology heterogeneity on land surface temperature in Guangzhou, China | 2016 | [10.1016/j.envsoft.2016.06.021](https://doi.org/10.1016/j.envsoft.2016.06.021) |
+
+Ngoài 22 bài trên, nên lấy thêm: *Robustness of satellite-derived land surface parameters to urban land surface temperature*, 2018, [10.1080/01431161.2018.1484962](https://doi.org/10.1080/01431161.2018.1484962). Bài này là tiền lệ gần cho điểm mới của đề tài (NK-023).

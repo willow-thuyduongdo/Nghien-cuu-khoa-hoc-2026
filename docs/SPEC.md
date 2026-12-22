@@ -1,6 +1,16 @@
-# Đặc tả nghiên cứu (Giai đoạn 0)
+# Đặc tả nghiên cứu
 
-Trạng thái: **BẢN NHÁP**. Các mục đánh dấu `[CẦN CHỐT]` phải được bạn và giảng viên hướng dẫn quyết định trước khi sang Giai đoạn 2.
+> **Cập nhật 23/12/2026.** Thiết kế đang dùng nằm ở [KE-HOACH-PHAN-TICH.md](KE-HOACH-PHAN-TICH.md). File này giữ đặc tả ban đầu để đối chiếu. Khác biệt chính:
+>
+> | Mục | Ban đầu | Đang dùng |
+> |---|---|---|
+> | Ảnh chính | Trung vị theo mùa, 2000–2025 | 8 ngày mùa nóng 2020–2024, và 7 lượt ECOSTRESS |
+> | Câu hỏi | RQ1–RQ3 | Thêm RQ4 (cách phân tích nào làm đổi kết luận), RQ5 (ngày và đêm) |
+> | Bề mặt không thấm | Chưa chốt | WorldCover là chính, ba nguồn khác để thử độ nhạy |
+> | Cỡ ô | 90, 120, 150 m | Thêm 300 m |
+> | Ban đêm | Không kết luận | Có, dựa trên 4 lượt ECOSTRESS |
+>
+> **Vẫn chờ giảng viên xác nhận:** RQ4–RQ5, phạm vi trong Vành đai 3, nguồn bề mặt không thấm, định dạng nộp.
 
 ## 1. Câu hỏi và giả thuyết
 

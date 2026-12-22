@@ -3,6 +3,19 @@
 **Đề tài:** Khám phá mối liên hệ giữa các đặc trưng không gian đô thị và nhiệt độ bề mặt (LST) tại Hà Nội
 **Hình thức:** cá nhân, năm học 2026–2027. Mốc thời gian dưới đây là ước lượng, cần chỉnh theo hạn nộp thực tế của khoa.
 
+## Tình trạng ngày 23/12/2026
+
+| GĐ | Tình trạng | Còn lại |
+|---|---|---|
+| 0. Phạm vi, công cụ | Xong | Giảng viên xác nhận phạm vi và RQ4–RQ5 |
+| 1. Tổng quan | 237 bài đã mã hóa | Lấy 22 bài thu phí; sinh viên đọc lại bài lõi |
+| 2. Dữ liệu | Xong | Sinh viên kiểm 150 điểm bề mặt không thấm |
+| 3–4. Phân tích, mô hình | Xong | |
+| 5. Kiểm định | Xong, thêm mô phỏng và đa vũ trụ | |
+| 6. Báo cáo, slide, poster | Bản đầy đủ đầu tiên | Sửa theo góp ý; điền tên; khai báo dùng AI |
+
+Phần dưới là lộ trình ban đầu, giữ để đối chiếu.
+
 ## Câu hỏi nghiên cứu (nên chốt ở Giai đoạn 0)
 1. Trong nội đô Hà Nội, yếu tố đô thị nào giải thích LST nhiều nhất?
 2. Mức đóng góp của từng yếu tố có khác nhau giữa các khu vực không (không đồng nhất không gian)?

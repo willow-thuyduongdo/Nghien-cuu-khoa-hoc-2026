@@ -21,3 +21,12 @@
 
 ## Tóm tắt để phản biện
 Đọc 268 bài, dùng được 237. Ba điểm yếu: thiên về bài mở, đọc bản rút gọn với bài dài, và 22 bài thu phí sát đề tài chưa đọc. Độ tin cậy mã hóa cao, trừ cột xử lý nước.
+
+<a id="nk-023"></a>
+## NK-023. Kiểm lại tính mới (đang ở Pha 8, 23/12/2026 03:27)
+
+- **Vì sao.** Ở NK-017 vài truy vấn Crossref bị từ chối do gọi quá nhanh, nên lần tìm đó chưa đủ.
+- **Cách làm.** `src/novelty.py`: 10 tên gọi của “đổi cách phân tích” ghép với 2 tên của nhiệt đô thị, trên Crossref và Europe PMC. 40 truy vấn, không lỗi, 536 bài khác nhau. Danh sách 35 bài sát nhất ở `docs/tong-quan/kiem-tinh-moi.csv`.
+- **Kết quả.** Vẫn chưa thấy bài đa vũ trụ cho nhân tố LST. Nhưng tìm ra một tiền lệ mình đã bỏ sót: Qiao và cs. (10.1080/01431161.2018.1484962) so hai cách hồi quy cho LST đô thị và thấy vai trò của NDVI không ổn định.
+- **Quyết định.** Dẫn bài này trong báo cáo, vì nó cho thấy ý “kết luận phụ thuộc cách phân tích” đã có người nêu ở quy mô nhỏ. Điểm mới của đề tài là phạm vi: 7 lựa chọn dữ liệu và 10 cách xếp hạng, chạy đủ tổ hợp.
+- **Độ chắc.** Vừa. Mới đọc tóm tắt của bài này; toàn văn thu phí.

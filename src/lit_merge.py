@@ -69,6 +69,25 @@ def cramers(a, b, n=5000, seed=0):
     return obs, (1 + sum(v(rng.permutation(ib)) >= obs - 1e-12 for _ in range(n))) / (n + 1)
 
 
+def correct(A):
+    """Áp dụng kết quả rà lại toàn bộ cột chiều và nhân tố đứng đầu (docs/tong-quan/dinh-chinh.csv, nhật ký NK-024)."""
+    f = OUT / "dinh-chinh.csv"
+    if not f.exists():
+        return
+    d = pd.read_csv(f, dtype=str, keep_default_na=False)
+    for r in d[d.ket_luan == "sai"].itertuples():
+        a = A[r.ma]
+        if r.muc == "chieu":
+            a["chieu"].pop(r.nhom, None)
+            if r.gia_tri_dung:
+                a["chieu"][r.nhom_dung or r.nhom] = r.gia_tri_dung
+        elif r.nhom_dung:
+            a["nhom"] = [r.nhom_dung] + [g for g in a["nhom"] if g != r.nhom_dung]
+        else:  # bài không thật sự xếp hạng cho LST ban ngày
+            a["nhom"] = []
+    print("đính chính:", d.ket_luan.value_counts().to_dict())
+
+
 def main():
     c = pd.read_csv(OUT / "chon.csv", keep_default_na=False).set_index("ma")
     A, X = read("lo-[AB]?.jsonl"), read("lo-X?.jsonl")
@@ -78,6 +97,8 @@ def main():
         level[m] = "toan_van" if len(t.partition("## TÓM TẮT")[2]) > 8000 else "tom_tat"
     with ThreadPoolExecutor(3) as ex:
         meta = dict(zip(A, ex.map(lambda m: crossref(c.doi[m]), A)))
+    raw = {m: json.loads(json.dumps(r)) for m, r in A.items()}  # độ nhất quán tính trên bản ghi gốc, trước khi đính chính
+    correct(A)
     rows = []
     for m, r in A.items():
         d = meta[m] or {}
@@ -92,11 +113,11 @@ def main():
 
     ms, out = list(X), []
     for k in ["loai", "du_dieu_kien", "ngay_dem", "mua", "don_vi", "cach_gop", "so_ngay_anh", "cv", "xu_ly_nuoc"]:
-        po, ka = kappa([str(A[m][k]) for m in ms], [str(X[m][k]) for m in ms])
+        po, ka = kappa([str(raw[m][k]) for m in ms], [str(X[m][k]) for m in ms])
         out.append({"cot": k, "so_bai": len(ms), "ty_le_khop": po, "kappa": ka})
-    both = [m for m in ms if A[m]["nhom"] and X[m]["nhom"]]
-    out.append({"cot": "nhan_to_dung_dau", "so_bai": len(both), "ty_le_khop": np.mean([A[m]["nhom"][0] == X[m]["nhom"][0] for m in both]), "kappa": kappa([A[m]["nhom"][0] for m in both], [X[m]["nhom"][0] for m in both])[1]})
-    sg = [(A[m]["chieu"][g], X[m]["chieu"][g]) for m in ms for g in set(A[m]["chieu"]) & set(X[m]["chieu"])]
+    both = [m for m in ms if raw[m]["nhom"] and X[m]["nhom"]]
+    out.append({"cot": "nhan_to_dung_dau", "so_bai": len(both), "ty_le_khop": np.mean([raw[m]["nhom"][0] == X[m]["nhom"][0] for m in both]), "kappa": kappa([raw[m]["nhom"][0] for m in both], [X[m]["nhom"][0] for m in both])[1]})
+    sg = [(raw[m]["chieu"][g], X[m]["chieu"][g]) for m in ms for g in set(raw[m]["chieu"]) & set(X[m]["chieu"])]
     out.append({"cot": "chieu_tac_dong", "so_bai": len(sg), "ty_le_khop": np.mean([a == b for a, b in sg]), "kappa": kappa(*zip(*sg))[1]})
     pd.DataFrame(out).to_csv(OUT / "do-nhat-quan.csv", index=False, encoding="utf-8-sig")
 

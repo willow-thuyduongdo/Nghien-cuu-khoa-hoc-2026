@@ -32,14 +32,14 @@ Trong 118 bài thực nghiệm:
 | Mặt nước | 4 | 0 | 26 |
 | Chiều cao, khối tích | 7 | 2 | 17 |
 
-**Chiều** tác động ban ngày rất thống nhất: xây dựng làm nóng, cây và nước làm mát. Vùng khô là ngoại lệ: hơn hai phần ba thành phố khô hạn có bề mặt không thấm mát hơn xung quanh (HINHTHAI016), Cairo là "đảo mát" ban ngày (DEM014), nhiều đô thị Ấn Độ cũng vậy trước mùa mưa (DEM012).
+**Chiều** tác động ban ngày rất thống nhất: xây dựng làm nóng, cây và nước làm mát. Vùng khô là ngoại lệ: ở 65 trên 93 thành phố khô hạn, LST ban ngày giảm khi tỷ lệ không thấm tăng (HINHTHAI016), Cairo là "đảo mát" ban ngày (DEM014), nhiều đô thị Ấn Độ cũng vậy trước mùa mưa (DEM012).
 
 ## 3. Tài liệu mâu thuẫn ở đâu
 **Thứ hạng** thì không thống nhất. 80 bài có xếp hạng chia cho 11 nhóm nhân tố khác nhau.
 - *Cùng thành phố, cùng khu vực, ngược kết luận.* Trong vành đai 5 Bắc Kinh, ML005 thấy hình thái 3D mạnh ở cỡ ô lớn, ML014 thấy mạnh ở cỡ ô nhỏ (cả hai mới đọc tóm tắt).
 - *Thứ hạng đổi theo thành phố.* ML017 (9 thành phố đồng bằng Châu Giang), HINHTHAI001 (62 thành phố), SEA003 (16 đô thị Đông Nam Á).
 - *Thứ hạng đổi theo năm.* VN001 (Đà Nẵng).
-- *Thứ hạng đổi giữa ngày và đêm.* DEM009 (Thiên Tân): ban ngày là NDVI, ban đêm là chiều cao nhà và cây. DEM022 (New York): nhà cao làm mát ban ngày, giữ ấm ban đêm.
+- *Thứ hạng đổi giữa ngày và đêm.* DEM009 (Thiên Tân): ban ngày là NDVI, ban đêm là chiều cao nhà và cây. DEM022 (New York): với **nhiệt độ tán cây**, nhà cao làm mát ban ngày, giữ ấm ban đêm.
 - *Xử lý mặt nước.* VN014 (Hà Nội): bỏ pixel nước làm R² giữa LST và NDVI năm 2007 tăng từ 0,001 lên 0,316.
 
 **Cách làm có giải thích được mâu thuẫn không?** Từ bảng mã hóa thì **chưa**: nhân tố đứng đầu không liên quan rõ tới cách đo (Cramér's V 0,28; p = 0,22), cỡ ô (p = 0,27), ngày/đêm (p = 0,46) hay việc dùng chỉ số phổ (p = 0,11). Các bài khác nhau cùng lúc ở quá nhiều điểm nên so giữa các bài không tách được nguyên nhân. Đây là lý do phải thử trên **cùng một** bộ dữ liệu.
@@ -52,7 +52,7 @@ Khi có so sánh, chia ngẫu nhiên cho kết quả đẹp hơn: R² giảm t�
 | Bài | Phát hiện |
 |---|---|
 | VN004 (2025) | Tăng 10% thực vật gắn với LST thấp hơn 0,56 °C mùa hè, 0,30 °C mùa đông (tóm tắt) |
-| VN014 (2020) | NDBI giải thích LST mạnh hơn NDVI ở cả ba năm |
+| VN014 (2020) | R² (bỏ nước) của NDBI và NDVI: 1996 là 0,68 và 0,68; 2007 là 0,16 và 0,32; 2016 là 0,77 và 0,52. NDBI chỉ rõ ràng hơn ở 2016 |
 | VN007 (2026) | Tương quan LST–NDBI tăng từ 0,52 lên 0,75 trong 1998–2022 |
 | VN020 (2025) | 2004–2024, LST ban ngày khu đô thị tăng 2,3–3,0 °C, ban đêm khoảng 0,18 °C |
 | VN010 (2018) | Tỷ lệ loại sử dụng đất tương quan cao với LST nội thành (tóm tắt) |

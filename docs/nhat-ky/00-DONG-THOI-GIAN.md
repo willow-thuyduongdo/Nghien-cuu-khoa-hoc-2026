@@ -28,3 +28,4 @@
 | 23/12/2026 02:59 | [NK-020](pha-6.md#nk-020) | Phần phụ 2000–2025 | Chỉ 3 trên 6 mốc đủ dữ liệu; lõi đô thị vẫn nóng nhất, chênh lệch với vùng ngoài hẹp lại |
 | 23/12/2026 02:59 | [NK-021](pha-7.md#nk-021) | Phường ưu tiên theo 132 cách tính | Bạch Mai, Ô Chợ Dừa, Đống Đa, Cửa Nam khá vững (76–85%); không phường nào đạt 90% |
 | 23/12/2026 03:15 | [NK-022](pha-6.md#nk-022) | Agent phụ rà mã | Sửa: ba phường ưu tiên thay vì bốn; cần 5–8 ngày ảnh thay vì 3; bỏ kết luận từ MGWR |
+| 23/12/2026 03:27 | [NK-023](pha-1.md#nk-023) | Kiểm lại tính mới | Vẫn chưa thấy bài trùng; thêm một tiền lệ so hai cách hồi quy |

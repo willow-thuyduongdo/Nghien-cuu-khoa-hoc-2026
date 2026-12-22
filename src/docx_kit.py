@@ -34,6 +34,13 @@ class Kit:
         st["Caption"].font.color.rgb, st["Caption"].font.bold, st["Caption"].font.italic = RGBColor(0x44, 0x44, 0x44), False, False
         for n in ("List Bullet", "List Number"):
             st[n].paragraph_format.space_after = Pt(3)
+        from docx.enum.style import WD_STYLE_TYPE
+        for n, ind in (("TOC 1", 0), ("TOC 2", .6)):
+            t = st.add_style(n.lower(), WD_STYLE_TYPE.PARAGRAPH, True); t.base_style = st["Normal"]
+            t.paragraph_format.space_after, t.paragraph_format.line_spacing, t.paragraph_format.left_indent = Pt(1), 1, Cm(ind)
+            self.font(t, 12)
+            from docx.enum.text import WD_TAB_ALIGNMENT, WD_TAB_LEADER
+            t.paragraph_format.tab_stops.add_tab_stop(Cm(16), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
         p = s.footer.paragraphs[0]
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         self.field(p, "PAGE")
@@ -45,7 +52,7 @@ class Kit:
         if bold is not None:
             style.font.bold = bold
         rp = style.element.get_or_add_rPr()
-        f = rp.find(qn("w:rFonts"))
+        f = rp.get_or_add_rFonts()
         for a in ("ascii", "hAnsi", "eastAsia", "cs"):
             f.set(qn(f"w:{a}"), FONT)
         for a in ("asciiTheme", "hAnsiTheme", "eastAsiaTheme", "cstheme"):
@@ -148,6 +155,8 @@ class Kit:
         c = self.d.add_paragraph(style="Caption"); self.rich(c, f"**Hình {self.nf}.** {caption}"); c.paragraph_format.space_after = Pt(10)
 
     def toc(self):
+        p = self.d.add_paragraph(); p.paragraph_format.page_break_before = True; p.paragraph_format.space_after = Pt(8)
+        q = p.add_run("Mục lục"); q.bold, q.font.size = True, Pt(16); q.font.color.rgb = self.d.styles["Heading 1"].font.color.rgb
         self.field(self.d.add_paragraph(), 'TOC \\o "1-2" \\h \\z \\u', "Nhấn chuột phải, chọn Update Field để cập nhật mục lục.")
 
     def references(self):
@@ -155,7 +164,7 @@ class Kit:
             r = self.ref.loc[c]
             vol = r.tap + (f"({r.so})" if r.so else "")
             tail = ", ".join(x for x in (vol, r.trang) if x)
-            mark = {"toan_van": "", "tom_tat": " [T]"}.get(self.read.get(c), " [P]")
+            mark = {"toan_van": "", "tom_tat": " [T]"}.get("tom_tat" if c == "PP17" else self.read.get(c), " [P]")
             p = self.d.add_paragraph()
             p.paragraph_format.left_indent, p.paragraph_format.first_line_indent, p.paragraph_format.space_after, p.paragraph_format.line_spacing = Cm(1), Cm(-1), Pt(3), 1
             for t, it in ((f"[{i}] {r.tac_gia} ({str(r.nam).split('.')[0]}). {r.ten}. ", None), (r.nguon, True), (f"{', ' + tail if tail else ''}. https://doi.org/{r.doi}{mark}", None)):

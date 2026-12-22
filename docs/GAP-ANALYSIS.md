@@ -15,7 +15,7 @@ Làm những việc này cho Hà Nội chỉ mới về địa điểm.
 ## 2. Điều chưa tìm thấy
 | Điểm mới | Đã tìm thế nào | Tiền lệ gần nhất | Độ chắc |
 |---|---|---|---|
-| Phân tích đa vũ trụ cho nhân tố LST | OpenAlex, Crossref, web; các từ multiverse, specification curve, many analysts, robustness, sensitivity, uncertainty | TINCAY003: dạy hồi quy không gian, 2 quyết định. *Ecological Indicators* 2024 (10.1016/j.ecolind.2024.112056): tổng hợp tài liệu về nhân tố vững, không chạy lại | Vừa |
+| Phân tích đa vũ trụ cho nhân tố LST | OpenAlex, Crossref, web; các từ multiverse, specification curve, many analysts, robustness, sensitivity, uncertainty | TINCAY003: dạy hồi quy không gian, 2 quyết định. *Ecological Indicators* 2024 (10.1016/j.ecolind.2024.112056): tổng hợp tài liệu về nhân tố vững, không chạy lại. Qiao và cs. (10.1080/01431161.2018.1484962): so hai cách hồi quy, NDVI không ổn định (NK-023) | Vừa |
 | Đo xác suất đổi nhân tố đứng đầu khi thay đúng một lựa chọn | Như trên | Chưa thấy | Vừa |
 | Mô phỏng có đáp án trên biến thật của một thành phố để chấm điểm 10 cách xếp hạng | Như trên | TINCAY008 làm cho dữ liệu hóa học | Vừa |
 | Hà Nội: hình thái, ban đêm độ phân giải cao, CV không gian | 34 bài Hà Nội trên OpenAlex; 12 bài đã đọc | VN004, VN014, VN020 | Vừa đến cao |

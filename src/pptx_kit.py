@@ -126,7 +126,7 @@ def picture(s, name, x, y, w=None, h=None, alt=""):
 def bars(s, x, y, w, h, cats, series, fmt="0%", size=14, highlight=None, horizontal=True, legend=None, gap=55, vmax=None, vmin=0, colors=None, alt=""):
     """Biểu đồ cột gốc của PowerPoint. series: {tên: danh sách số}. highlight: vị trí cột tô đậm (một chuỗi số)."""
     cd = CategoryChartData(number_format=fmt); cd.categories = cats[::-1] if horizontal else cats
-    for n, v in series.items():
+    for n, v in (list(series.items())[::-1] if horizontal else series.items()):  # cột ngang: chuỗi cuối nằm trên cùng
         cd.add_series(n, [float(i) for i in (v[::-1] if horizontal else v)])
     g = s.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED if horizontal else XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(x), Inches(y), Inches(w), Inches(h), cd)
     g._element.nvGraphicFramePr.cNvPr.set("descr", alt)
@@ -151,7 +151,11 @@ def bars(s, x, y, w, h, cats, series, fmt="0%", size=14, highlight=None, horizon
     dl.font.size = Pt(size)
     for i, q in enumerate(pl.series):
         q.invert_if_negative = False
-        q.format.fill.solid(); q.format.fill.fore_color.theme_color = (colors or [BLUE, TC.ACCENT_2, LIGHT])[i]
+        if fmt == "0.00":  # nhãn cố định dấu phẩy, không phụ thuộc ngôn ngữ của máy mở file
+            for j, val in enumerate(q.values):
+                tf = q.points[j].data_label.text_frame; tf.text = f"{val:.2f}".replace(".", ",")
+                tf.paragraphs[0].runs[0].font.size = Pt(size); q.points[j].data_label.position = XL_LABEL_POSITION.OUTSIDE_END
+        q.format.fill.solid(); q.format.fill.fore_color.theme_color = (colors or [BLUE, TC.ACCENT_2, LIGHT])[len(series) - 1 - i if horizontal else i]
         if highlight is not None and i == 0:
             n = len(cats)
             for j in range(n):
