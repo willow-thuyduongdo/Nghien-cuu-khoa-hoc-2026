@@ -32,3 +32,21 @@
 - **Câu hỏi đúng cho quy hoạch** là "đổi bề mặt cứng thành cây thì sao", tức là lấy hệ số cây trừ hệ số ISA.
 - **Việc làm.** Thêm phép phân tích thay thế lớp phủ (`src/substitution.py`). Đây là phần **thêm sau khi khóa**, có tính thăm dò.
 - **Bài học.** Cùng một dữ liệu, một bài có thể viết "cây không ảnh hưởng" và bài khác viết "cây làm mát mạnh", và cả hai đều tính đúng.
+
+<a id="nk-016"></a>
+## NK-016. Chiều cao nhà ban đêm: thật hay chỉ là "gần trung tâm"? (23/12/2026 02:56)
+
+- **Cách thử.** (a) Thêm khoảng cách tới Hoàn Kiếm. (b) Chỉ giữ khác biệt với trung bình trong bán kính 1 km và 3 km.
+- **Kết quả.** (a) Tỷ trọng giảm từ 32% xuống 18%, khoảng cách tới trung tâm lên đầu. (b) Chiều cao tụt xuống hạng 6 trên 7. `results/chieu_cao_ban_dem.csv`.
+- **Kết luận.** Chiều cao mô tả đúng kiểu hình "trung tâm ấm, ngoại vi mát" ban đêm, nhưng không phải bằng chứng rằng một tòa nhà cao làm ô của nó nóng hơn. Độ chắc: cao.
+- **Bài học.** Nếu chỉ báo SHAP, báo cáo đã viết sai rằng "nhà cao là nguyên nhân chính của nóng đêm".
+
+### Thay thế lớp phủ (nối NK-014)
+Đổi 10 điểm % bề mặt không thấm đi kèm chênh lệch LST buổi sáng: nước −1,46 °C, ruộng −0,94, cây −0,77, cỏ −0,74 (`results/thay_the_lop_phu.csv`). Khi giữ nguyên nhà và đường, cây còn −0,55. Mô hình XGBoost cho −0,37. Ban đêm cây chỉ −0,13 và nước đổi chiều (+0,10).
+VN004 ước tính cho Hà Nội −0,56 °C mỗi 10% thực vật mùa hè, cùng cỡ.
+
+### MGWR 300 m
+Bản tự viết khớp gói `mgwr` (tương quan hệ số từ 0,98). ISA có băng thông rất rộng (1.343 trên 2.875 ô), hệ số 0,47–0,49 ở hầu hết nơi: quan hệ gần như đồng đều toàn thành phố. Mật độ xây dựng thì cục bộ (băng thông 40 ô, hệ số 0,10–0,37).
+
+## Tóm tắt để phản biện
+Ban ngày bề mặt không thấm đứng đầu rất chắc. Ban đêm kết quả yếu hơn: R² 0,51, chỉ 4 lượt ảnh, và chiều cao nhà phần lớn đại diện cho vị trí trung tâm. Câu dễ bị hỏi: vì sao cây xếp gần cuối mà vẫn khuyên trồng cây (NK-014).

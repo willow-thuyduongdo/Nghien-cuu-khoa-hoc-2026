@@ -8,3 +8,16 @@
 - **Kết quả.** 3.248 bản ghi, 2.303 sau khi bỏ trùng, 1.560 qua sàng lọc, 290 được chọn theo hạn ngạch từng nhóm. Trong đó 147 bài có toàn văn, 121 bài có tóm tắt, 22 bài chưa lấy được nội dung.
 - **Điểm yếu.** Thiên về bài truy cập mở và tiếng Anh. Chọn theo hạn ngạch nhóm nên **không** được dùng tỷ lệ giữa các nhóm để nói về toàn ngành.
 - **Bài chưa có nội dung** không được dùng làm bằng chứng.
+
+<a id="nk-017"></a>
+## NK-017. Chốt kiểm tra tính mới (23/12/2026 02:56)
+
+- **Câu hỏi.** Đã có ai làm đa vũ trụ cho nhân tố LST chưa?
+- **Cách tìm.** 12 chuỗi trên Crossref và 4 lượt tìm web, dùng cả các tên khác: specification curve, many analysts, robustness, sensitivity, uncertainty.
+- **Kết quả.** Chưa thấy. Gần nhất là TINCAY003 (2021), dùng "specification curve" để dạy hồi quy không gian với hai quyết định.
+- **Quyết định.** Giữ trọng tâm. Trong báo cáo viết "chưa tìm thấy", không viết "lần đầu". Độ chắc: vừa.
+- **Đoán sai.** Mình nghĩ bảng 237 bài sẽ cho thấy cách làm giải thích được mâu thuẫn giữa các bài. Không phải: p = 0,22 cho cách đo, 0,27 cho cỡ ô. So giữa các bài không trả lời được, nên phải thử trên cùng một dữ liệu.
+- **Lỗi của mình.** Vòng hoán vị viết bằng pandas chạy quá 2 phút; đổi sang numpy còn vài giây, kết quả không đổi.
+
+## Tóm tắt để phản biện
+Đọc 268 bài, dùng được 237. Ba điểm yếu: thiên về bài mở, đọc bản rút gọn với bài dài, và 22 bài thu phí sát đề tài chưa đọc. Độ tin cậy mã hóa cao, trừ cột xử lý nước.

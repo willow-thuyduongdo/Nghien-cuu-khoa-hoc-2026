@@ -21,3 +21,7 @@
 | 23/12/2026 02:46 | [NK-013](pha-4.md#nk-013) | GWR quá khớp | Bỏ AICc, chọn cửa sổ bằng CV có vùng đệm |
 | 23/12/2026 02:46 | [NK-014](pha-4.md#nk-014) | Vì sao cây "không quan trọng" | Do cách đặt mô hình; thêm phân tích thay thế lớp phủ |
 | 23/12/2026 02:46 | [NK-015](pha-5.md#nk-015) | Kiểm thử mã | Bắt được lỗi ước lượng lambda, chuyển sang spreg |
+| 23/12/2026 02:56 | [NK-016](pha-4.md#nk-016) | Kiểm nghi ngờ về chiều cao nhà và cây | Chiều cao ban đêm phần lớn đại diện cho "gần trung tâm"; đổi 10% bề mặt cứng thành cây đi kèm −0,4 đến −0,8 °C |
+| 23/12/2026 02:56 | [NK-017](pha-1.md#nk-017) | Chốt tính mới | Chưa thấy bài trùng; tiền lệ gần nhất là TINCAY003 |
+| 23/12/2026 02:56 | [NK-018](pha-5.md#nk-018) | Mô phỏng có đáp án | Permutation tốt nhất (92–98%), tương quan và GeoDetector kém nhất (52–61%) |
+| 23/12/2026 02:56 | [NK-019](pha-6.md#nk-019) | Đà Nẵng, Huế, TP.HCM | Nhân tố đứng đầu khác nhau theo thành phố; cần ít nhất 3 ngày ảnh |

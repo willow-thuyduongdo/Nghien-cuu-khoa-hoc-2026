@@ -1,0 +1,81 @@
+﻿ma,top1,cach_do,ho,ngay_dem,chi_so_pho,co_o,muc_doc
+VN001,CAY,SHAP,Cây/NDVI,ngay,True,khong_neu,toan_van
+VN009,ISA,SHAP,Xây dựng/ISA,ngay,False,<=100,toan_van
+VN014,NDBI,hoi_quy,Xây dựng/ISA,ngay,True,<=100,toan_van
+VN037,MATDO,tuong_quan,Xây dựng/ISA,khong_neu,False,khong_neu,tom_tat
+SEA003,ISA,hoi_quy,Xây dựng/ISA,khong_neu,True,>500,toan_van
+SEA013,NDVI,tuong_quan,Cây/NDVI,ca_hai,True,>500,toan_van
+SEA014,NDBI,hoi_quy,Xây dựng/ISA,ngay,True,<=100,toan_van
+HINHTHAI001,DIAHINH,hoi_quy,Khác,ca_hai,False,>500,toan_van
+HINHTHAI002,CAY,khac,Cây/NDVI,ngay,False,khong_neu,tom_tat
+HINHTHAI004,ISA,RF/GBM,Xây dựng/ISA,ngay,True,khong_neu,toan_van
+HINHTHAI009,NDBI,khac,Xây dựng/ISA,khong_neu,True,khong_neu,tom_tat
+HINHTHAI010,CAUTRUC,tuong_quan,Hình thái 3D/cấu trúc,ngay,False,<=100,toan_van
+HINHTHAI012,ISA,tuong_quan,Xây dựng/ISA,ngay,False,khong_neu,toan_van
+HINHTHAI015,ISA,khac,Xây dựng/ISA,ngay,False,<=100,toan_van
+HINHTHAI016,ISA,hoi_quy,Xây dựng/ISA,ca_hai,False,>500,toan_van
+HINHTHAI017,CAY,tuong_quan,Cây/NDVI,khong_neu,False,khong_neu,tom_tat
+HINHTHAI022,KHAC,hoi_quy,Khác,ngay,False,<=100,toan_van
+HINHTHAI023,NDVI,RF/GBM,Cây/NDVI,ngay,True,khong_neu,toan_van
+HINHTHAI026,MATDO,tuong_quan,Xây dựng/ISA,ngay,False,<=100,toan_van
+HINHTHAI027,KHAC,khac,Khác,khong_neu,False,khong_neu,tom_tat
+HINHTHAI028,CAUTRUC,hoi_quy,Hình thái 3D/cấu trúc,khong_neu,False,khong_neu,tom_tat
+HINHTHAI029,CAO,tuong_quan,Hình thái 3D/cấu trúc,ngay,False,khong_neu,toan_van
+HINHTHAI032,CAY,hoi_quy,Cây/NDVI,ngay,True,<=100,toan_van
+HINHTHAI033,NDBI,tuong_quan,Xây dựng/ISA,ngay,True,khong_neu,toan_van
+HINHTHAI034,CAO,khac,Hình thái 3D/cấu trúc,ngay,False,khong_neu,tom_tat
+HINHTHAI035,ISA,hoi_quy,Xây dựng/ISA,ngay,False,101-500,toan_van
+HINHTHAI038,NDVI,tuong_quan,Cây/NDVI,ngay,True,101-500,toan_van
+HINHTHAI044,ISA,tuong_quan,Xây dựng/ISA,ngay,False,>500,toan_van
+HINHTHAI046,ISA,tuong_quan,Xây dựng/ISA,ngay,False,khong_neu,toan_van
+HINHTHAI048,ISA,GeoDetector,Xây dựng/ISA,khong_neu,False,khong_neu,tom_tat
+HINHTHAI049,CAY,tuong_quan,Cây/NDVI,ngay,False,khong_neu,toan_van
+HINHTHAI052,CAO,GeoDetector,Hình thái 3D/cấu trúc,ngay,False,<=100,toan_van
+GWR005,CAUTRUC,RF/GBM,Hình thái 3D/cấu trúc,khong_neu,False,khong_neu,tom_tat
+GWR021,KHAC,hoi_quy,Khác,khong_neu,False,khong_neu,tom_tat
+GWR007,KTXH,khac,Khác,ngay,False,khong_neu,toan_van
+GWR008,KTXH,GeoDetector,Khác,khong_neu,False,>500,toan_van
+GWR011,KHAC,GeoDetector,Khác,ngay,True,>500,toan_van
+GWR013,MATDO,SHAP,Xây dựng/ISA,ngay,False,khong_neu,toan_van
+GWR015,NDVI,SHAP,Cây/NDVI,ca_hai,True,<=100,toan_van
+GWR023,CAY,SHAP,Cây/NDVI,ngay,True,>500,toan_van
+GWR024,MATDO,hoi_quy,Xây dựng/ISA,khong_neu,True,>500,toan_van
+GWR026,KHAC,GeoDetector,Khác,ngay,True,khong_neu,toan_van
+ML010,NDBI,SHAP,Xây dựng/ISA,khong_neu,True,khong_neu,tom_tat
+ML014,ISA,RF/GBM,Xây dựng/ISA,khong_neu,False,101-500,tom_tat
+ML018,CAUTRUC,khac,Hình thái 3D/cấu trúc,khong_neu,False,khong_neu,tom_tat
+ML019,ISA,tuong_quan,Xây dựng/ISA,ngay,False,khong_neu,tom_tat
+ML001,NDBI,SHAP,Xây dựng/ISA,ngay,True,<=100,toan_van
+ML009,MATDO,RF/GBM,Xây dựng/ISA,ngay,False,<=100,toan_van
+ML011,MATDO,RF/GBM,Xây dựng/ISA,ca_hai,False,khong_neu,toan_van
+ML012,NDVI,SHAP,Cây/NDVI,ngay,True,<=100,toan_van
+ML017,KTXH,GeoDetector,Khác,ca_hai,True,>500,toan_van
+ML020,NDVI,RF/GBM,Cây/NDVI,ngay,True,<=100,toan_van
+ML021,MATDO,RF/GBM,Xây dựng/ISA,dem,False,khong_neu,toan_van
+ML023,DIAHINH,SHAP,Khác,ca_hai,True,>500,toan_van
+ML024,CAY,SHAP,Cây/NDVI,khong_neu,False,101-500,tom_tat
+ML027,NDBI,SHAP,Xây dựng/ISA,ngay,True,khong_neu,toan_van
+ML028,CAO,SHAP,Hình thái 3D/cấu trúc,khong_neu,True,101-500,tom_tat
+ML029,DIAHINH,SHAP,Khác,ca_hai,False,khong_neu,tom_tat
+ML030,DIAHINH,SHAP,Khác,ca_hai,False,khong_neu,tom_tat
+ML031,DIAHINH,GeoDetector,Khác,khong_neu,True,khong_neu,tom_tat
+ML039,CAO,RF/GBM,Hình thái 3D/cấu trúc,ca_hai,True,<=100,toan_van
+ML041,NDBI,tuong_quan,Xây dựng/ISA,ngay,True,<=100,toan_van
+ML042,CAO,SHAP,Hình thái 3D/cấu trúc,khong_neu,False,khong_neu,tom_tat
+DEM009,NDVI,SHAP,Cây/NDVI,ca_hai,True,<=100,toan_van
+DEM012,KHAC,tuong_quan,Khác,ca_hai,True,>500,toan_van
+DEM019,CAO,khac,Hình thái 3D/cấu trúc,ca_hai,False,<=100,tom_tat
+DEM020,DIAHINH,tuong_quan,Khác,dem,True,<=100,toan_van
+DEM021,NDBI,hoi_quy,Xây dựng/ISA,ca_hai,True,101-500,toan_van
+DEM022,CAY,khac,Cây/NDVI,ca_hai,False,101-500,toan_van
+DEM023,ISA,SHAP,Xây dựng/ISA,ca_hai,False,>500,toan_van
+DEM025,KTXH,khac,Khác,ca_hai,False,khong_neu,toan_van
+DEM026,KTXH,tuong_quan,Khác,khong_neu,False,khong_neu,tom_tat
+DEM028,KTXH,tuong_quan,Khác,ca_hai,False,<=100,toan_van
+GIAIPHAP001,CAY,khac,Cây/NDVI,ca_hai,False,khong_neu,toan_van
+GIAIPHAP005,NUOC,khac,Khác,khong_neu,False,<=100,tom_tat
+GIAIPHAP006,CAUTRUC,tuong_quan,Hình thái 3D/cấu trúc,ngay,False,khong_neu,toan_van
+GIAIPHAP010,NUOC,khac,Khác,ngay,False,khong_neu,tom_tat
+GIAIPHAP012,KHAC,tuong_quan,Khác,ngay,True,khong_neu,tom_tat
+GIAIPHAP016,NUOC,tuong_quan,Khác,khong_neu,False,khong_neu,tom_tat
+GIAIPHAP017,NUOC,hoi_quy,Khác,ngay,True,<=100,toan_van

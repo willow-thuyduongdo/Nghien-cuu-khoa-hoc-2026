@@ -1,44 +1,36 @@
-# Đánh giá khả thi và khoảng trống nghiên cứu
+# Khoảng trống nghiên cứu và tính mới
 
-> Lưu ý: đây là khảo sát nhanh bằng tìm kiếm web (3 truy vấn), **chưa phải rà soát hệ thống**. Cần kiểm lại bằng Google Scholar/Scopus với các từ khóa ở cuối trước khi khẳng định "chưa ai làm".
+Cập nhật 23/12/2026, dựa trên [tổng quan 237 bài](tong-quan/TONG-QUAN.md). Thay cho bản khảo sát nhanh ngày 16/12/2026.
 
-## 1. Kết luận ngắn
-- **Khả thi: Có.** Dữ liệu miễn phí (Landsat, footprint mở), công cụ miễn phí (GEE, Python, QGIS), một sinh viên làm được.
-- **Khoảng trống: Có, nhưng ở mức "ứng dụng và kết hợp phương pháp", chưa phải đột phá lý thuyết.** Phương pháp đã phổ biến ở nơi khác, nhưng tôi chưa tìm thấy nghiên cứu nào cho nội đô Hà Nội kết hợp đủ các yếu tố của phiếu của bạn.
+## 1. Điều không còn mới
+| Ý tưởng | Vì sao |
+|---|---|
+| Dùng XGBoost + SHAP cho LST | Hàng trăm bài; đã có ở Đà Nẵng và Huế |
+| Kết hợp GWR/MGWR với học máy | Đã có, ví dụ HINHTHAI004, GWR001 |
+| Hình thái 2D và 3D | Rất nhiều bài Trung Quốc |
+| So ngày và đêm | Có, ví dụ DEM009, DEM022, GWR015 |
 
-## 2. Đã có gì
-| Nhóm | Ví dụ tìm thấy | Ý nghĩa với đề tài |
-|------|----------------|--------------------|
-| LST ở Hà Nội, không ML | Hà Nội mùa hè 1996–2016 bằng Landsat ([ENNRJ 2020](https://doaj.org/article/f9657e451ee04b18af1489c9be069e63)); loại sử dụng đất và SUHI nội đô 2016–2017 ([Remote Sensing 2018](https://doaj.org/article/f6a7088ba4164a56b4ab365dc2971241)) | Đã có nền tảng mô tả. Cái chưa có là bóc tách đóng góp |
-| ML + SHAP ở đô thị Việt Nam | Đà Nẵng ([Sensors 2025](https://www.mdpi.com/1424-8220/25/4/1169)), Huế ([Duy Tân](https://files02.duytan.edu.vn/svruploads/dtu-duytan/upload/file/638979560999611255-3(72).-Machine-learning-based-geospatial-modeling-of-urban-land-surface-temperature-using-topographical-features-and-urban-morphology-(Hoàng-Nhật-Đức).pdf)), Hội An | Là mẫu phương pháp. Cũng nghĩa là "dùng SHAP cho LST" tự nó không còn mới |
-| RF + SHAP cho hình thái đô thị | Bắc Kinh ([Urban Climate 2024](https://ricerca.uniba.it/retrieve/4f32aa11-b4b4-4fd2-a146-fc7b900f99e5/URBAN_CLIMATE_2024_b.pdf)) | Tham chiếu quốc tế |
-| GWR cho LST | Addis Ababa ([PMC](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10942972/)) | GWR đã được chứng minh có ích khi quan hệ không đồng nhất |
+Làm những việc này cho Hà Nội chỉ mới về địa điểm.
 
-## 3. Chưa thấy gì (khoảng trống tiềm năng)
-1. Chưa thấy nghiên cứu **Hà Nội nội đô giai đoạn 2020–2025** dùng ML xếp hạng đóng góp (RF/XGBoost + SHAP).
-2. Chưa thấy nghiên cứu Hà Nội **kết hợp GWR/MGWR với SHAP** và đối chiếu hai kết quả.
-3. Chưa thấy nghiên cứu Hà Nội nào kiểm định bằng **spatial block CV** và **ổn định theo nhiều ngày ảnh**.
+## 2. Điều chưa tìm thấy
+| Điểm mới | Đã tìm thế nào | Tiền lệ gần nhất | Độ chắc |
+|---|---|---|---|
+| Phân tích đa vũ trụ cho nhân tố LST | OpenAlex, Crossref, web; các từ multiverse, specification curve, many analysts, robustness, sensitivity, uncertainty | TINCAY003: dạy hồi quy không gian, 2 quyết định. *Ecological Indicators* 2024 (10.1016/j.ecolind.2024.112056): tổng hợp tài liệu về nhân tố vững, không chạy lại | Vừa |
+| Đo xác suất đổi nhân tố đứng đầu khi thay đúng một lựa chọn | Như trên | Chưa thấy | Vừa |
+| Mô phỏng có đáp án trên biến thật của một thành phố để chấm điểm 10 cách xếp hạng | Như trên | TINCAY008 làm cho dữ liệu hóa học | Vừa |
+| Hà Nội: hình thái, ban đêm độ phân giải cao, CV không gian | 34 bài Hà Nội trên OpenAlex; 12 bài đã đọc | VN004, VN014, VN020 | Vừa đến cao |
 
-## 4. Rủi ro về tính mới và cách tăng giá trị
+**Cách viết trong báo cáo:** "theo hiểu biết của nhóm, chưa tìm thấy", không viết "lần đầu tiên". Một lần tìm trong một ngày không chứng minh được là chưa ai làm. 22 bài thu phí chưa đọc được vẫn có thể chứa ý tưởng gần.
+
+## 3. Giá trị khoa học dự kiến
+1. Cho biết kết luận nào về nhân tố LST là vững và kết luận nào chỉ do cách làm.
+2. Chỉ ra lựa chọn nào phải báo cáo bắt buộc, thành một danh sách kiểm tra dùng lại được.
+3. Mã và dữ liệu mở, chạy lại được cho thành phố khác.
+
+## 4. Rủi ro
 | Rủi ro | Cách xử lý |
-|--------|-----------|
-| Giống các nghiên cứu Đà Nẵng, Huế, chỉ đổi địa điểm | Nhấn mạnh phần khác biệt: kết hợp GWR và SHAP, spatial CV, phân tích theo loại khu vực |
-| SHAP chỉ là mức đóng góp cho dự đoán, không phải nhân quả | Nói rõ trong Hạn chế, dùng cụm từ "mức đóng góp", "liên hệ" |
-| Kết quả phụ thuộc kích thước ô (MAUP) | Thử 2–3 kích thước ô, báo cáo độ nhạy |
-| Thêm một câu hỏi riêng | Ví dụ: yếu tố chi phối khác nhau giữa khu phố cổ, khu chung cư mới và khu công nghiệp |
-
-## 5. Rủi ro thực hiện
-| Rủi ro | Mức | Cách xử lý |
-|--------|-----|-----------|
-| Hà Nội mùa nóng ẩm, mây nhiều, ít ảnh sạch | Cao | Mở rộng cửa sổ tháng, dùng cả Landsat 8 và 9, chấp nhận 1–2 cảnh/năm |
-| Độ phủ footprint OSM ở Hà Nội không đầy đủ | Trung bình | Kiểm tra sớm, dùng bộ footprint mở khác nếu cần |
-| Landsat chỉ chụp ban ngày (~10:30), 100 m | Trung bình | Ghi rõ là LST ban ngày; không kết luận về đảo nhiệt ban đêm |
-| Đa cộng tuyến giữa NDBI, ISA, mật độ xây dựng | Cao | VIF, gộp hoặc bỏ biến, nêu rõ lựa chọn |
-| Khối lượng lớn (GWR + ML + kiểm định) cho 1 sinh viên | Trung bình | Làm theo thứ tự ưu tiên: OLS rồi RF+SHAP rồi GWR, cắt bớt nếu thiếu thời gian |
-
-## 6. Việc cần làm tiếp để khẳng định khoảng trống
-Tìm trên Google Scholar và Scopus các chuỗi sau, đọc 20 kết quả đầu:
-- `"Hanoi" "land surface temperature" "SHAP"`
-- `"Hanoi" "land surface temperature" "geographically weighted regression"`
-- `"Hanoi" "urban heat" "random forest" OR "XGBoost"`
-- `"Hà Nội" "nhiệt độ bề mặt" "đảo nhiệt" (tiếng Việt, tạp chí trong nước)`
+|---|---|
+| Hội đồng cho rằng nặng về phương pháp, ít về Hà Nội | RQ1, RQ2 và bản đồ phường ưu tiên vẫn là phần chính của báo cáo |
+| LST không phải nhiệt độ người dân cảm thấy | Nêu rõ, dẫn GIAIPHAP001 |
+| Quan hệ không phải nhân quả | Chỉ dùng "liên hệ", "gắn với" |
+| Các nhánh không hợp lý như nhau | Công khai danh sách và lý do từng nhánh |
