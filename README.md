@@ -12,17 +12,16 @@
 Xem [reports/README.md](reports/README.md).
 
 ## src/: code
-Mỗi loại dữ liệu có file tải và file xử lý riêng. Chạy theo thứ tự:
+Mỗi bước một file, chạy theo thứ tự:
 
-| Bước | File | Việc |
+| Bước | Lệnh | Việc |
 |---|---|---|
-| 1 | `boundary_process.py` | Tạo ranh giới trong Vành đai 3 |
-| 2 | `lst_download.py`, `ndvi_download.py`, `ndbi_download.py`, `mndwi_download.py` | Tải LST và từng chỉ số Landsat theo mùa, mốc 2000–2025 cách 5 năm, vào `reports/data/raw/seasonal/` |
-| 2 | `dynamic_world_download.py`, `ghs_built_download.py`, `worldcover_download.py` | Tải các lớp ISA ứng viên và lớp phủ |
-| 2 | `footprints_process.py` | Cắt footprint công trình theo ranh giới |
-| 3 | `build_grid.py` | Gộp vào lưới; gọi `lst_process.py`, `ndvi_process.py`, `ndbi_process.py`, `mndwi_process.py`, `worldcover_process.py`, `dynamic_world_process.py`, `ghs_built_process.py`, `buildings_process.py` |
-| 4 | `lst_summary.py`, `grid_check.py` | Kiểm tra nhanh, vẽ bản đồ |
+| 1 | `python src/download.py` | Tải từ GEE: LST, NDVI, NDBI, MNDWI theo mùa và các lớp phủ. Tải riêng: `python src/download.py lst ndvi` |
+| 2 | `python src/prepare.py footprints` | Cắt footprint công trình theo ranh giới (`boundary` để tạo lại ranh giới) |
+| 3 | `python src/build_grid.py` | Gộp mọi biến vào lưới 90 m |
+| 4 | `python src/figures.py` | Vẽ bản đồ kiểm tra |
+| 5 | `python src/analysis.py` | Thống kê mô tả, tương quan, VIF, OLS |
 
-Dùng chung: `gee_init.py`, `gee_common.py`, `gee_yearly.py`, `grid_common.py`.
+Đăng nhập GEE lần đầu: `python src/download.py --login`. Kiểm tra kết nối: `python src/download.py check`.
 
 Tài liệu gốc (phiếu đề xuất, bài tham khảo) được giữ ngoài repo, tại `C:\.work-directory\02-research-data`.

@@ -57,7 +57,7 @@ Hệ quả: mùa nóng chỉ có 10 ngày cho cả 6 năm và 2025 không có ng
 - **Nhật ký cảnh:** ghi từng cảnh vào `reports/data/processed/scene_log.csv` với cột `scene_id, date, cloud_pct, used (Y/N), reason`.
 - **Footprint công trình:** đo độ phủ so với ảnh nền trên 3–5 khu mẫu trước khi dùng.
 
-**Dữ liệu đã tải (2026-12-16), các script `src/*_download.py` và `src/footprints_process.py`:**
+**Dữ liệu đã tải (2026-12-16), tạo bằng `src/download.py` và `src/prepare.py`:**
 
 | Lớp | Nguồn | Độ phân giải | Vị trí (không lên git) |
 |-----|-------|--------------|------------------------|
@@ -73,7 +73,7 @@ Lưu ý quan trọng: bộ `toa_chuan_dung` không phủ 47,9 km² (16,9%) khu v
 
 Ba chỉ báo diện tích xây dựng/không thấm cho kết quả rất khác nhau trên cùng khu vực (trung bình toàn khu vực): footprint GBA 17,3%; GHS-BUILT-S 21,6%; WorldCover lớp 'built' 43,5%; Dynamic World tần suất 'built' 57%. Footprint và GHS chỉ đo công trình, còn WorldCover/Dynamic World gồm cả đường và sân bãi, nhưng Dynamic World có thể phóng đại. Cần hiệu chỉnh hoặc kiểm tra mẫu trước khi chọn ISA.
 
-**Bảng phân tích:** `reports/data/processed/grid_90m.parquet` (GeoParquet, EPSG:3405, 34.879 ô), tạo bằng `src/build_grid.py`, kiểm tra bằng `src/grid_check.py`. Quy tắc gộp ghi ở đầu `build_grid.py` và từng file `src/*_process.py`. `BLD_H` là NaN ở 33,7% ô không có công trình: khi mô hình hóa phải chọn cách xử lý (ví dụ dùng `BLD_VOL`).
+**Bảng phân tích:** `reports/data/processed/grid_90m.parquet` (GeoParquet, EPSG:3405, 34.879 ô), tạo bằng `src/build_grid.py`, kiểm tra bằng `src/figures.py`. Quy tắc gộp ghi ở đầu `build_grid.py`. `BLD_H` là NaN ở 33,7% ô không có công trình: khi mô hình hóa phải chọn cách xử lý (ví dụ dùng `BLD_VOL`).
 
 ## 5. Đặc tả phương pháp (theo thứ tự ưu tiên)
 
